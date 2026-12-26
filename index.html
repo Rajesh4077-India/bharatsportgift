@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Bharat Sports Gift — Official COD Store</title>
+<link rel="manifest" id="pwaManifest">
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #16a34a;
+    --dark: #0f172a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+    --warning: #d97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 92px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.22);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .brand h1 { font-size: 19px; font-weight: 800; letter-spacing: 0.3px; }
+  .brand p { font-size: 11px; color: #93c5fd; margin-top: 2px; }
+  .install-btn {
+    background: #22c55e; color: #052e16; border: none; padding: 7px 12px;
+    border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; gap: 4px; white-space: nowrap;
+  }
+
+  /* Search & Categories */
+  .search-wrap { margin-top: 10px; }
+  .search-input {
+    width: 100%; padding: 10px 14px; border-radius: 10px; border: none;
+    font-size: 14px; background: rgba(255,255,255,0.96); color: #0f172a; outline: none;
+  }
+  .cat-bar {
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px;
+    background: #fff; border-bottom: 1px solid var(--border); scrollbar-width: none;
+  }
+  .cat-bar::-webkit-scrollbar { display: none; }
+  .cat-chip {
+    padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: #f8fafc; color: var(--text); font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  .cat-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Trust Strip */
+  .trust-strip {
+    display: flex; justify-content: space-around; background: #eff6ff;
+    color: #1e40af; font-size: 11px; font-weight: 700; padding: 7px 10px;
+    border-bottom: 1px solid #dbeafe;
+  }
+
+  /* Product Grid */
+  .grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    padding: 14px; max-width: 980px; margin: 0 auto;
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .card {
+    background: var(--card); border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border); display: flex; flex-direction: column;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04); position: relative;
+  }
+  .badge-off {
+    position: absolute; top: 8px; left: 8px; background: #dc2626; color: #fff;
+    font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; z-index: 2;
+  }
+  .out-overlay {
+    position: absolute; inset: 0; background: rgba(255,255,255,0.85);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: var(--danger); font-size: 14px; z-index: 5;
+  }
+  .prod-media {
+    height: 140px; background: #ffffff; display: flex; align-items: center;
+    justify-content: center; font-size: 54px; overflow: hidden;
+    border-bottom: 1px solid #f1f5f9; padding: 6px;
+  }
+  .prod-media img { width: 100%; height: 100%; object-fit: contain; background: #ffffff; }
+  .prod-body { padding: 10px; flex: 1; display: flex; flex-direction: column; }
+  .prod-cat { font-size: 10px; text-transform: uppercase; color: var(--primary); font-weight: 700; }
+  .prod-title { font-size: 14px; font-weight: 700; margin: 3px 0 6px; line-height: 1.3; flex: 1; }
+  .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
+  .price { font-size: 17px; font-weight: 800; color: #0f172a; }
+  .mrp { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+
+  .add-btn {
+    width: 100%; padding: 8px; border: none; border-radius: 8px;
+    background: var(--primary); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .qty-box {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; overflow: hidden;
+  }
+  .qty-box button {
+    width: 34px; height: 32px; border: none; background: var(--primary);
+    color: #fff; font-size: 17px; font-weight: 800; cursor: pointer;
+  }
+  .qty-box span { font-weight: 800; font-size: 14px; color: var(--dark); }
+
+  /* Floating Cart Bar */
+  .cart-bar {
+    position: fixed; bottom: 14px; left: 14px; right: 14px; max-width: 600px; margin: 0 auto;
+    background: #16a34a; color: #fff; padding: 13px 18px; border-radius: 14px;
+    display: none; justify-content: space-between; align-items: center;
+    box-shadow: 0 10px 25px rgba(22,163,74,0.4); z-index: 60; cursor: pointer;
+  }
+  .cart-bar.show { display: flex; }
+
+  /* Modals */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.72);
+    display: none; align-items: flex-end; justify-content: center; z-index: 100;
+  }
+  .modal-bg.open { display: flex; }
+  @media (min-width: 640px) { .modal-bg { align-items: center; padding: 16px; } }
+  .modal {
+    background: #fff; width: 100%; max-width: 580px; max-height: 92vh;
+    border-radius: 20px 20px 0 0; padding: 18px; overflow-y: auto;
+  }
+  @media (min-width: 640px) { .modal { border-radius: 18px; } }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .close-x { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer; }
+
+  /* Admin Tabs */
+  .admin-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .admin-tab {
+    flex: 1; padding: 9px 6px; border: 1px solid var(--border); background: #f8fafc;
+    border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: center;
+  }
+  .admin-tab.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+  }
+
+  .btn-wa {
+    width: 100%; padding: 13px; background: #16a34a; color: #fff; border: none;
+    border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 8px;
+  }
+  .btn-blue {
+    background: var(--primary); color: #fff; border: none; padding: 9px 12px;
+    border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  .btn-red {
+    background: var(--danger); color: #fff; border: none; padding: 6px 9px;
+    border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+
+  /* Admin Product & Order Cards */
+  .admin-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+  }
+  .admin-item input[type="number"] { width: 72px; padding: 6px; border: 1px solid var(--border); border-radius: 6px; font-weight: 700; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
+  .stat-box strong { display: block; font-size: 17px; color: var(--dark); }
+  .stat-box span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+  .order-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff;
+  }
+  .status-pill {
+    display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  }
+  .st-pending { background: #fef3c7; color: #92400e; }
+  .st-successful { background: #dcfce7; color: #166534; }
+  .st-cancelled { background: #fee2e2; color: #991b1b; }
+
+  footer { text-align: center; padding: 24px 14px; color: var(--muted); font-size: 12px; }
+  .owner-link {
+    background: none; border: 1px solid #cbd5e1; color: var(--muted);
+    padding: 6px 12px; border-radius: 8px; font-size: 12px; margin-top: 10px; cursor: pointer;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #qrPrintArea, #qrPrintArea * { visibility: visible; }
+    #qrPrintArea { position: fixed; inset: 0; display: flex !important; flex-direction: column; align-items: center; justify-content: center; background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1 id="shopTitleDisplay">BHARAT SPORTS GIFT</h1>
+      <p id="shopSubDisplay">Tiruchirappalli • Cash on Delivery Available</p>
+    </div>
+    <button class="install-btn" id="installAppBtn" onclick="installApp()">📲 Install App</button>
+  </div>
+  <div class="search-wrap">
+    <input type="text" class="search-input" id="searchInput" placeholder="Search electric items, sports, gifts..." oninput="renderProducts()">
+  </div>
+</header>
+
+<div class="trust-strip">
+  <span>🚚 Fast Local COD</span>
+  <span>✅ Best Wholesale Prices</span>
+  <span>💬 Instant WhatsApp Order</span>
+</div>
+
+<div class="cat-bar" id="categoryBar"></div>
+<div class="grid" id="productGrid"></div>
+
+<!-- Floating Cart Bar -->
+<div class="cart-bar" id="cartBar" onclick="openCartModal()">
+  <div>
+    <strong id="cartCountLabel">0 Items</strong> • <span style="font-size:12px;">Cash on Delivery</span>
+  </div>
+  <div style="font-weight:800; font-size:16px;">View Cart ₹<span id="cartTotalLabel">0</span> →</div>
+</div>
+
+<!-- Customer Cart & COD Checkout Modal -->
+<div class="modal-bg" id="cartModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🛒 Your COD Order</h3>
+      <button class="close-x" onclick="closeModal('cartModal')">✕</button>
+    </div>
+    <div id="cartItemsList" style="margin-bottom:14px;"></div>
+    <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; padding:10px 0; border-top:2px solid var(--border); margin-bottom:12px;">
+      <span>Total Payable (COD):</span>
+      <span>₹<span id="modalTotal">0</span></span>
+    </div>
+    <div class="form-group">
+      <label>Your Full Name *</label>
+      <input type="text" id="custName" placeholder="Enter your name">
+    </div>
+    <div class="form-group">
+      <label>Mobile Number *</label>
+      <input type="tel" id="custPhone" placeholder="10-digit mobile number">
+    </div>
+    <div class="form-group">
+      <label>Full Delivery Address & Landmark *</label>
+      <textarea id="custAddress" rows="2" placeholder="House/Street, Area, Tiruchirappalli..."></textarea>
+    </div>
+    <button class="btn-wa" onclick="placeWhatsAppCODOrder()">✅ Place COD Order on WhatsApp</button>
+  </div>
+</div>
+
+<!-- Owner Admin Login & Management Modal -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🔐 Owner Master Control</h3>
+      <button class="close-x" onclick="closeModal('adminModal')">✕</button>
+    </div>
+
+    <div id="adminLoginBox">
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Enter your Owner PIN to manage listings, white-background photos, and order records:</p>
+      <div class="form-group">
+        <input type="password" id="pinInput" placeholder="Enter 4-digit PIN" inputmode="numeric">
+      </div>
+      <button class="btn-blue" style="width:100%; padding:12px;" onclick="verifyAdminPin()">Unlock Owner Dashboard</button>
+    </div>
+
+    <div id="adminPanelBox" style="display:none;">
+      <div class="admin-tabs">
+        <button class="admin-tab active" id="tabBtnProducts" onclick="switchAdminTab('products')">📦 Products & Photos</button>
+        <button class="admin-tab" id="tabBtnOrders" onclick="switchAdminTab('orders')">📋 Order Records</button>
+        <button class="admin-tab" id="tabBtnSettings" onclick="switchAdminTab('settings')">⚙️ Settings & QR</button>
+      </div>
+
+      <!-- TAB 1: PRODUCTS & WHITE BACKGROUND PHOTO STUDIO -->
+      <div id="adminTabProducts">
+        <div style="background:#eff6ff; padding:12px; border-radius:12px; border:1px solid #bfdbfe; margin-bottom:14px;">
+          <h4 style="margin-bottom:8px;">➕ Add New Product (Auto White-Background Studio)</h4>
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="newProdName" placeholder="e.g., V9 Heavy Duty Nail Clipper">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="newProdCat">
+                <option value="Electric">Electric</option>
+                <option value="Sports">Sports</option>
+                <option value="Gifts">Gifts</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Upload Product Photo (Auto White BG)</label>
+              <input type="file" id="newProdFile" accept="image/*" onchange="processStudioImage(this)">
+            </div>
+          </div>
+          <div id="studioPreviewWrap" style="display:none; text-align:center; background:#fff; padding:8px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:8px;">
+            <div style="font-size:11px; color:#16a34a; font-weight:700; margin-bottom:4px;">✨ Studio Pure-White Background Preview:</div>
+            <img id="studioPreviewImg" src="" style="height:100px; object-fit:contain; background:#fff;">
+          </div>
+          <div class="form-group">
+            <label>Or Emoji / Direct Image URL (if not uploading photo)</label>
+            <input type="text" id="newProdImg" placeholder="🔦 or https://...">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label>MRP (₹)</label>
+              <input type="number" id="newProdMrp" placeholder="150">
+            </div>
+            <div class="form-group">
+              <label>Selling Price (₹) *</label>
+              <input type="number" id="newProdPrice" placeholder="89">
+            </div>
+          </div>
+          <button class="btn-wa" style="margin-top:4px;" onclick="addNewProduct()">➕ Add Product to Store</button>
+        </div>
+
+        <h4 style="margin-bottom:8px;">✏️ Edit Prices, Photos & Stock (<span id="adminProdCount">0</span> Items)</h4>
+        <div id="adminProductList"></div>
+      </div>
+
+      <!-- TAB 2: CUSTOMER ORDER RECORDS -->
+      <div id="adminTabOrders" style="display:none;">
+        <div class="stat-grid">
+          <div class="stat-box"><strong id="statTotalOrders">0</strong><span>Total Orders</span></div>
+          <div class="stat-box"><strong id="statSuccessOrders" style="color:#16a34a;">0</strong><span>Successful</span></div>
+          <div class="stat-box"><strong id="statTotalRevenue">₹0</strong><span>Successful Sales</span></div>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <button class="cat-chip active" id="ordFilterAll" onclick="setOrderFilter('All')">All</button>
+          <button class="cat-chip" id="ordFilterPending" onclick="setOrderFilter('Pending')">Pending</button>
+          <button class="cat-chip" id="ordFilterSuccessful" onclick="setOrderFilter('Successful')">Successful</button>
+          <button class="cat-chip" id="ordFilterCancelled" onclick="setOrderFilter('Cancelled')">Cancelled</button>
+        </div>
+        <div id="adminOrderList"></div>
+      </div>
+
+      <!-- TAB 3: SHOP SETTINGS & QR CODE -->
+      <div id="adminTabSettings" style="display:none;">
+        <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border); margin-bottom:12px;">
+          <div class="form-group">
+            <label>Shop WhatsApp Order Number (with 91, no +)</label>
+            <input type="tel" id="cfgWhatsapp" placeholder="919842471864">
+          </div>
+          <div class="form-group">
+            <label>Owner Admin PIN</label>
+            <input type="text" id="cfgPin" placeholder="1619">
+          </div>
+          <div class="form-group">
+            <label>Firebase Realtime DB URL (Optional — for instant multi-phone live sync)</label>
+            <input type="url" id="cfgFirebase" placeholder="https://firebaseio.com">
+          </div>
+          <button class="btn-blue" onclick="saveShopSettings()">💾 Save Shop Settings</button>
+          <button class="btn-blue" style="background:#0f766e; margin-left:6px;" onclick="openQrPoster()">🖨️ Print Shop QR Code</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Printable Counter QR Poster Modal -->
+<div class="modal-bg" id="qrModal">
+  <div class="modal" style="text-align:center;">
+    <div class="modal-head">
+      <h3>📱 Shop Counter QR Poster</h3>
+      <button class="close-x" onclick="closeModal('qrModal')">✕</button>
+    </div>
+    <div id="qrPrintArea" style="padding:18px; border:2px dashed #0f172a; border-radius:16px;">
+      <h2 style="font-size:22px; color:#0f172a;">BHARAT SPORTS GIFT</h2>
+      <p style="font-size:13px; color:#334155; margin:4px 0 12px;">Scan QR to Order Online • Cash on Delivery</p>
+      <img id="qrImage" src="" alt="Shop QR Code" style="width:220px; height:220px; border:6px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+      <p style="font-size:12px; color:#16a34a; font-weight:800; margin-top:10px;">Tap "Install App" after scanning for daily 1-click ordering!</p>
+    </div>
+    <button class="btn-blue" style="width:100%; margin-top:12px; padding:12px;" onclick="window.print()">🖨️ Print / Save PDF Poster</button>
+  </div>
+</div>
+
+<footer>
+  <div>© 2026 Bharat Sports Gift • Tiruchirappalli</div>
+  <button class="owner-link" onclick="openAdminModal()">🔐 Owner Login (Manage Shop)</button>
+</footer>
+
+<script>
+  // ============================================================================
+  // CONFIGURATION & STARTER CATALOG (PRE-CONFIGURED WITH 9842471864 & PIN 1619)
+  // ============================================================================
+  const DEFAULT_CONFIG = {
+    whatsapp: "919842471864",
+    pin: "1619",
+    firebaseUrl: ""
+  };
+
+  const DEFAULT_PRODUCTS = [
+    { id: 1, name: "V9 Heavy Duty Nail Clipper", cat: "Accessories", mrp: 150, price: 89, img: "✂️", inStock: true },
+    { id: 2, name: "High-Speed 35W Mobile Charger", cat: "Electric", mrp: 499, price: 249, img: "🔌", inStock: true },
+    { id: 3, name: "Mini Portable Bluetooth Speaker", cat: "Electric", mrp: 699, price: 349, img: "🔊", inStock: true },
+    { id: 4, name: "Green Laser Pointer Beam Light", cat: "Electric", mrp: 299, price: 149, img: "🔦", inStock: true },
+    { id: 5, name: "Heavy Cycle & Bike Air Hand Pump", cat: "Sports", mrp: 350, price: 199, img: "🚲", inStock: true },
+    { id: 6, name: "Wireless Bluetooth Earbuds Pro", cat: "Electric", mrp: 899, price: 399, img: "🎧", inStock: true },
+    { id: 7, name: "Digital Pocket Weighing Scale 50kg", cat: "Electric", mrp: 399, price: 219, img: "⚖️", inStock: true },
+    { id: 8, name: "LED Crystal Gift Table Lamp", cat: "Gifts", mrp: 450, price: 229, img: "🪔", inStock: true }
+  ];
+
+  let shopConfig = JSON.parse(localStorage.getItem("bsg_config_v2")) || DEFAULT_CONFIG;
+  let products = JSON.parse(localStorage.getItem("bsg_products_v2")) || DEFAULT_PRODUCTS;
+  let orders = JSON.parse(localStorage.getItem("bsg_orders_v2")) || [];
+  let cart = JSON.parse(localStorage.getItem("bsg_cart_v2")) || {};
+  let selectedCategory = "All";
+  let orderFilter = "All";
+  let processedStudioDataUrl = "";
+  let deferredPrompt = null;
+
+  // ============================================================================
+  // PWA MANIFEST & INSTALL APP PROMPT
+  // ============================================================================
+  (function setupManifest() {
+    const manifest = {
+      name: "Bharat Sports Gift",
+      short_name: "Bharat Shop",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#0f172a",
+      theme_color: "#0f172a",
+      icons: [{
+        src: "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563eb'/><text y='.9em' font-size='70' x='12'>🛍️</text></svg>",
+        sizes: "192x192",
+        type: "image/svg+xml"
+      }]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+    document.getElementById("pwaManifest").setAttribute("href", URL.createObjectURL(blob));
+  })();
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  function installApp() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+    } else {
+      alert("To install Bharat Sports Gift as an App on your phone:\n\n1. Tap the 3 dots (⋮) in Chrome top-right\n2. Tap 'Add to Home screen' or 'Install app'");
+    }
+  }
+
+  // ============================================================================
+  // STUDIO WHITE-BACKGROUND PHOTO ENHANCER
+  // ============================================================================
+  function cleanToWhiteBackground(file, callback) {
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const img = new Image();
+      img.onload = function() {
+        const size = 400;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+
+        // Pure white studio backdrop
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+
+        // Fit image cleanly inside 360x360 with generous white margin
+        const pad = 20;
+        const maxDim = size - pad * 2;
+        const scale = Math.min(maxDim / img.width, maxDim / img.height);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const x = Math.round((size - w) / 2);
+        const y = Math.round((size - h) / 2);
+
+        ctx.drawImage(img, x, y, w, h);
+
+        // Sample corner pixels to detect backdrop color & clean near-background tones to pure white
+        const imgData = ctx.getImageData(x, y, w, h);
+        const d = imgData.data;
+        const corners = [
+          [0, 0],
+          [(w - 1) * 4, 0],
+          [0, (h - 1) * w * 4],
+          [(w - 1) * 4, (h - 1) * w * 4]
+        ];
+        let bgR = 0, bgG = 0, bgB = 0;
+        corners.forEach(([cx, cy]) => {
+          const idx = cy + cx;
+          bgR += d[idx];
+          bgG += d[idx + 1];
+          bgB += d[idx + 2];
+        });
+        bgR /= 4; bgG /= 4; bgB /= 4;
+
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const dist = Math.sqrt((r - bgR) ** 2 + (g - bgG) ** 2 + (b - bgB) ** 2);
+          const brightness = (r + g + b) / 3;
+          if (dist < 42 || (brightness > 218 && Math.abs(r - g) < 15 && Math.abs(g - b) < 15)) {
+            d[i] = 255;
+            d[i + 1] = 255;
+            d[i + 2] = 255;
+          } else {
+            // Subtle contrast & clarity boost
+            d[i] = Math.min(255, Math.max(0, (r - 128) * 1.06 + 130));
+            d[i + 1] = Math.min(255, Math.max(0, (g - 128) * 1.06 + 130));
+            d[i + 2] = Math.min(255, Math.max(0, (b - 128) * 1.06 + 130));
+          }
+        }
+        ctx.putImageData(imgData, x, y);
+        callback(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function processStudioImage(input) {
+    if (!input.files || !input.files[0]) return;
+    cleanToWhiteBackground(input.files[0], (dataUrl) => {
+      processedStudioDataUrl = dataUrl;
+      document.getElementById("studioPreviewImg").src = dataUrl;
+      document.getElementById("studioPreviewWrap").style.display = "block";
+    });
+  }
+
+  function updateExistingProductPhoto(index, input) {
+    if (!input.files || !input.files[0]) return;
+    cleanToWhiteBackground(input.files[0], async (dataUrl) => {
+      products[index].img = dataUrl;
+      await pushToCloud();
+      renderProducts();
+      renderAdminProducts();
+      alert("Product photo cleaned to white background & updated!");
+    });
+  }
+
+  // ============================================================================
+  // OPTIONAL LIVE FIREBASE CLOUD SYNC
+  // ============================================================================
+  async function syncFromCloud() {
+    if (!shopConfig.firebaseUrl) return;
+    const base = shopConfig.firebaseUrl.replace(/\/$/, "");
+    try {
+      const res = await fetch(base + "/store.json");
+      const data = await res.json();
+      if (data) {
+        if (Array.isArray(data.products)) products = data.products;
+        if (Array.isArray(data.orders)) orders = data.orders;
+        if (data.whatsapp) shopConfig.whatsapp = data.whatsapp;
+        localStorage.setItem("bsg_products_v2", JSON.stringify(products));
+        localStorage.setItem("bsg_orders_v2", JSON.stringify(orders));
+        localStorage.setItem("bsg_config_v2", JSON.stringify(shopConfig));
+        renderCategories();
+        renderProducts();
+      }
+    } catch (e) {}
+  }
+
+  async function pushToCloud() {
+    localStorage.setItem("bsg_products_v2", JSON.stringify(products));
+    localStorage.setItem("bsg_orders_v2", JSON.stringify(orders));
+    localStorage.setItem("bsg_config_v2", JSON.stringify(shopConfig));
+    if (!shopConfig.firebaseUrl) return;
+    const base = shopConfig.firebaseUrl.replace(/\/$/, "");
+    try {
+      await fetch(base + "/store.json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ products, orders, whatsapp: shopConfig.whatsapp })
+      });
+    } catch (e) {}
+  }
+
+  // ============================================================================
+  // CUSTOMER STOREFRONT RENDERING
+  // ============================================================================
+  function renderCategories() {
+    const cats = ["All", ...new Set(products.map(p => p.cat))];
+    const bar = document.getElementById("categoryBar");
+    bar.innerHTML = cats.map(c => `
+      <button class="cat-chip ${c === selectedCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>
+    `).join("");
+  }
+
+  function setCategory(cat) {
+    selectedCategory = cat;
+    renderCategories();
+    renderProducts();
+  }
+
+  function renderProducts() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const grid = document.getElementById("productGrid");
+
+    const filtered = products.filter(p => {
+      const matchCat = selectedCategory === "All" || p.cat === selectedCategory;
+      const matchQuery = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+      return matchCat && matchQuery;
+    });
+
+    grid.innerHTML = filtered.map(p => {
+      const qty = cart[p.id] || 0;
+      const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      const isImg = p.img && (p.img.startsWith("http://") || p.img.startsWith("https://") || p.img.startsWith("data:"));
+
+      return `
+        <div class="card">
+          ${off > 0 ? `<div class="badge-off">${off}% OFF</div>` : ""}
+          ${!p.inStock ? `<div class="out-overlay">OUT OF STOCK</div>` : ""}
+          <div class="prod-media">
+            ${isImg ? `<img src="${p.img}" alt="${p.name}">` : (p.img || "📦")}
+          </div>
+          <div class="prod-body">
+            <div class="prod-cat">${p.cat}</div>
+            <div class="prod-title">${p.name}</div>
+            <div class="price-row">
+              <span class="price">₹${p.price}</span>
+              ${p.mrp > p.price ? `<span class="mrp">₹${p.mrp}</span>` : ""}
+            </div>
+            ${qty === 0
+              ? `<button class="add-btn" onclick="updateCart(${p.id}, 1)">+ Add to Cart</button>`
+              : `<div class="qty-box">
+                   <button onclick="updateCart(${p.id}, -1)">−</button>
+                   <span>${qty}</span>
+                   <button onclick="updateCart(${p.id}, 1)">+</button>
+                 </div>`
+            }
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    updateCartBar();
+  }
+
+  function updateCart(id, delta) {
+    const next = (cart[id] || 0) + delta;
+    if (next <= 0) delete cart[id];
+    else cart[id] = next;
+    localStorage.setItem("bsg_cart_v2", JSON.stringify(cart));
+    renderProducts();
+    if (document.getElementById("cartModal").classList.contains("open")) {
+      renderCartItems();
+    }
+  }
+
+  function updateCartBar() {
+    let count = 0, total = 0;
+    for (const [id, qty] of Object.entries(cart)) {
+      const prod = products.find(p => p.id == id);
+      if (prod && prod.inStock) {
+        count += qty;
+        total += prod.price * qty;
+      }
+    }
+    document.getElementById("cartCountLabel").textContent = `${count} Item${count === 1 ? '' : 's'}`;
+    document.getElementById("cartTotalLabel").textContent = total;
+    document.getElementById("cartBar").classList.toggle("show", count > 0);
+  }
+
+  // ============================================================================
+  // CART, ORDER RECORD LOGGING & WHATSAPP COD CHECKOUT
+  // ============================================================================
+  function openCartModal() {
+    renderCartItems();
+    document.getElementById("cartModal").classList.add("open");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function renderCartItems() {
+    const list = document.getElementById("cartItemsList");
+    let total = 0;
+    const rows = [];
+
+    for (const [id, qty] of Object.entries(cart)) {
+      const p = products.find(item => item.id == id);
+      if (!p || !p.inStock) continue;
+      const sub = p.price * qty;
+      total += sub;
+      rows.push(`
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-weight:700; font-size:14px;">${p.name}</div>
+            <div style="font-size:12px; color:var(--muted);">₹${p.price} × ${qty} = <strong>₹${sub}</strong></div>
+          </div>
+          <div class="qty-box" style="width:92px;">
+            <button onclick="updateCart(${p.id}, -1)">−</button>
+            <span>${qty}</span>
+            <button onclick="updateCart(${p.id}, 1)">+</button>
+          </div>
+        </div>
+      `);
+    }
+
+    list.innerHTML = rows.length ? rows.join("") : "<p>Your cart is empty.</p>";
+    document.getElementById("modalTotal").textContent = total;
+  }
+
+  async function placeWhatsAppCODOrder() {
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const addr = document.getElementById("custAddress").value.trim();
+
+    if (!name || !phone || !addr) {
+      alert("Please fill your Name, Mobile Number, and Delivery Address.");
+      return;
+    }
+
+    let lines = [];
+    let orderedItems = [];
+    let total = 0;
+    let idx = 1;
+
+    for (const [id, qty] of Object.entries(cart)) {
+      const p = products.find(item => item.id == id);
+      if (!p || !p.inStock) continue;
+      const sub = p.price * qty;
+      total += sub;
+      lines.push(`${idx}. ${p.name} x ${qty} = ₹${sub}`);
+      orderedItems.push({ name: p.name, qty, price: p.price, subtotal: sub });
+      idx++;
+    }
+
+    if (!lines.length) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    const orderId = "BSG-" + String(Date.now()).slice(-6);
+    const nowStr = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+
+    // Save order permanently in Owner Order Records (No payment tracking clutter)
+    orders.unshift({
+      orderId,
+      date: nowStr,
+      customerName: name,
+      customerPhone: phone,
+      address: addr,
+      items: orderedItems,
+      total,
+      status: "Pending"
+    });
+
+    await pushToCloud();
+
+    const billText =
+      `🛍️ *NEW COD ORDER (${orderId})*\n` +
+      `*BHARAT SPORTS GIFT*\n` +
+      `----------------------------------\n` +
+      lines.join("\n") + `\n` +
+      `----------------------------------\n` +
+      `💰 *Total COD Amount: ₹${total}*\n\n` +
+      `👤 *Customer:* ${name}\n` +
+      `📞 *Phone:* ${phone}\n` +
+      `📍 *Address:* ${addr}`;
+
+    const waNumber = (shopConfig.whatsapp || "919842471864").replace(/\D/g, "");
+    const waUrl = "https://" + "wa.me/" + waNumber + "?text=" + encodeURIComponent(billText);
+
+    cart = {};
+    localStorage.removeItem("bsg_cart_v2");
+    closeModal("cartModal");
+    renderProducts();
+    window.open(waUrl, "_blank");
+  }
+
+  // ============================================================================
+  // OWNER ADMIN PANEL (PRODUCTS, ORDER RECORDS, SETTINGS)
+  // ============================================================================
+  function openAdminModal() {
+    document.getElementById("pinInput").value = "";
+    document.getElementById("adminLoginBox").style.display = "block";
+    document.getElementById("adminPanelBox").style.display = "none";
+    document.getElementById("adminModal").classList.add("open");
+  }
+
+  function verifyAdminPin() {
+    const entered = document.getElementById("pinInput").value.trim();
+    if (entered === String(shopConfig.pin)) {
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminPanelBox").style.display = "block";
+      document.getElementById("cfgWhatsapp").value = shopConfig.whatsapp;
+      document.getElementById("cfgPin").value = shopConfig.pin;
+      document.getElementById("cfgFirebase").value = shopConfig.firebaseUrl || "";
+      switchAdminTab("products");
+    } else {
+      alert("Incorrect Owner PIN!");
+    }
+  }
+
+  function switchAdminTab(tabName) {
+    ["products", "orders", "settings"].forEach(t => {
+      document.getElementById("adminTab" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (t === tabName) ? "block" : "none";
+      document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tabName);
+    });
+    if (tabName === "products") renderAdminProducts();
+    if (tabName === "orders") renderAdminOrders();
+  }
+
+  async function saveShopSettings() {
+    shopConfig.whatsapp = document.getElementById("cfgWhatsapp").value.trim() || shopConfig.whatsapp;
+    shopConfig.pin = document.getElementById("cfgPin").value.trim() || shopConfig.pin;
+    shopConfig.firebaseUrl = document.getElementById("cfgFirebase").value.trim();
+    await pushToCloud();
+    alert("Shop settings saved!");
+  }
+
+  async function addNewProduct() {
+    const name = document.getElementById("newProdName").value.trim();
+    const cat = document.getElementById("newProdCat").value;
+    const textImg = document.getElementById("newProdImg").value.trim();
+    const finalImg = processedStudioDataUrl || textImg || "📦";
+    const price = Number(document.getElementById("newProdPrice").value);
+    const mrp = Number(document.getElementById("newProdMrp").value) || price;
+
+    if (!name || !price) {
+      alert("Please enter Product Name and Selling Price.");
+      return;
+    }
+
+    products.unshift({
+      id: Date.now(),
+      name,
+      cat,
+      mrp,
+      price,
+      img: finalImg,
+      inStock: true
+    });
+
+    document.getElementById("newProdName").value = "";
+    document.getElementById("newProdImg").value = "";
+    document.getElementById("newProdFile").value = "";
+    document.getElementById("newProdMrp").value = "";
+    document.getElementById("newProdPrice").value = "";
+    document.getElementById("studioPreviewWrap").style.display = "none";
+    processedStudioDataUrl = "";
+
+    await pushToCloud();
+    renderCategories();
+    renderProducts();
+    renderAdminProducts();
+    alert("New product added with clean white studio display!");
+  }
+
+  function renderAdminProducts() {
+    document.getElementById("adminProdCount").textContent = products.length;
+    const container = document.getElementById("adminProductList");
+    container.innerHTML = products.map((p, idx) => `
+      <div class="admin-item">
+        <div style="flex:1;">
+          <div style="font-weight:700; font-size:13px;">${p.name}</div>
+          <div style="font-size:11px; color:var(--muted);">${p.cat} • ${p.inStock ? '✅ In Stock' : '❌ Out of Stock'}</div>
+          <label style="display:inline-block; margin-top:4px; font-size:11px; color:#2563eb; font-weight:700; cursor:pointer;">
+            📷 Change Photo (Auto White BG)
+            <input type="file" accept="image/*" style="display:none;" onchange="updateExistingProductPhoto(${idx}, this)">
+          </label>
+        </div>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <span>₹</span>
+          <input type="number" value="${p.price}" onchange="updateProductPrice(${idx}, this.value)">
+          <button class="btn-blue" style="padding:6px 8px; font-size:11px;" onclick="toggleStock(${idx})">
+            ${p.inStock ? 'Stock' : 'Restock'}
+          </button>
+          <button class="btn-red" onclick="deleteProduct(${idx})">🗑️</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function updateProductPrice(index, newPrice) {
+    const val = Number(newPrice);
+    if (val > 0) {
+      products[index].price = val;
+      await pushToCloud();
+      renderProducts();
+    }
+  }
+
+  async function toggleStock(index) {
+    products[index].inStock = !products[index].inStock;
+    await pushToCloud();
+    renderProducts();
+    renderAdminProducts();
+  }
+
+  async function deleteProduct(index) {
+    if (confirm("Remove this product from your shop?")) {
+      products.splice(index, 1);
+      await pushToCloud();
+      renderCategories();
+      renderProducts();
+      renderAdminProducts();
+    }
+  }
+
+  // ============================================================================
+  // ORDER RECORDS MANAGEMENT (SUCCESSFUL / PENDING / CANCELLED)
+  // ============================================================================
+  function setOrderFilter(status) {
+    orderFilter = status;
+    ["All", "Pending", "Successful", "Cancelled"].forEach(s => {
+      document.getElementById("ordFilter" + s).classList.toggle("active", s === status);
+    });
+    renderAdminOrders();
+  }
+
+  function renderAdminOrders() {
+    const totalCount = orders.length;
+    const successOrders = orders.filter(o => o.status === "Successful");
+    const successRev = successOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+    document.getElementById("statTotalOrders").textContent = totalCount;
+    document.getElementById("statSuccessOrders").textContent = successOrders.length;
+    document.getElementById("statTotalRevenue").textContent = "₹" + successRev;
+
+    const filtered = orderFilter === "All" ? orders : orders.filter(o => o.status === orderFilter);
+    const list = document.getElementById("adminOrderList");
+
+    if (!filtered.length) {
+      list.innerHTML = `<p style="text-align:center; color:var(--muted); padding:20px;">No ${orderFilter.toLowerCase()} orders recorded yet.</p>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map((o) => {
+      const realIdx = orders.findIndex(x => x.orderId === o.orderId);
+      const pillClass = o.status === "Successful" ? "st-successful" : (o.status === "Cancelled" ? "st-cancelled" : "st-pending");
+      const itemSummary = (o.items || []).map(it => `${it.name} × ${it.qty} (₹${it.subtotal})`).join("<br>");
+
+      return `
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:13px;">${o.orderId} • ${o.customerName}</strong>
+            <span class="status-pill ${pillClass}">${o.status}</span>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
+            📞 ${o.customerPhone} • 🕒 ${o.date}<br>
+            📍 ${o.address}
+          </div>
+          <div style="background:#f8fafc; padding:8px; border-radius:8px; font-size:12px; margin-bottom:8px;">
+            ${itemSummary}
+            <div style="border-top:1px solid var(--border); margin-top:6px; padding-top:4px; font-weight:800;">
+              Total Order Value: ₹${o.total}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-blue" style="background:#16a34a;" onclick="setOrderStatus(${realIdx}, 'Successful')">✅ Mark Successful</button>
+            <button class="btn-blue" style="background:#d97706;" onclick="setOrderStatus(${realIdx}, 'Pending')">⏳ Pending</button>
+            <button class="btn-red" onclick="setOrderStatus(${realIdx}, 'Cancelled')">✕ Cancelled</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function setOrderStatus(index, newStatus) {
+    if (index < 0) return;
+    orders[index].status = newStatus;
+    await pushToCloud();
+    renderAdminOrders();
+  }
+
+  function openQrPoster() {
+    const currentUrl = window.location.href.split("#")[0];
+    const qrApi = "https://" + "qrserver.com" + encodeURIComponent(currentUrl);
+    document.getElementById("qrImage").src = qrApi;
+    document.getElementById("qrModal").classList.add("open");
+  }
+
+  // Initialize Store
+  renderCategories();
+  renderProducts();
+  syncFromCloud();
+</script>
+</body>
+</html>
