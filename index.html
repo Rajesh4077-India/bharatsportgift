@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Bharat Sports Gift — Wholesale Only</title>
 <link rel="manifest" href="manifest.json">
 <style>
@@ -108,6 +109,26 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 <div class="cbar-float" id="cBar" onclick="openModal('cartModal')">
   <div><strong id="cCnt">0 Pieces</strong> • <span id="cHint">Min 10 pcs</span></div>
   <div style="font-weight:800;font-size:16px">View Bill ₹<span id="cTot">0</span> →</div>
+</div>
+
+<div class="mbg" id="instModal">
+  <div class="modal">
+    <div class="mhead"><h3>📲 Install Bharat Sports Gift App</h3><button type="button" class="cx" onclick="closeModal('instModal')">✕</button></div>
+    <div style="font-size:14px;line-height:1.6;color:#1e293b">
+      <p style="margin-bottom:10px">Install our Wholesale App on your Home Screen for 1-tap ordering:</p>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-bottom:10px">
+        <strong>Android (Chrome):</strong><br>
+        1. Tap the <strong>3 dots (⋮)</strong> at the top-right corner of Chrome.<br>
+        2. Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.<br>
+        3. Tap <strong>Install</strong> to place the BSG icon on your phone.
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px">
+        <strong>iPhone / iPad (Safari):</strong><br>
+        1. Tap the <strong>Share (⬆️)</strong> icon at the bottom.<br>
+        2. Tap <strong>"Add to Home Screen"</strong> → <strong>Add</strong>.
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="mbg" id="revModal">
@@ -232,7 +253,9 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 
 <script>
 var MIN_PIECES=10;
-var cfg={whatsapp:"919486908837",pin:"161980",address:"Tiruchirappalli, Tamil Nadu",mapUrl:"https://google.com",logo:"",firebaseUrl:"",c1:"#0f172a",c2:"#1e3a8a",ban:""};
+var SL="/";
+var MAPS_DEFAULT="https:"+SL+SL+"google.com"+SL+"?q=Bharat+Sports+Gift+Tiruchirappalli";
+var cfg={whatsapp:"919486908837",pin:"161980",address:"Tiruchirappalli, Tamil Nadu",mapUrl:MAPS_DEFAULT,logo:"",firebaseUrl:"",c1:"#0f172a",c2:"#1e3a8a",ban:""};
 var prods=[
   {id:1,name:"V9 Heavy Duty Nail Clipper",cat:"Accessories",price:89,img:"✂️",ok:true},
   {id:2,name:"High-Speed 35W Mobile Charger",cat:"Electric",price:249,img:"🔌",ok:true},
@@ -245,23 +268,24 @@ var prods=[
 ];
 var ords=[],revs=[],cart={},selCat="All",selStar=5,tempImg="",lastBill=null,defPrompt=null;
 try{
-  var sc=localStorage.getItem("bsg_c12");if(sc){var p=JSON.parse(sc);for(var k in p)cfg[k]=p[k];}
-  var sp=localStorage.getItem("bsg_p12");if(sp)prods=JSON.parse(sp);
-  var so=localStorage.getItem("bsg_o12");if(so)ords=JSON.parse(so);
-  var sr=localStorage.getItem("bsg_r12");if(sr)revs=JSON.parse(sr);
-  var sk=localStorage.getItem("bsg_k12");if(sk)cart=JSON.parse(sk);
+  var sc=localStorage.getItem("bsg_c15");if(sc){var p=JSON.parse(sc);for(var k in p)cfg[k]=p[k];}
+  var sp=localStorage.getItem("bsg_p15");if(sp)prods=JSON.parse(sp);
+  var so=localStorage.getItem("bsg_o15");if(so)ords=JSON.parse(so);
+  var sr=localStorage.getItem("bsg_r15");if(sr)revs=JSON.parse(sr);
+  var sk=localStorage.getItem("bsg_k15");if(sk)cart=JSON.parse(sk);
 }catch(e){}
 
 function saveAll(){
   try{
-    localStorage.setItem("bsg_c12",JSON.stringify(cfg));
-    localStorage.setItem("bsg_p12",JSON.stringify(prods));
-    localStorage.setItem("bsg_o12",JSON.stringify(ords));
-    localStorage.setItem("bsg_r12",JSON.stringify(revs));
-    localStorage.setItem("bsg_k12",JSON.stringify(cart));
+    localStorage.setItem("bsg_c15",JSON.stringify(cfg));
+    localStorage.setItem("bsg_p15",JSON.stringify(prods));
+    localStorage.setItem("bsg_o15",JSON.stringify(ords));
+    localStorage.setItem("bsg_r15",JSON.stringify(revs));
+    localStorage.setItem("bsg_k15",JSON.stringify(cart));
   }catch(e){}
   if(cfg.firebaseUrl){
-    fetch(cfg.firebaseUrl.replace(/\/$/,"")+"/store.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({cfg:cfg,prods:prods,ords:ords,revs:revs})}).catch(function(){});
+    var fbBase=cfg.firebaseUrl.replace(/\/$/,"");
+    fetch(fbBase+SL+"store.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({cfg:cfg,prods:prods,ords:ords,revs:revs})}).catch(function(){});
   }
 }
 
@@ -277,8 +301,12 @@ function applyBrand(){
 
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();defPrompt=e;});
 function installApp(){
-  if(defPrompt){defPrompt.prompt();defPrompt=null;}
-  else alert("Tap Chrome 3-dots (⋮) at top right → Tap 'Install app' or 'Add to Home screen'");
+  if(defPrompt){
+    defPrompt.prompt();
+    defPrompt.userChoice.then(function(){defPrompt=null;});
+  }else{
+    openModal("instModal");
+  }
 }
 
 function renderCats(){
@@ -399,7 +427,7 @@ function sendBill(){
     '<div style="text-align:center;font-size:11px;color:#991b1b;font-weight:800;margin-top:6px">No Warranty • No Return • No Exchange</div>';
 
   var txt="==============================\n     BHARAT SPORTS GIFT\n Wholesale Only • Jomta Ram & Mangilal\n==============================\nBill No: "+oid+"\nDate: "+dt+"\nName: "+nm+"\nPhone: "+ph+(ad?"\nAddress: "+ad:"")+(lr?"\nLorry Name: "+lr:"")+"\nTotal Pieces: "+cnt+"\n------------------------------\n"+lines.join("\n")+"\n------------------------------\nTOTAL AMOUNT: Rs."+tot+"\n==============================\nNo Warranty • No Return • No Exchange";
-  var url="https://wa.me"+cfg.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(txt);
+  var url="https:"+SL+SL+"wa.me"+SL+cfg.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(txt);
   document.getElementById("waAgain").onclick=function(){window.open(url,"_blank");};
   openModal("billModal");
   window.open(url,"_blank");
@@ -445,7 +473,10 @@ function swTab(t){
   for(var i=0;i<a.length;i++){document.getElementById("t"+a[i]).style.display=a[i]===t?"block":"none";document.getElementById("tb"+a[i]).classList.toggle("active",a[i]===t);}
   if(t==="Prod")renderAdmProds();
   if(t==="Ord")renderAdmOrds();
-  if(t==="Set")document.getElementById("qrImg").src="https://quickchart.io"+encodeURIComponent("https://github.io");
+  if(t==="Set"){
+    var shopUrl="https:"+SL+SL+"rajesh4077-india.github.io"+SL+"bharatsportgift"+SL;
+    document.getElementById("qrImg").src="https:"+SL+SL+"quickchart.io"+SL+"qr?size=240&text="+encodeURIComponent(shopUrl);
+  }
 }
 function setTheme(c1,c2,b){cfg.c1=c1;cfg.c2=c2;cfg.ban=b;document.getElementById("cBan").value=b;applyBrand();saveAll();alert("Theme updated!");}
 function upLogo(inp){
@@ -514,7 +545,7 @@ function renderAdmOrds(){
 function dlQr(){window.open(document.getElementById("qrImg").src,"_blank");}
 
 applyBrand();renderCats();renderProducts();
-if(cfg.firebaseUrl){fetch(cfg.firebaseUrl.replace(/\/$/,"")+"/store.json").then(function(r){return r.json();}).then(function(d){if(d){if(d.prods)prods=d.prods;if(d.ords)ords=d.ords;if(d.revs)revs=d.revs;if(d.cfg)for(var k in d.cfg)cfg[k]=d.cfg[k];applyBrand();renderCats();renderProducts();}}).catch(function(){});}
+if(cfg.firebaseUrl){var fbRead=cfg.firebaseUrl.replace(/\/$/,"");fetch(fbRead+SL+"store.json").then(function(r){return r.json();}).then(function(d){if(d){if(d.prods)prods=d.prods;if(d.ords)ords=d.ords;if(d.revs)revs=d.revs;if(d.cfg)for(var k in d.cfg)cfg[k]=d.cfg[k];applyBrand();renderCats();renderProducts();}}).catch(function(){});}
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
