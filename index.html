@@ -9,23 +9,11 @@
 <title>Bharat Sports Gift — Official Wholesale & Retail Store</title>
 <link rel="manifest" href="manifest.json">
 <style>
-  :root {
-    --primary: #2563eb;
-    --primary-dark: #1e3a8a;
-    --dark: #0f172a;
-    --accent: #16a34a;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --danger: #dc2626;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 92px; }
+  body { background: #f1f5f9; color: #1e293b; padding-bottom: 92px; }
 
   header {
-    background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%);
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50;
     box-shadow: 0 4px 14px rgba(15,23,42,0.22);
   }
@@ -63,15 +51,15 @@
   }
   .cat-bar {
     display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px;
-    background: #fff; border-bottom: 1px solid var(--border); scrollbar-width: none;
+    background: #fff; border-bottom: 1px solid #e2e8f0; scrollbar-width: none;
   }
   .cat-bar::-webkit-scrollbar { display: none; }
   .cat-chip {
-    padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
-    background: #f8fafc; color: var(--text); font-size: 13px; font-weight: 600;
+    padding: 6px 14px; border-radius: 999px; border: 1px solid #e2e8f0;
+    background: #f8fafc; color: #1e293b; font-size: 13px; font-weight: 600;
     cursor: pointer; white-space: nowrap;
   }
-  .cat-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .cat-chip.active { background: #2563eb; color: #fff; border-color: #2563eb; }
 
   .trust-strip {
     display: flex; justify-content: space-around; flex-wrap: wrap; gap: 6px;
@@ -87,14 +75,14 @@
   @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); } }
 
   .card {
-    background: var(--card); border-radius: 14px; overflow: hidden;
-    border: 1px solid var(--border); display: flex; flex-direction: column;
+    background: #ffffff; border-radius: 14px; overflow: hidden;
+    border: 1px solid #e2e8f0; display: flex; flex-direction: column;
     box-shadow: 0 2px 6px rgba(0,0,0,0.04); position: relative;
   }
   .out-overlay {
     position: absolute; inset: 0; background: rgba(255,255,255,0.85);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; color: var(--danger); font-size: 14px; z-index: 5;
+    font-weight: 800; color: #dc2626; font-size: 14px; z-index: 5;
   }
   .prod-media {
     height: 140px; background: #ffffff; display: flex; align-items: center;
@@ -103,31 +91,29 @@
   }
   .prod-media img { width: 100%; height: 100%; object-fit: contain; background: #ffffff; }
   .prod-body { padding: 10px; flex: 1; display: flex; flex-direction: column; }
-  .prod-cat { font-size: 10px; text-transform: uppercase; color: var(--primary); font-weight: 700; }
+  .prod-cat { font-size: 10px; text-transform: uppercase; color: #2563eb; font-weight: 700; }
   .prod-title { font-size: 14px; font-weight: 700; margin: 3px 0 6px; line-height: 1.3; flex: 1; }
   .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
   .price { font-size: 17px; font-weight: 800; color: #0f172a; }
-  .ask-rate { font-size: 13px; font-weight: 700; color: var(--primary); }
+  .ask-rate { font-size: 13px; font-weight: 700; color: #2563eb; }
 
   .add-btn {
     width: 100%; padding: 8px; border: none; border-radius: 8px;
-    background: var(--primary); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+    background: #2563eb; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
   }
   .qty-box {
     display: flex; align-items: center; justify-content: space-between;
     background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; overflow: hidden;
   }
   .qty-box button {
-    width: 34px; height: 32px; border: none; background: var(--primary);
+    width: 34px; height: 32px; border: none; background: #2563eb;
     color: #fff; font-size: 17px; font-weight: 800; cursor: pointer;
   }
-  .qty-box span { font-weight: 800; font-size: 14px; color: var(--dark); }
+  .qty-box span { font-weight: 800; font-size: 14px; color: #0f172a; }
 
-  .reviews-section { max-width: 980px; margin: 16px auto; padding: 0 14px; }
-  .reviews-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-  .review-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+  .review-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
   .star-select { display: flex; gap: 6px; margin: 6px 0 10px; }
-  .star-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .star-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 700; font-size: 13px; cursor: pointer; }
   .star-btn.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
 
   .cart-bar {
@@ -149,7 +135,7 @@
     border-radius: 20px 20px 0 0; padding: 18px; overflow-y: auto;
   }
   @media (min-width: 640px) { .modal { border-radius: 18px; } }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
   .close-x { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer; }
 
   .bill-paper { border: 2px solid #0f172a; border-radius: 12px; padding: 14px; background: #fff; margin-bottom: 12px; }
@@ -159,15 +145,15 @@
 
   .admin-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
   .admin-tab {
-    flex: 1; padding: 9px 6px; border: 1px solid var(--border); background: #f8fafc;
+    flex: 1; padding: 9px 6px; border: 1px solid #e2e8f0; background: #f8fafc;
     border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: center;
   }
-  .admin-tab.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .admin-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
   .form-group { margin-bottom: 10px; }
-  .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+  .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #64748b; }
   .form-group input, .form-group select, .form-group textarea {
-    width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+    width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px;
   }
 
   .policy-box {
@@ -181,26 +167,26 @@
     border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px;
   }
   .btn-blue {
-    background: var(--primary); color: #fff; border: none; padding: 9px 12px;
+    background: #2563eb; color: #fff; border: none; padding: 9px 12px;
     border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;
   }
   .btn-red {
-    background: var(--danger); color: #fff; border: none; padding: 6px 9px;
+    background: #dc2626; color: #fff; border: none; padding: 6px 9px;
     border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;
   }
 
   .admin-item {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 10px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+    padding: 10px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 8px;
   }
-  .admin-item input[type="number"] { width: 74px; padding: 6px; border: 1px solid var(--border); border-radius: 6px; font-weight: 700; }
+  .admin-item input[type="number"] { width: 74px; padding: 6px; border: 1px solid #e2e8f0; border-radius: 6px; font-weight: 700; }
 
   .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
-  .stat-box strong { display: block; font-size: 17px; color: var(--dark); }
-  .stat-box span { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; text-align: center; }
+  .stat-box strong { display: block; font-size: 17px; color: #0f172a; }
+  .stat-box span { font-size: 11px; color: #64748b; font-weight: 700; }
 
-  .order-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
+  .order-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
   .status-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
   .st-pending { background: #fef3c7; color: #92400e; }
   .st-successful { background: #dcfce7; color: #166534; }
@@ -208,14 +194,19 @@
 
   .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
   .theme-btn {
-    padding: 8px 6px; border-radius: 8px; border: 1px solid var(--border);
+    padding: 8px 6px; border-radius: 8px; border: 1px solid #e2e8f0;
     font-size: 11px; font-weight: 800; cursor: pointer; text-align: center; background: #fff;
   }
 
-  footer { text-align: center; padding: 24px 14px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+  footer { text-align: center; padding: 24px 14px; color: #64748b; font-size: 12px; line-height: 1.6; }
+  .footer-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .rate-pill-btn {
+    background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+    padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
   .owner-link {
-    background: none; border: 1px solid #cbd5e1; color: var(--muted);
-    padding: 6px 12px; border-radius: 8px; font-size: 12px; margin-top: 10px; cursor: pointer;
+    background: #fff; border: 1px solid #94a3b8; color: #1e293b;
+    padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
 
   @media print {
@@ -227,7 +218,7 @@
 </head>
 <body>
 
-<header>
+<header id="mainHeader">
   <div class="header-top">
     <div class="brand-wrap">
       <div class="shop-logo" id="headerLogoBox">🛍️</div>
@@ -240,7 +231,7 @@
         </div>
       </div>
     </div>
-    <button class="install-btn" id="installAppBtn" onclick="installApp()">📲 Install App</button>
+    <button type="button" class="install-btn" id="installAppBtn" onclick="installApp()">📲 Install App</button>
   </div>
   <div class="search-wrap">
     <input type="text" class="search-input" id="searchInput" placeholder="Search products or categories..." oninput="renderProducts()">
@@ -257,12 +248,21 @@
 <div class="cat-bar" id="categoryBar"></div>
 <div class="grid" id="productGrid"></div>
 
-<div class="reviews-section">
-  <div class="reviews-box">
-    <h3 style="font-size:16px; margin-bottom:10px;">⭐ Customer Reviews (<span id="reviewCountHeader">0</span>)</h3>
-    <div id="reviewsList" style="margin-bottom:12px;"></div>
-    <div style="border-top:1px solid var(--border); padding-top:10px;">
-      <strong style="font-size:13px;">Write a Review for Bharat Sports Gift:</strong>
+<div class="cart-bar" id="cartBar" onclick="openCartModal()">
+  <div>
+    <strong id="cartCountLabel">0 Items</strong> • <span style="font-size:12px;">Order List Ready</span>
+  </div>
+  <div style="font-weight:800; font-size:16px;">View Bill ₹<span id="cartTotalLabel">0</span> →</div>
+</div>
+
+<div class="modal-bg" id="reviewModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>⭐ Rate Us (<span id="reviewCountHeader">0</span> Reviews)</h3>
+      <button type="button" class="close-x" onclick="closeModal('reviewModal')">✕</button>
+    </div>
+    <div style="margin-bottom:14px;">
+      <strong style="font-size:13px;">Rate Bharat Sports Gift (Optional):</strong>
       <div class="star-select" id="starSelector">
         <button type="button" class="star-btn active" onclick="setRating(5)">5 ⭐</button>
         <button type="button" class="star-btn" onclick="setRating(4)">4 ⭐</button>
@@ -274,28 +274,22 @@
         <input type="text" id="revName" placeholder="Your Name *">
       </div>
       <div class="form-group">
-        <textarea id="revComment" rows="2" placeholder="Share your experience with our products &amp; service..."></textarea>
+        <textarea id="revComment" rows="2" placeholder="Write your feedback (optional)..."></textarea>
       </div>
-      <button class="btn-blue" style="width:100%; padding:10px;" onclick="submitReview()">Submit Review</button>
+      <button type="button" class="btn-blue" style="width:100%; padding:10px;" onclick="submitReview()">Submit Rating</button>
     </div>
+    <div id="reviewsList"></div>
   </div>
-</div>
-
-<div class="cart-bar" id="cartBar" onclick="openCartModal()">
-  <div>
-    <strong id="cartCountLabel">0 Items</strong> • <span style="font-size:12px;">Order List Ready</span>
-  </div>
-  <div style="font-weight:800; font-size:16px;">View Bill ₹<span id="cartTotalLabel">0</span> →</div>
 </div>
 
 <div class="modal-bg" id="cartModal">
   <div class="modal">
     <div class="modal-head">
       <h3>🧾 Your Order Bill</h3>
-      <button class="close-x" onclick="closeModal('cartModal')">✕</button>
+      <button type="button" class="close-x" onclick="closeModal('cartModal')">✕</button>
     </div>
     <div id="cartItemsList" style="margin-bottom:12px;"></div>
-    <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; padding:10px 0; border-top:2px solid var(--border); margin-bottom:12px;">
+    <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; padding:10px 0; border-top:2px solid #e2e8f0; margin-bottom:12px;">
       <span>Total Bill Amount:</span>
       <span>₹<span id="modalTotal">0</span></span>
     </div>
@@ -318,7 +312,7 @@
       </div>
     </div>
     <div class="policy-box">⚠️ No Warranty • No Return • No Exchange</div>
-    <button class="btn-wa" onclick="generateAndSendBill()">📲 Send Order Bill on WhatsApp</button>
+    <button type="button" class="btn-wa" onclick="generateAndSendBill()">📲 Send Order Bill on WhatsApp</button>
   </div>
 </div>
 
@@ -326,11 +320,11 @@
   <div class="modal">
     <div class="modal-head">
       <h3>📄 Order Bill Generated</h3>
-      <button class="close-x" onclick="closeModal('billModal')">✕</button>
+      <button type="button" class="close-x" onclick="closeModal('billModal')">✕</button>
     </div>
     <div class="bill-paper" id="billPaperPreview"></div>
-    <button class="btn-blue" style="width:100%; padding:11px; margin-bottom:8px;" onclick="downloadBillImage()">📥 Download Bill Photo (Send in WhatsApp)</button>
-    <button class="btn-wa" style="margin-top:0;" id="reopenWaBtn">📲 Open WhatsApp with Bill</button>
+    <button type="button" class="btn-blue" style="width:100%; padding:11px; margin-bottom:8px;" onclick="downloadBillImage()">📥 Download Bill Photo (Send in WhatsApp)</button>
+    <button type="button" class="btn-wa" style="margin-top:0;" id="reopenWaBtn">📲 Open WhatsApp with Bill</button>
   </div>
 </div>
 
@@ -338,22 +332,22 @@
   <div class="modal">
     <div class="modal-head">
       <h3>🔐 Owner Master Control</h3>
-      <button class="close-x" onclick="closeModal('adminModal')">✕</button>
+      <button type="button" class="close-x" onclick="closeModal('adminModal')">✕</button>
     </div>
 
     <div id="adminLoginBox">
-      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Enter your 6-digit Owner PIN to manage products, categories, seasons, and order records:</p>
+      <p style="font-size:13px; color:#64748b; margin-bottom:10px;">Enter your 6-digit Owner PIN (161980) to manage products, categories, seasons, and order records:</p>
       <div class="form-group">
         <input type="password" id="pinInput" placeholder="Enter Owner PIN" inputmode="numeric">
       </div>
-      <button class="btn-blue" style="width:100%; padding:12px;" onclick="verifyAdminPin()">Unlock Owner Dashboard</button>
+      <button type="button" class="btn-blue" style="width:100%; padding:12px;" onclick="verifyAdminPin()">Unlock Owner Dashboard</button>
     </div>
 
     <div id="adminPanelBox" style="display:none;">
       <div class="admin-tabs">
-        <button class="admin-tab active" id="tabBtnProducts" onclick="switchAdminTab('products')">📦 Products</button>
-        <button class="admin-tab" id="tabBtnOrders" onclick="switchAdminTab('orders')">📋 Records</button>
-        <button class="admin-tab" id="tabBtnSettings" onclick="switchAdminTab('settings')">⚙️ Theme, Logo &amp; QR</button>
+        <button type="button" class="admin-tab active" id="tabBtnProducts" onclick="switchAdminTab('products')">📦 Products</button>
+        <button type="button" class="admin-tab" id="tabBtnOrders" onclick="switchAdminTab('orders')">📋 Records</button>
+        <button type="button" class="admin-tab" id="tabBtnSettings" onclick="switchAdminTab('settings')">⚙️ Theme, Logo &amp; QR</button>
       </div>
 
       <div id="adminTabProducts">
@@ -386,16 +380,16 @@
             <label>Or Icon Emoji / Direct Image URL</label>
             <input type="text" id="newProdImg" placeholder="🔦 or https://...">
           </div>
-          <button class="btn-wa" style="margin-top:4px;" onclick="addNewProduct()">➕ Add Product</button>
+          <button type="button" class="btn-wa" style="margin-top:4px;" onclick="addNewProduct()">➕ Add Product</button>
         </div>
 
-        <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border); margin-bottom:14px;">
+        <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:14px;">
           <h4 style="margin-bottom:6px;">⚡ Bulk Add Multiple Products &amp; Categories</h4>
-          <p style="font-size:11px; color:var(--muted); margin-bottom:6px;">Type one product per line: <strong>Product Name | Category | Rate</strong> (Rate is optional)</p>
+          <p style="font-size:11px; color:#64748b; margin-bottom:6px;">Type one product per line: <strong>Product Name | Category | Rate</strong> (Rate is optional)</p>
           <div class="form-group">
             <textarea id="bulkProductsInput" rows="4" placeholder="LED Torch | Lights | 120&#10;Cricket Bat | Sports | 350&#10;Gift Mug | Gifts"></textarea>
           </div>
-          <button class="btn-blue" style="width:100%;" onclick="bulkAddProducts()">⚡ Add All Listed Products</button>
+          <button type="button" class="btn-blue" style="width:100%;" onclick="bulkAddProducts()">⚡ Add All Listed Products</button>
         </div>
 
         <h4 style="margin-bottom:8px;">✏️ Manage All Products (<span id="adminProdCount">0</span> Items)</h4>
@@ -409,14 +403,14 @@
           <div class="stat-box"><strong id="statTotalRevenue">₹0</strong><span>Successful Sales</span></div>
         </div>
         <div style="display:flex; gap:6px; margin-bottom:10px;">
-          <button class="cat-chip active" id="ordFilterAll" onclick="setOrderFilter('All')">All</button>
-          <button class="cat-chip" id="ordFilterPending" onclick="setOrderFilter('Pending')">Pending</button>
-          <button class="cat-chip" id="ordFilterSuccessful" onclick="setOrderFilter('Successful')">Successful</button>
-          <button class="cat-chip" id="ordFilterCancelled" onclick="setOrderFilter('Cancelled')">Cancelled</button>
+          <button type="button" class="cat-chip active" id="ordFilterAll" onclick="setOrderFilter('All')">All</button>
+          <button type="button" class="cat-chip" id="ordFilterPending" onclick="setOrderFilter('Pending')">Pending</button>
+          <button type="button" class="cat-chip" id="ordFilterSuccessful" onclick="setOrderFilter('Successful')">Successful</button>
+          <button type="button" class="cat-chip" id="ordFilterCancelled" onclick="setOrderFilter('Cancelled')">Cancelled</button>
         </div>
         <div id="adminOrderList" style="margin-bottom:16px;"></div>
 
-        <h4 style="margin-bottom:8px;">⭐ Manage Customer Reviews</h4>
+        <h4 style="margin-bottom:8px;">⭐ Manage Customer Ratings</h4>
         <div id="adminReviewsList"></div>
       </div>
 
@@ -447,7 +441,7 @@
           </div>
         </div>
 
-        <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border); margin-bottom:12px;">
+        <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:12px;">
           <div class="form-group">
             <label>Upload Customized Shop Logo</label>
             <input type="file" accept="image/*" onchange="uploadShopLogo(this)">
@@ -472,7 +466,7 @@
             <label>Firebase Realtime DB URL (Optional — for instant multi-phone live sync)</label>
             <input type="url" id="cfgFirebase" placeholder="https://firebaseio.com">
           </div>
-          <button class="btn-blue" style="width:100%; padding:11px;" onclick="saveShopSettings()">💾 Save All Settings &amp; Theme</button>
+          <button type="button" class="btn-blue" style="width:100%; padding:11px;" onclick="saveShopSettings()">💾 Save All Settings &amp; Theme</button>
         </div>
 
         <div id="qrPrintBox" style="background:#fff; padding:16px; border:2px dashed #0f172a; border-radius:14px; text-align:center;">
@@ -484,8 +478,8 @@
           <p style="font-size:11px; color:#16a34a; font-weight:800; margin-top:8px;">Tap "📲 Install App" after scanning for 1-tap ordering!</p>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-          <button class="btn-wa" style="margin:0;" onclick="downloadShopQrPng()">⬇️ Download QR Photo</button>
-          <button class="btn-blue" style="padding:12px;" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button type="button" class="btn-wa" style="margin:0;" onclick="downloadShopQrPng()">⬇️ Download QR Photo</button>
+          <button type="button" class="btn-blue" style="padding:12px;" onclick="window.print()">🖨️ Print / Save PDF</button>
         </div>
       </div>
     </div>
@@ -496,11 +490,14 @@
   <div><strong>BHARAT SPORTS GIFT</strong> • Handled by Jomta Ram &amp; Mangilal</div>
   <div id="footerAddrText">Tiruchirappalli, Tamil Nadu</div>
   <div style="color:#991b1b; font-weight:700; margin-top:4px;">No Warranty • No Return • No Exchange</div>
-  <button class="owner-link" onclick="openAdminModal()">🔐 Owner Login (Manage Shop)</button>
+  <div class="footer-btns">
+    <button type="button" class="rate-pill-btn" onclick="openReviewModal()">⭐ Rate Us</button>
+    <button type="button" class="owner-link" onclick="openAdminModal()">🔐 Owner Login (Manage Shop)</button>
+  </div>
 </footer>
 
 <script>
-  const DEFAULT_CONFIG = {
+  var DEFAULT_CONFIG = {
     whatsapp: "919486908837",
     pin: "161980",
     address: "Tiruchirappalli, Tamil Nadu",
@@ -513,7 +510,7 @@
     bannerText: ""
   };
 
-  const DEFAULT_PRODUCTS = [
+  var DEFAULT_PRODUCTS = [
     { id: 1, name: "V9 Heavy Duty Nail Clipper", cat: "Accessories", price: 89, img: "✂️", inStock: true },
     { id: 2, name: "High-Speed 35W Mobile Charger", cat: "Electric", price: 249, img: "🔌", inStock: true },
     { id: 3, name: "Mini Portable Bluetooth Speaker", cat: "Electric", price: 349, img: "🔊", inStock: true },
@@ -524,30 +521,49 @@
     { id: 8, name: "LED Crystal Gift Table Lamp", cat: "Gifts", price: 229, img: "🪔", inStock: true }
   ];
 
-  let shopConfig = Object.assign({}, DEFAULT_CONFIG, JSON.parse(localStorage.getItem("bsg_config_v4")) || {});
-  let products = JSON.parse(localStorage.getItem("bsg_products_v4")) || DEFAULT_PRODUCTS;
-  let orders = JSON.parse(localStorage.getItem("bsg_orders_v4")) || [];
-  let reviews = JSON.parse(localStorage.getItem("bsg_reviews_v4")) || [
+  function loadStorage(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function mergeObjects(base, extra) {
+    var out = {};
+    var k;
+    for (k in base) { if (base.hasOwnProperty(k)) out[k] = base[k]; }
+    if (extra) {
+      for (k in extra) { if (extra.hasOwnProperty(k)) out[k] = extra[k]; }
+    }
+    return out;
+  }
+
+  var shopConfig = mergeObjects(DEFAULT_CONFIG, loadStorage("bsg_config_v8", null));
+  var products = loadStorage("bsg_products_v8", DEFAULT_PRODUCTS);
+  var orders = loadStorage("bsg_orders_v8", []);
+  var reviews = loadStorage("bsg_reviews_v8", [
     { id: 1, name: "Karthik R.", rating: 5, comment: "Best wholesale rates in Trichy and fast parcel dispatch!", date: "Recent" }
-  ];
-  let cart = JSON.parse(localStorage.getItem("bsg_cart_v4")) || {};
-  let selectedCategory = "All";
-  let orderFilter = "All";
-  let selectedStarRating = 5;
-  let processedStudioDataUrl = "";
-  let lastGeneratedBill = null;
-  let deferredPrompt = null;
+  ]);
+  var cart = loadStorage("bsg_cart_v8", {});
+  var selectedCategory = "All";
+  var orderFilter = "All";
+  var selectedStarRating = 5;
+  var processedStudioDataUrl = "";
+  var lastGeneratedBill = null;
+  var deferredPrompt = null;
 
   function applyShopBranding() {
-    document.documentElement.style.setProperty("--dark", shopConfig.colorDark || "#0f172a");
-    document.documentElement.style.setProperty("--primary-dark", shopConfig.colorPrimaryDark || shopConfig.colorPrimary || "#1e3a8a");
-    document.documentElement.style.setProperty("--primary", shopConfig.colorPrimary || "#2563eb");
-
+    var hdr = document.getElementById("mainHeader");
+    if (hdr) {
+      hdr.style.background = "linear-gradient(135deg, " + (shopConfig.colorDark || "#0f172a") + " 0%, " + (shopConfig.colorPrimaryDark || "#1e3a8a") + " 100%)";
+    }
     document.getElementById("headerAddrText").textContent = shopConfig.address || "Tiruchirappalli, Tamil Nadu";
     document.getElementById("footerAddrText").textContent = shopConfig.address || "Tiruchirappalli, Tamil Nadu";
     document.getElementById("headerMapLink").href = shopConfig.mapUrl || ("https://" + "google.com");
 
-    const bannerEl = document.getElementById("festivalBanner");
+    var bannerEl = document.getElementById("festivalBanner");
     if (shopConfig.bannerText && shopConfig.bannerText.trim()) {
       bannerEl.textContent = shopConfig.bannerText.trim();
       bannerEl.classList.add("show");
@@ -555,15 +571,15 @@
       bannerEl.classList.remove("show");
     }
 
-    const logoBox = document.getElementById("headerLogoBox");
+    var logoBox = document.getElementById("headerLogoBox");
     if (shopConfig.logo) {
-      logoBox.innerHTML = `<img src="${shopConfig.logo}" alt="Bharat Sports Gift Logo">`;
+      logoBox.innerHTML = '<img src="' + shopConfig.logo + '" alt="Bharat Sports Gift Logo">';
     } else {
       logoBox.textContent = "🛍️";
     }
   }
 
-  window.addEventListener("beforeinstallprompt", (e) => {
+  window.addEventListener("beforeinstallprompt", function(e) {
     e.preventDefault();
     deferredPrompt = e;
   });
@@ -579,25 +595,25 @@
 
   function uploadShopLogo(input) {
     if (!input.files || !input.files[0]) return;
-    const reader = new FileReader();
+    var reader = new FileReader();
     reader.onload = function(evt) {
-      const img = new Image();
-      img.onload = async function() {
-        const size = 200;
-        const canvas = document.createElement("canvas");
+      var img = new Image();
+      img.onload = function() {
+        var size = 200;
+        var canvas = document.createElement("canvas");
         canvas.width = size;
         canvas.height = size;
-        const ctx = canvas.getContext("2d");
+        var ctx = canvas.getContext("2d");
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, size, size);
-        const scale = Math.min((size - 16) / img.width, (size - 16) / img.height);
-        const w = Math.round(img.width * scale);
-        const h = Math.round(img.height * scale);
+        var scale = Math.min((size - 16) / img.width, (size - 16) / img.height);
+        var w = Math.round(img.width * scale);
+        var h = Math.round(img.height * scale);
         ctx.drawImage(img, Math.round((size - w) / 2), Math.round((size - h) / 2), w, h);
         shopConfig.logo = canvas.toDataURL("image/png");
         applyShopBranding();
         loadSettingsQr();
-        await pushToCloud();
+        pushToCloud();
         alert("Custom shop logo uploaded & applied!");
       };
       img.src = evt.target.result;
@@ -606,48 +622,48 @@
   }
 
   function cleanToWhiteBackground(file, callback) {
-    const reader = new FileReader();
+    var reader = new FileReader();
     reader.onload = function(evt) {
-      const img = new Image();
+      var img = new Image();
       img.onload = function() {
-        const size = 400;
-        const canvas = document.createElement("canvas");
+        var size = 400;
+        var canvas = document.createElement("canvas");
         canvas.width = size;
         canvas.height = size;
-        const ctx = canvas.getContext("2d");
+        var ctx = canvas.getContext("2d");
 
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, size, size);
 
-        const pad = 20;
-        const maxDim = size - pad * 2;
-        const scale = Math.min(maxDim / img.width, maxDim / img.height);
-        const w = Math.round(img.width * scale);
-        const h = Math.round(img.height * scale);
-        const x = Math.round((size - w) / 2);
-        const y = Math.round((size - h) / 2);
+        var pad = 20;
+        var maxDim = size - pad * 2;
+        var scale = Math.min(maxDim / img.width, maxDim / img.height);
+        var w = Math.round(img.width * scale);
+        var h = Math.round(img.height * scale);
+        var x = Math.round((size - w) / 2);
+        var y = Math.round((size - h) / 2);
 
         ctx.drawImage(img, x, y, w, h);
 
-        const imgData = ctx.getImageData(x, y, w, h);
-        const d = imgData.data;
-        const corners = [
+        var imgData = ctx.getImageData(x, y, w, h);
+        var d = imgData.data;
+        var corners = [
           [0, 0],
           [(w - 1) * 4, 0],
           [0, (h - 1) * w * 4],
           [(w - 1) * 4, (h - 1) * w * 4]
         ];
-        let bgR = 0, bgG = 0, bgB = 0;
-        corners.forEach(([cx, cy]) => {
-          const idx = cy + cx;
+        var bgR = 0, bgG = 0, bgB = 0;
+        for (var c = 0; c < corners.length; c++) {
+          var idx = corners[c][1] + corners[c][0];
           bgR += d[idx]; bgG += d[idx + 1]; bgB += d[idx + 2];
-        });
+        }
         bgR /= 4; bgG /= 4; bgB /= 4;
 
-        for (let i = 0; i < d.length; i += 4) {
-          const r = d[i], g = d[i + 1], b = d[i + 2];
-          const dist = Math.sqrt((r - bgR) ** 2 + (g - bgG) ** 2 + (b - bgB) ** 2);
-          const brightness = (r + g + b) / 3;
+        for (var i = 0; i < d.length; i += 4) {
+          var r = d[i], g = d[i + 1], b = d[i + 2];
+          var dist = Math.sqrt(Math.pow(r - bgR, 2) + Math.pow(g - bgG, 2) + Math.pow(b - bgB, 2));
+          var brightness = (r + g + b) / 3;
           if (dist < 42 || (brightness > 218 && Math.abs(r - g) < 15 && Math.abs(g - b) < 15)) {
             d[i] = 255; d[i + 1] = 255; d[i + 2] = 255;
           } else {
@@ -666,7 +682,7 @@
 
   function processStudioImage(input) {
     if (!input.files || !input.files[0]) return;
-    cleanToWhiteBackground(input.files[0], (dataUrl) => {
+    cleanToWhiteBackground(input.files[0], function(dataUrl) {
       processedStudioDataUrl = dataUrl;
       document.getElementById("studioPreviewImg").src = dataUrl;
       document.getElementById("studioPreviewWrap").style.display = "block";
@@ -675,66 +691,82 @@
 
   function updateExistingProductPhoto(index, input) {
     if (!input.files || !input.files[0]) return;
-    cleanToWhiteBackground(input.files[0], async (dataUrl) => {
+    cleanToWhiteBackground(input.files[0], function(dataUrl) {
       products[index].img = dataUrl;
-      await pushToCloud();
+      pushToCloud();
       renderProducts();
       renderAdminProducts();
       alert("Product photo cleaned to white background & updated!");
     });
   }
 
-  async function syncFromCloud() {
+  function syncFromCloud() {
     if (!shopConfig.firebaseUrl) return;
-    const base = shopConfig.firebaseUrl.replace(/\/$/, "");
+    var base = shopConfig.firebaseUrl.replace(/\/$/, "");
+    fetch(base + "/store.json")
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data) {
+          if (Array.isArray(data.products)) products = data.products;
+          if (Array.isArray(data.orders)) orders = data.orders;
+          if (Array.isArray(data.reviews)) reviews = data.reviews;
+          if (data.config) shopConfig = mergeObjects(shopConfig, data.config);
+          saveLocalAll();
+          applyShopBranding();
+          renderCategories();
+          renderProducts();
+          renderReviews();
+        }
+      })
+      .catch(function() {});
+  }
+
+  function saveLocalAll() {
     try {
-      const res = await fetch(base + "/store.json");
-      const data = await res.json();
-      if (data) {
-        if (Array.isArray(data.products)) products = data.products;
-        if (Array.isArray(data.orders)) orders = data.orders;
-        if (Array.isArray(data.reviews)) reviews = data.reviews;
-        if (data.config) shopConfig = Object.assign({}, shopConfig, data.config);
-        localStorage.setItem("bsg_products_v4", JSON.stringify(products));
-        localStorage.setItem("bsg_orders_v4", JSON.stringify(orders));
-        localStorage.setItem("bsg_reviews_v4", JSON.stringify(reviews));
-        localStorage.setItem("bsg_config_v4", JSON.stringify(shopConfig));
-        applyShopBranding();
-        renderCategories();
-        renderProducts();
-        renderReviews();
-      }
+      localStorage.setItem("bsg_products_v8", JSON.stringify(products));
+      localStorage.setItem("bsg_orders_v8", JSON.stringify(orders));
+      localStorage.setItem("bsg_reviews_v8", JSON.stringify(reviews));
+      localStorage.setItem("bsg_config_v8", JSON.stringify(shopConfig));
     } catch (e) {}
   }
 
-  async function pushToCloud() {
-    localStorage.setItem("bsg_products_v4", JSON.stringify(products));
-    localStorage.setItem("bsg_orders_v4", JSON.stringify(orders));
-    localStorage.setItem("bsg_reviews_v4", JSON.stringify(reviews));
-    localStorage.setItem("bsg_config_v4", JSON.stringify(shopConfig));
+  function pushToCloud() {
+    saveLocalAll();
     if (!shopConfig.firebaseUrl) return;
-    const base = shopConfig.firebaseUrl.replace(/\/$/, "");
-    try {
-      await fetch(base + "/store.json", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ products, orders, reviews, config: shopConfig })
-      });
-    } catch (e) {}
+    var base = shopConfig.firebaseUrl.replace(/\/$/, "");
+    fetch(base + "/store.json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ products: products, orders: orders, reviews: reviews, config: shopConfig })
+    }).catch(function() {});
   }
 
   function renderCategories() {
-    const uniqueCats = [...new Set(products.map(p => (p.cat || "General").trim()).filter(Boolean))];
-    const cats = ["All", ...uniqueCats];
-    const bar = document.getElementById("categoryBar");
-    bar.innerHTML = cats.map(c => {
-      const safe = c.replace(/'/g, "\\'");
-      return `<button class="cat-chip ${c === selectedCategory ? 'active' : ''}" onclick="setCategory('${safe}')">${c}</button>`;
-    }).join("");
+    var uniqueCats = [];
+    for (var i = 0; i < products.length; i++) {
+      var c = (products[i].cat || "General").trim();
+      if (c && uniqueCats.indexOf(c) === -1) {
+        uniqueCats.push(c);
+      }
+    }
+    var cats = ["All"].concat(uniqueCats);
+    var bar = document.getElementById("categoryBar");
+    var html = "";
+    for (var j = 0; j < cats.length; j++) {
+      var catName = cats[j];
+      var safe = catName.replace(/'/g, "\\'");
+      var activeCls = (catName === selectedCategory) ? " active" : "";
+      html += '<button type="button" class="cat-chip' + activeCls + '" onclick="setCategory(\'' + safe + '\')">' + catName + '</button>';
+    }
+    bar.innerHTML = html;
 
-    const dataList = document.getElementById("existingCatsList");
+    var dataList = document.getElementById("existingCatsList");
     if (dataList) {
-      dataList.innerHTML = uniqueCats.map(c => `<option value="${c}">`).join("");
+      var optHtml = "";
+      for (var k = 0; k < uniqueCats.length; k++) {
+        optHtml += '<option value="' + uniqueCats[k] + '">';
+      }
+      dataList.innerHTML = optHtml;
     }
   }
 
@@ -745,54 +777,56 @@
   }
 
   function renderProducts() {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const grid = document.getElementById("productGrid");
+    var q = document.getElementById("searchInput").value.trim().toLowerCase();
+    var grid = document.getElementById("productGrid");
+    var html = "";
 
-    const filtered = products.filter(p => {
-      const catName = (p.cat || "General").trim();
-      const matchCat = selectedCategory === "All" || catName === selectedCategory;
-      const matchQuery = !q || p.name.toLowerCase().includes(q) || catName.toLowerCase().includes(q);
-      return matchCat && matchQuery;
-    });
+    for (var i = 0; i < products.length; i++) {
+      var p = products[i];
+      var catName = (p.cat || "General").trim();
+      var matchCat = (selectedCategory === "All" || catName === selectedCategory);
+      var matchQuery = (!q || p.name.toLowerCase().indexOf(q) !== -1 || catName.toLowerCase().indexOf(q) !== -1);
+      if (!matchCat || !matchQuery) continue;
 
-    grid.innerHTML = filtered.map(p => {
-      const qty = cart[p.id] || 0;
-      const hasRate = Number(p.price) > 0;
-      const isImg = p.img && (p.img.startsWith("http://") || p.img.startsWith("https://") || p.img.startsWith("data:"));
+      var qty = cart[p.id] || 0;
+      var hasRate = Number(p.price) > 0;
+      var isImg = p.img && (p.img.indexOf("http://") === 0 || p.img.indexOf("https://") === 0 || p.img.indexOf("data:") === 0);
 
-      return `
-        <div class="card">
-          ${!p.inStock ? `<div class="out-overlay">OUT OF STOCK</div>` : ""}
-          <div class="prod-media">
-            ${isImg ? `<img src="${p.img}" alt="${p.name}">` : (p.img || "📦")}
-          </div>
-          <div class="prod-body">
-            <div class="prod-cat">${p.cat || "General"}</div>
-            <div class="prod-title">${p.name}</div>
-            <div class="price-row">
-              ${hasRate ? `<span class="price">₹${p.price}</span>` : `<span class="ask-rate">Ask Rate</span>`}
-            </div>
-            ${qty === 0
-              ? `<button class="add-btn" onclick="updateCart(${p.id}, 1)">+ Add to Order</button>`
-              : `<div class="qty-box">
-                   <button onclick="updateCart(${p.id}, -1)">−</button>
-                   <span>${qty}</span>
-                   <button onclick="updateCart(${p.id}, 1)">+</button>
-                 </div>`
-            }
-          </div>
-        </div>
-      `;
-    }).join("");
+      html += '<div class="card">';
+      if (!p.inStock) {
+        html += '<div class="out-overlay">OUT OF STOCK</div>';
+      }
+      html += '<div class="prod-media">';
+      html += isImg ? ('<img src="' + p.img + '" alt="' + p.name + '">') : (p.img || "📦");
+      html += '</div>';
+      html += '<div class="prod-body">';
+      html += '<div class="prod-cat">' + catName + '</div>';
+      html += '<div class="prod-title">' + p.name + '</div>';
+      html += '<div class="price-row">';
+      html += hasRate ? ('<span class="price">₹' + p.price + '</span>') : '<span class="ask-rate">Ask Rate</span>';
+      html += '</div>';
 
+      if (qty === 0) {
+        html += '<button type="button" class="add-btn" onclick="updateCart(' + p.id + ', 1)">+ Add to Order</button>';
+      } else {
+        html += '<div class="qty-box">' +
+                  '<button type="button" onclick="updateCart(' + p.id + ', -1)">−</button>' +
+                  '<span>' + qty + '</span>' +
+                  '<button type="button" onclick="updateCart(' + p.id + ', 1)">+</button>' +
+                '</div>';
+      }
+      html += '</div></div>';
+    }
+
+    grid.innerHTML = html;
     updateCartBar();
   }
 
   function updateCart(id, delta) {
-    const next = (cart[id] || 0) + delta;
+    var next = (cart[id] || 0) + delta;
     if (next <= 0) delete cart[id];
     else cart[id] = next;
-    localStorage.setItem("bsg_cart_v4", JSON.stringify(cart));
+    try { localStorage.setItem("bsg_cart_v8", JSON.stringify(cart)); } catch (e) {}
     renderProducts();
     if (document.getElementById("cartModal").classList.contains("open")) {
       renderCartItems();
@@ -800,62 +834,82 @@
   }
 
   function updateCartBar() {
-    let count = 0, total = 0;
-    for (const [id, qty] of Object.entries(cart)) {
-      const prod = products.find(p => p.id == id);
+    var count = 0, total = 0;
+    for (var id in cart) {
+      if (!cart.hasOwnProperty(id)) continue;
+      var qty = cart[id];
+      var prod = null;
+      for (var i = 0; i < products.length; i++) {
+        if (String(products[i].id) === String(id)) { prod = products[i]; break; }
+      }
       if (prod && prod.inStock) {
         count += qty;
         total += (Number(prod.price) || 0) * qty;
       }
     }
-    document.getElementById("cartCountLabel").textContent = `${count} Item${count === 1 ? '' : 's'}`;
+    document.getElementById("cartCountLabel").textContent = count + " Item" + (count === 1 ? "" : "s");
     document.getElementById("cartTotalLabel").textContent = total;
-    document.getElementById("cartBar").classList.toggle("show", count > 0);
+    if (count > 0) document.getElementById("cartBar").classList.add("show");
+    else document.getElementById("cartBar").classList.remove("show");
+  }
+
+  function openReviewModal() {
+    renderReviews();
+    document.getElementById("reviewModal").classList.add("open");
   }
 
   function setRating(stars) {
     selectedStarRating = stars;
-    const btns = document.querySelectorAll("#starSelector .star-btn");
-    btns.forEach((b, i) => b.classList.toggle("active", (5 - i) === stars));
+    var btns = document.querySelectorAll("#starSelector .star-btn");
+    for (var i = 0; i < btns.length; i++) {
+      if ((5 - i) === stars) btns[i].classList.add("active");
+      else btns[i].classList.remove("active");
+    }
   }
 
   function renderReviews() {
     document.getElementById("reviewCountHeader").textContent = reviews.length;
-    const list = document.getElementById("reviewsList");
+    var list = document.getElementById("reviewsList");
     if (!reviews.length) {
-      list.innerHTML = `<p style="font-size:12px; color:var(--muted);">No reviews yet. Be the first to review Bharat Sports Gift!</p>`;
+      list.innerHTML = '<p style="font-size:12px; color:#64748b;">No ratings yet.</p>';
       return;
     }
-    list.innerHTML = reviews.slice(0, 10).map(r => `
-      <div class="review-card">
-        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
-          <strong>${r.name}</strong>
-          <span style="color:#d97706;">${"⭐".repeat(r.rating)}</span>
-        </div>
-        <div style="font-size:13px; color:var(--text);">${r.comment}</div>
-      </div>
-    `).join("");
+    var html = "";
+    var limit = Math.min(reviews.length, 15);
+    for (var i = 0; i < limit; i++) {
+      var r = reviews[i];
+      var starsStr = "";
+      for (var s = 0; s < r.rating; s++) starsStr += "⭐";
+      html += '<div class="review-card">' +
+                '<div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">' +
+                  '<strong>' + r.name + '</strong>' +
+                  '<span style="color:#d97706;">' + starsStr + '</span>' +
+                '</div>' +
+                (r.comment ? ('<div style="font-size:13px; color:#1e293b;">' + r.comment + '</div>') : '') +
+              '</div>';
+    }
+    list.innerHTML = html;
   }
 
-  async function submitReview() {
-    const name = document.getElementById("revName").value.trim();
-    const comment = document.getElementById("revComment").value.trim();
-    if (!name || !comment) {
-      alert("Please enter your Name and Review comment.");
+  function submitReview() {
+    var name = document.getElementById("revName").value.trim();
+    var comment = document.getElementById("revComment").value.trim();
+    if (!name) {
+      alert("Please enter your Name.");
       return;
     }
     reviews.unshift({
       id: Date.now(),
-      name,
+      name: name,
       rating: selectedStarRating,
-      comment,
-      date: new Date().toLocaleDateString("en-IN")
+      comment: comment,
+      date: new Date().toLocaleDateString()
     });
     document.getElementById("revName").value = "";
     document.getElementById("revComment").value = "";
-    await pushToCloud();
+    pushToCloud();
     renderReviews();
-    alert("Thank you! Your review has been posted.");
+    alert("Thank you for rating Bharat Sports Gift!");
   }
 
   function openCartModal() {
@@ -868,61 +922,68 @@
   }
 
   function renderCartItems() {
-    const list = document.getElementById("cartItemsList");
-    let total = 0;
-    const rows = [];
+    var list = document.getElementById("cartItemsList");
+    var total = 0;
+    var html = "";
 
-    for (const [id, qty] of Object.entries(cart)) {
-      const p = products.find(item => item.id == id);
+    for (var id in cart) {
+      if (!cart.hasOwnProperty(id)) continue;
+      var qty = cart[id];
+      var p = null;
+      for (var i = 0; i < products.length; i++) {
+        if (String(products[i].id) === String(id)) { p = products[i]; break; }
+      }
       if (!p || !p.inStock) continue;
-      const rate = Number(p.price) || 0;
-      const sub = rate * qty;
+      var rate = Number(p.price) || 0;
+      var sub = rate * qty;
       total += sub;
-      rows.push(`
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
-          <div>
-            <div style="font-weight:700; font-size:14px;">${p.name}</div>
-            <div style="font-size:12px; color:var(--muted);">
-              ${rate > 0 ? `₹${rate} × ${qty} = <strong>₹${sub}</strong>` : `Qty: ${qty} (Ask Rate)`}
-            </div>
-          </div>
-          <div class="qty-box" style="width:92px;">
-            <button onclick="updateCart(${p.id}, -1)">−</button>
-            <span>${qty}</span>
-            <button onclick="updateCart(${p.id}, 1)">+</button>
-          </div>
-        </div>
-      `);
+
+      html += '<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #e2e8f0;">' +
+                '<div>' +
+                  '<div style="font-weight:700; font-size:14px;">' + p.name + '</div>' +
+                  '<div style="font-size:12px; color:#64748b;">' + (rate > 0 ? ('₹' + rate + ' × ' + qty + ' = <strong>₹' + sub + '</strong>') : ('Qty: ' + qty + ' (Ask Rate)')) + '</div>' +
+                '</div>' +
+                '<div class="qty-box" style="width:92px;">' +
+                  '<button type="button" onclick="updateCart(' + p.id + ', -1)">−</button>' +
+                  '<span>' + qty + '</span>' +
+                  '<button type="button" onclick="updateCart(' + p.id + ', 1)">+</button>' +
+                '</div>' +
+              '</div>';
     }
 
-    list.innerHTML = rows.length ? rows.join("") : "<p>Your order list is empty.</p>";
+    list.innerHTML = html || "<p>Your order list is empty.</p>";
     document.getElementById("modalTotal").textContent = total;
   }
 
-  async function generateAndSendBill() {
-    const name = document.getElementById("custName").value.trim();
-    const phone = document.getElementById("custPhone").value.trim();
-    const addr = document.getElementById("custAddress").value.trim();
-    const lorry = document.getElementById("custLorry").value.trim();
+  function generateAndSendBill() {
+    var name = document.getElementById("custName").value.trim();
+    var phone = document.getElementById("custPhone").value.trim();
+    var addr = document.getElementById("custAddress").value.trim();
+    var lorry = document.getElementById("custLorry").value.trim();
 
     if (!name || !phone) {
       alert("Please enter your Name and Mobile Number.");
       return;
     }
 
-    let waLines = [];
-    let orderedItems = [];
-    let total = 0;
-    let idx = 1;
+    var waLines = [];
+    var orderedItems = [];
+    var total = 0;
+    var idx = 1;
 
-    for (const [id, qty] of Object.entries(cart)) {
-      const p = products.find(item => item.id == id);
+    for (var id in cart) {
+      if (!cart.hasOwnProperty(id)) continue;
+      var qty = cart[id];
+      var p = null;
+      for (var i = 0; i < products.length; i++) {
+        if (String(products[i].id) === String(id)) { p = products[i]; break; }
+      }
       if (!p || !p.inStock) continue;
-      const rate = Number(p.price) || 0;
-      const sub = rate * qty;
+      var rate = Number(p.price) || 0;
+      var sub = rate * qty;
       total += sub;
-      waLines.push(rate > 0 ? `${idx}. ${p.name} | Qty:${qty} | ₹${sub}` : `${idx}. ${p.name} | Qty:${qty} | Ask Rate`);
-      orderedItems.push({ name: p.name, qty, price: rate, subtotal: sub });
+      waLines.push(rate > 0 ? (idx + ". " + p.name + " | Qty:" + qty + " | Rs." + sub) : (idx + ". " + p.name + " | Qty:" + qty + " | Ask Rate"));
+      orderedItems.push({ name: p.name, qty: qty, price: rate, subtotal: sub });
       idx++;
     }
 
@@ -931,186 +992,129 @@
       return;
     }
 
-    const orderId = "BSG-" + String(Date.now()).slice(-6);
-    const nowStr = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+    var orderId = "BSG-" + String(Date.now()).slice(-6);
+    var dateStr = new Date().toLocaleString();
 
-    const billObj = {
-      orderId,
-      date: nowStr,
+    var billObj = {
+      orderId: orderId,
+      date: dateStr,
       customerName: name,
       customerPhone: phone,
       address: addr || "",
       lorryName: lorry || "",
       items: orderedItems,
-      total,
+      total: total,
       status: "Pending"
     };
     lastGeneratedBill = billObj;
 
-    orders.unshift(Object.assign({}, billObj, {
+    orders.unshift({
+      orderId: orderId,
+      date: dateStr,
+      customerName: name,
+      customerPhone: phone,
       address: addr || "Not specified",
-      lorryName: lorry || "Not specified"
-    }));
-    await pushToCloud();
+      lorryName: lorry || "Not specified",
+      items: orderedItems,
+      total: total,
+      status: "Pending"
+    });
+    pushToCloud();
 
-    const tableRows = orderedItems.map((it, i) => `
-      <tr>
-        <td>${i + 1}. ${it.name}</td>
-        <td style="text-align:center;">${it.qty}</td>
-        <td style="text-align:right;">${it.price > 0 ? "₹" + it.price : "-"}</td>
-        <td style="text-align:right; font-weight:700;">${it.subtotal > 0 ? "₹" + it.subtotal : "Ask Rate"}</td>
-      </tr>
-    `).join("");
-
-    document.getElementById("billPaperPreview").innerHTML = `
-      <div style="text-align:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px;">
-        <strong style="font-size:17px;">BHARAT SPORTS GIFT</strong><br>
-        <span style="font-size:11px; color:#334155;">Handled by Jomta Ram &amp; Mangilal</span><br>
-        <span style="font-size:11px; color:#64748b;">${shopConfig.address}</span>
-      </div>
-      <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:8px;">
-        <span><strong>Bill No:</strong> ${orderId}</span>
-        <span>${nowStr}</span>
-      </div>
-      <div style="font-size:12px; margin-top:6px;">
-        <strong>Customer:</strong> ${name} (${phone})<br>
-        ${addr ? `<strong>Address:</strong> ${addr}<br>` : ""}
-        ${lorry ? `<strong>Lorry Name:</strong> ${lorry}<br>` : ""}
-      </div>
-      <table class="bill-table">
-        <thead>
-          <tr><th>Item</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr>
-        </thead>
-        <tbody>${tableRows}</tbody>
-      </table>
-      <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; border-top:1px dashed #0f172a; padding-top:8px;">
-        <span>GRAND TOTAL</span>
-        <span>₹${total}</span>
-      </div>
-      <div style="text-align:center; font-size:11px; color:#991b1b; font-weight:800; margin-top:8px;">
-        No Warranty • No Return • No Exchange
-      </div>
-    `;
-
-    let extraLines = "";
-    if (addr) extraLines += `\nAddress: ${addr}`;
-    if (lorry) extraLines += `\nLorry Name: ${lorry}`;
-
-    const waBillText =
-      `==============================\n` +
-      `     BHARAT SPORTS GIFT\n` +
-      ` Handled by Jomta Ram & Mangilal\n` +
-      `==============================\n` +
-      `Bill No : ${orderId}\n` +
-      `Date    : ${nowStr}\n` +
-      `Name    : ${name}\n` +
-      `Phone   : ${phone}` +
-      extraLines + `\n` +
-      `------------------------------\n` +
-      waLines.join("\n") + `\n` +
-      `------------------------------\n` +
-      `TOTAL AMOUNT : Rs.${total}\n` +
-      `==============================\n` +
-      `No Warranty • No Return • No Exchange`;
-
-    const waNumber = (shopConfig.whatsapp || "919486908837").replace(/\D/g, "");
-    const waUrl = "https://" + "wa.me/" + waNumber + "?text=" + encodeURIComponent(waBillText);
-
-    document.getElementById("reopenWaBtn").onclick = () => window.open(waUrl, "_blank");
-
-    cart = {};
-    localStorage.removeItem("bsg_cart_v4");
-    closeModal("cartModal");
-    renderProducts();
-    document.getElementById("billModal").classList.add("open");
-    window.open(waUrl, "_blank");
-  }
-
-  function downloadBillImage() {
-    if (!lastGeneratedBill) return;
-    const b = lastGeneratedBill;
-    const canvas = document.createElement("canvas");
-    const rowH = 26;
-    const height = 270 + b.items.length * rowH;
-    canvas.width = 520;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.strokeStyle = "#0f172a";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
-
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 22px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("BHARAT SPORTS GIFT", 260, 44);
-
-    ctx.font = "bold 13px sans-serif";
-    ctx.fillStyle = "#1e3a8a";
-    ctx.fillText("Handled by Jomta Ram & Mangilal", 260, 64
-return `
-o.orderId • {o.customerName}
-${o.status}
-📞 o.customerPhone • 🕒 {o.date}
-
-📍 Address: o.address • 🚚 Lorry: {o.lorryName || "Not specified"}
-${itemSummary}
-Total Order Value: ₹${o.total}
-✅ Mark Successful
-⏳ Pending
-✕ Cancelled
-`;}).join("");
+    var tableRows = "";
+    for (var j = 0; j < orderedItems.length; j++) {
+      var it = orderedItems[j];
+      tableRows += '<tr>' +
+        '<td>' + (j + 1) + '. ' + it.name + '</td>' +
+        '<td style="text-align:center;">' + it.qty + '</td>' +
+        '<td style="text-align:right;">' + (it.price > 0 ? ("₹" + it.price) : "-") + '</td>' +
+        '<td style="text-align:right; font-weight:700;">' + (it
+cancelled" : "st-pending");
+var itemSummary = "";
+if (o.items && o.items.length) {
+for (var k = 0; k < o.items.length; k++) {
+var it = o.items[k];
+itemSummary += it.name + " × " + it.qty + " " + (it.subtotal > 0 ? ("(₹" + it.subtotal + ")") : "(Ask Rate)") + "
+";
 }
-async function setOrderStatus(index, newStatus) {
-if (index < 0) return;
+}
+html += '' +
+'' +
+'' + o.orderId + ' • ' + o.customerName + '' +
+'' + o.status + '' +
+'' +
+'' +
+'📞 ' + o.customerPhone + ' • 🕒 ' + o.date + '
+' +
+'📍 Address: ' + o.address + ' • 🚚 Lorry: ' + (o.lorryName || "Not specified") +
+'' +
+'' +
+itemSummary +
+'Total Order Value: ₹' + o.total + '' +
+'' +
+'' +
+'✅ Mark Successful' +
+'⏳ Pending' +
+'✕ Cancelled' +
+'' +
+'';
+}
+list.innerHTML = html || ('No ' + orderFilter.toLowerCase() + ' orders recorded yet.');
+}
+function setOrderStatus(index, newStatus) {
+if (index < 0 || index >= orders.length) return;
 orders[index].status = newStatus;
-await pushToCloud();
+pushToCloud();
 renderAdminOrders();
 }
 function renderAdminReviews() {
-const box = document.getElementById("adminReviewsList");
+var box = document.getElementById("adminReviewsList");
 if (!reviews.length) {
-box.innerHTML = <p style="font-size:12px; color:var(--muted);">No customer reviews yet.</p>;
+box.innerHTML = 'No customer ratings yet.';
 return;
 }
-box.innerHTML = reviews.map((r, idx) => `
-r.name ({r.rating}⭐)
-${r.comment}
-🗑️
-`).join("");
+var html = "";
+for (var i = 0; i < reviews.length; i++) {
+var r = reviews[i];
+html += '' +
+'' +
+'' + r.name + ' (' + r.rating + '⭐)' +
+'' + (r.comment || "No text comment") + '' +
+'' +
+'🗑️' +
+'';
 }
-async function deleteReview(index) {
-if (confirm("Delete this review?")) {
+box.innerHTML = html;
+}
+function deleteReview(index) {
+if (confirm("Delete this rating?")) {
 reviews.splice(index, 1);
-await pushToCloud();
+pushToCloud();
 renderReviews();
 renderAdminReviews();
 }
 }
 function loadSettingsQr() {
-const currentUrl = "https://" + "rajesh4077-india.github.io" + "/bharatsportgift/";
-const qrApi = "https://" + "quickchart.io" + "/qr?size=260&text=" + encodeURIComponent(currentUrl);
+var currentUrl = "https://" + "rajesh4077-india.github.io" + "/bharatsportgift/";
+var qrApi = "https://" + "quickchart.io" + "/qr?size=260&text=" + encodeURIComponent(currentUrl);
 document.getElementById("settingsQrImage").src = qrApi;
-const logoHolder = document.getElementById("qrSettingLogo");
+var logoHolder = document.getElementById("qrSettingLogo");
 logoHolder.innerHTML = shopConfig.logo
-? <img src="${shopConfig.logo}" style="width:54px; height:54px; object-fit:contain; border-radius:10px;">
+? ('')
 : "";
 }
 function downloadShopQrPng() {
-const img = document.getElementById("settingsQrImage");
+var img = document.getElementById("settingsQrImage");
 if (!img || !img.src) return;
 fetch(img.src)
-.then(res => res.blob())
-.then(blob => {
-const a = document.createElement("a");
+.then(function(res) { return res.blob(); })
+.then(function(blob) {
+var a = document.createElement("a");
 a.href = URL.createObjectURL(blob);
 a.download = "BharatSportsGift_Counter_QR.png";
 a.click();
 })
-.catch(() => window.open(img.src, "_blank"));
+.catch(function() { window.open(img.src, "_blank"); });
 }
 applyShopBranding();
 renderCategories();
