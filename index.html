@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0f172a">
-<title>Bharat Sports Gift</title>
+<title>Bharat Sports Gift — Wholesale Only</title>
 <link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;text-decoration:none;font-family:system-ui,-apple-system,sans-serif}
@@ -25,6 +25,7 @@ header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:14p
 .cbar{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid #e2e8f0}
 .chip{padding:6px 14px;border-radius:99px;border:1px solid #cbd5e1;background:#f8fafc;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .chip.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.wstrip{background:#eff6ff;color:#1e3a8a;font-size:12px;font-weight:800;padding:7px 10px;text-align:center;border-bottom:1px solid #bfdbfe}
 .tstrip{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px;background:#fef2f2;color:#991b1b;font-size:11px;font-weight:800;padding:7px;border-bottom:1px solid #fecaca}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px;max-width:960px;margin:0 auto}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -55,7 +56,10 @@ header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:14p
 .fg label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#64748b}
 .fg input,.fg textarea{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
 .pbox{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px;border-radius:8px;font-size:12px;font-weight:800;text-align:center;margin:8px 0}
+.minbox{background:#fffbeb;border:1px solid #f59e0b;color:#92400e;padding:9px;border-radius:8px;font-size:12px;font-weight:800;text-align:center;margin:8px 0}
+.minbox.ok{background:#dcfce7;border-color:#16a34a;color:#166534}
 .bwa{width:100%;padding:13px;background:#16a34a;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px}
+.bwa:disabled{background:#94a3b8;cursor:not-allowed}
 .bbl{background:#2563eb;color:#fff;border:none;padding:9px 12px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
 .brd{background:#dc2626;color:#fff;border:none;padding:6px 9px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer}
 .atabs{display:flex;gap:6px;margin-bottom:12px}
@@ -96,19 +100,20 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
   <input type="text" class="sinput" id="sInp" placeholder="Search products or categories..." oninput="renderProducts()">
 </header>
 <div class="fban" id="fBan"></div>
+<div class="wstrip">🏢 WHOLESALE ONLY • Minimum Order: 10 Pieces</div>
 <div class="tstrip"><span>⚠️ No Warranty • No Return • No Exchange</span><span>🚚 Lorry Parcel &amp; Local Dispatch</span></div>
 <div class="cbar" id="catBar"></div>
 <div class="grid" id="pGrid"></div>
 
 <div class="cbar-float" id="cBar" onclick="openModal('cartModal')">
-  <div><strong id="cCnt">0 Items</strong> • Order List Ready</div>
+  <div><strong id="cCnt">0 Pieces</strong> • <span id="cHint">Min 10 pcs</span></div>
   <div style="font-weight:800;font-size:16px">View Bill ₹<span id="cTot">0</span> →</div>
 </div>
 
 <div class="mbg" id="revModal">
   <div class="modal">
     <div class="mhead"><h3>⭐ Rate Us</h3><button type="button" class="cx" onclick="closeModal('revModal')">✕</button></div>
-    <div style="display:flex;gap:6px;margin-bottom:10px" id="sSel">
+    <div style="display:flex;gap:6px;margin-bottom:8px" id="sSel">
       <button type="button" class="sbtn active" onclick="setRating(5)">5⭐</button>
       <button type="button" class="sbtn" onclick="setRating(4)">4⭐</button>
       <button type="button" class="sbtn" onclick="setRating(3)">3⭐</button>
@@ -116,32 +121,36 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
       <button type="button" class="sbtn" onclick="setRating(1)">1⭐</button>
     </div>
     <div class="fg"><input type="text" id="rName" placeholder="Your Name *"></div>
-    <div class="fg"><textarea id="rComm" rows="2" placeholder="Comment (optional)"></textarea></div>
-    <button type="button" class="bwa" onclick="submitReview()">Submit Rating</button>
+    <div class="fg"><textarea id="rComm" rows="2" placeholder="Feedback (optional)"></textarea></div>
+    <button type="button" class="bbl" style="width:100%;padding:10px" onclick="submitReview()">Submit Rating</button>
   </div>
 </div>
 
 <div class="mbg" id="cartModal">
   <div class="modal">
-    <div class="mhead"><h3>🧾 Your Order Bill</h3><button type="button" class="cx" onclick="closeModal('cartModal')">✕</button></div>
+    <div class="mhead"><h3>🧾 Wholesale Order Bill</h3><button type="button" class="cx" onclick="closeModal('cartModal')">✕</button></div>
     <div id="cList" style="margin-bottom:10px"></div>
-    <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:8px 0;border-top:2px solid #e2e8f0;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:6px 0;color:#1e3a8a">
+      <span>Total Pieces Selected:</span><span><span id="mQty">0</span> / 10 Min Pieces</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:8px 0;border-top:2px solid #e2e8f0;margin-bottom:8px">
       <span>Total Bill:</span><span>₹<span id="mTot">0</span></span>
     </div>
-    <div class="fg"><label>Your Name *</label><input type="text" id="uName" placeholder="Enter your name"></div>
+    <div class="minbox" id="minNotice">🏢 Wholesale Only: Minimum 10 pieces required to order</div>
+    <div class="fg"><label>Your Name / Shop Name *</label><input type="text" id="uName" placeholder="Enter your name or shop name"></div>
     <div class="fg"><label>Mobile Number *</label><input type="tel" id="uPhone" placeholder="10-digit mobile number"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
       <div class="fg"><label>Delivery Address (Optional)</label><input type="text" id="uAddr" placeholder="Town / Street"></div>
       <div class="fg"><label>Lorry Name (Optional)</label><input type="text" id="uLorry" placeholder="Lorry / Transport"></div>
     </div>
     <div class="pbox">⚠️ No Warranty • No Return • No Exchange</div>
-    <button type="button" class="bwa" onclick="sendBill()">📲 Send Order Bill on WhatsApp</button>
+    <button type="button" class="bwa" id="sendWaBtn" onclick="sendBill()">📲 Send Order Bill on WhatsApp</button>
   </div>
 </div>
 
 <div class="mbg" id="billModal">
   <div class="modal">
-    <div class="mhead"><h3>📄 Order Bill</h3><button type="button" class="cx" onclick="closeModal('billModal')">✕</button></div>
+    <div class="mhead"><h3>📄 Wholesale Order Bill</h3><button type="button" class="cx" onclick="closeModal('billModal')">✕</button></div>
     <div class="bpaper" id="bPrev"></div>
     <button type="button" class="bbl" style="width:100%;padding:11px;margin-bottom:8px" onclick="dlBill()">📥 Download Bill Photo</button>
     <button type="button" class="bwa" style="margin-top:0" id="waAgain">📲 Open WhatsApp with Bill</button>
@@ -185,7 +194,7 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
       <div id="tSet" style="display:none">
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px">
           <button type="button" class="chip" onclick="setTheme('#0f172a','#1e3a8a','')">🔵 Blue</button>
-          <button type="button" class="chip" onclick="setTheme('#7c2d12','#b45309','🪔 Diwali Special Offers!')">🪔 Diwali</button>
+          <button type="button" class="chip" onclick="setTheme('#7c2d12','#b45309','🪔 Diwali Special Wholesale Offers!')">🪔 Diwali</button>
           <button type="button" class="chip" onclick="setTheme('#14532d','#15803d','🌾 Happy Pongal Festival!')">🌾 Pongal</button>
         </div>
         <div class="fg"><label>Festival Banner Text</label><input type="text" id="cBan" placeholder="Optional banner text"></div>
@@ -198,9 +207,9 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
         <button type="button" class="bbl" style="width:100%;padding:10px;margin-bottom:12px" onclick="saveSet()">💾 Save Settings</button>
         <div id="qrBox" style="background:#fff;padding:14px;border:2px dashed #0f172a;border-radius:12px;text-align:center">
           <h3>BHARAT SPORTS GIFT</h3>
-          <p style="font-size:11px;color:#1e40af;font-weight:700">Handled by Jomta Ram &amp; Mangilal</p>
+          <p style="font-size:11px;color:#1e40af;font-weight:700">Wholesale Only • Handled by Jomta Ram &amp; Mangilal</p>
           <img id="qrImg" src="" crossorigin="anonymous" style="width:200px;height:200px;margin:8px 0">
-          <p style="font-size:11px;color:#16a34a;font-weight:800">Scan QR to Order &amp; Tap "📲 Install App"</p>
+          <p style="font-size:11px;color:#16a34a;font-weight:800">Scan QR to Order (Min 10 Pieces) &amp; Tap "📲 Install App"</p>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
           <button type="button" class="bwa" style="margin:0" onclick="dlQr()">⬇️ Download QR</button>
@@ -212,9 +221,9 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 </div>
 
 <footer>
-  <div><strong>BHARAT SPORTS GIFT</strong> • Handled by Jomta Ram &amp; Mangilal</div>
-  <div id="fAddr">Tiruchirappalli, Tamil Nadu</div>
-  <div style="color:#991b1b;font-weight:700;margin-top:4px">No Warranty • No Return • No Exchange</div>
+  <div><strong>BHARAT SPORTS GIFT</strong> • <strong>Wholesale Only</strong></div>
+  <div>Handled by Jomta Ram &amp; Mangilal • <span id="fAddr">Tiruchirappalli, Tamil Nadu</span></div>
+  <div style="color:#991b1b;font-weight:700;margin-top:4px">Minimum Order: 10 Pieces • No Warranty • No Return • No Exchange</div>
   <div class="fbtns">
     <button type="button" class="rpill" onclick="openModal('revModal')">⭐ Rate Us</button>
     <button type="button" class="olink" onclick="openAdm()">🔐 Owner Login (Manage Shop)</button>
@@ -222,6 +231,7 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 </footer>
 
 <script>
+var MIN_PIECES=10;
 var cfg={whatsapp:"919486908837",pin:"161980",address:"Tiruchirappalli, Tamil Nadu",mapUrl:"https://google.com",logo:"",firebaseUrl:"",c1:"#0f172a",c2:"#1e3a8a",ban:""};
 var prods=[
   {id:1,name:"V9 Heavy Duty Nail Clipper",cat:"Accessories",price:89,img:"✂️",ok:true},
@@ -235,20 +245,20 @@ var prods=[
 ];
 var ords=[],revs=[],cart={},selCat="All",selStar=5,tempImg="",lastBill=null,defPrompt=null;
 try{
-  var sc=localStorage.getItem("bsg_c11");if(sc){var p=JSON.parse(sc);for(var k in p)cfg[k]=p[k];}
-  var sp=localStorage.getItem("bsg_p11");if(sp)prods=JSON.parse(sp);
-  var so=localStorage.getItem("bsg_o11");if(so)ords=JSON.parse(so);
-  var sr=localStorage.getItem("bsg_r11");if(sr)revs=JSON.parse(sr);
-  var sk=localStorage.getItem("bsg_k11");if(sk)cart=JSON.parse(sk);
+  var sc=localStorage.getItem("bsg_c12");if(sc){var p=JSON.parse(sc);for(var k in p)cfg[k]=p[k];}
+  var sp=localStorage.getItem("bsg_p12");if(sp)prods=JSON.parse(sp);
+  var so=localStorage.getItem("bsg_o12");if(so)ords=JSON.parse(so);
+  var sr=localStorage.getItem("bsg_r12");if(sr)revs=JSON.parse(sr);
+  var sk=localStorage.getItem("bsg_k12");if(sk)cart=JSON.parse(sk);
 }catch(e){}
 
 function saveAll(){
   try{
-    localStorage.setItem("bsg_c11",JSON.stringify(cfg));
-    localStorage.setItem("bsg_p11",JSON.stringify(prods));
-    localStorage.setItem("bsg_o11",JSON.stringify(ords));
-    localStorage.setItem("bsg_r11",JSON.stringify(revs));
-    localStorage.setItem("bsg_k11",JSON.stringify(cart));
+    localStorage.setItem("bsg_c12",JSON.stringify(cfg));
+    localStorage.setItem("bsg_p12",JSON.stringify(prods));
+    localStorage.setItem("bsg_o12",JSON.stringify(ords));
+    localStorage.setItem("bsg_r12",JSON.stringify(revs));
+    localStorage.setItem("bsg_k12",JSON.stringify(cart));
   }catch(e){}
   if(cfg.firebaseUrl){
     fetch(cfg.firebaseUrl.replace(/\/$/,"")+"/store.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({cfg:cfg,prods:prods,ords:ords,revs:revs})}).catch(function(){});
@@ -306,7 +316,8 @@ function renderProducts(){
       if(String(prods[j].id)===String(id)&&prods[j].ok){cnt+=cart[id];tot+=(Number(prods[j].price)||0)*cart[id];}
     }
   }
-  document.getElementById("cCnt").textContent=cnt+" Items";
+  document.getElementById("cCnt").textContent=cnt+" Piece"+(cnt===1?"":"s");
+  document.getElementById("cHint").textContent=cnt>=MIN_PIECES?"Ready to Order":"Add "+(MIN_PIECES-cnt)+" more";
   document.getElementById("cTot").textContent=tot;
   document.getElementById("cBar").classList.toggle("show",cnt>0);
 }
@@ -325,12 +336,12 @@ function openModal(id){
 function closeModal(id){document.getElementById(id).classList.remove("open");}
 
 function renderCart(){
-  var h="",tot=0;
+  var h="",tot=0,cnt=0;
   for(var id in cart){
     for(var i=0;i<prods.length;i++){
       var p=prods[i];
       if(String(p.id)===String(id)&&p.ok){
-        var r=Number(p.price)||0,sub=r*cart[id];tot+=sub;
+        var r=Number(p.price)||0,sub=r*cart[id];tot+=sub;cnt+=cart[id];
         h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e2e8f0">'+
            '<div><strong>'+p.name+'</strong><div style="font-size:12px;color:#64748b">'+(r>0?'₹'+r+' × '+cart[id]+' = ₹'+sub:'Qty: '+cart[id]+' (Ask Rate)')+'</div></div>'+
            '<div class="qbox" style="width:90px"><button type="button" onclick="updCart('+p.id+',-1)">−</button><span>'+cart[id]+'</span><button type="button" onclick="updCart('+p.id+',1)">+</button></div></div>';
@@ -338,27 +349,42 @@ function renderCart(){
     }
   }
   document.getElementById("cList").innerHTML=h||"<p>List is empty</p>";
+  document.getElementById("mQty").textContent=cnt;
   document.getElementById("mTot").textContent=tot;
+
+  var nb=document.getElementById("minNotice"),wb=document.getElementById("sendWaBtn");
+  if(cnt>=MIN_PIECES){
+    nb.className="minbox ok";
+    nb.textContent="✅ Wholesale Minimum Met ("+cnt+" Pieces Selected)";
+    wb.disabled=false;
+  }else{
+    nb.className="minbox";
+    nb.textContent="🏢 Wholesale Only: Add "+(MIN_PIECES-cnt)+" more piece"+((MIN_PIECES-cnt)===1?"":"s")+" (Minimum 10 pieces required)";
+    wb.disabled=true;
+  }
 }
 
 function sendBill(){
   var nm=document.getElementById("uName").value.trim(),ph=document.getElementById("uPhone").value.trim();
   var ad=document.getElementById("uAddr").value.trim(),lr=document.getElementById("uLorry").value.trim();
-  if(!nm||!ph){alert("Please enter Name and Mobile Number");return;}
-  var lines=[],items=[],tot=0,idx=1;
+  var lines=[],items=[],tot=0,cnt=0,idx=1;
   for(var id in cart){
     for(var i=0;i<prods.length;i++){
       var p=prods[i];
       if(String(p.id)===String(id)&&p.ok){
-        var r=Number(p.price)||0,sub=r*cart[id];tot+=sub;
+        var r=Number(p.price)||0,sub=r*cart[id];tot+=sub;cnt+=cart[id];
         lines.push(idx+". "+p.name+" | Qty:"+cart[id]+" | "+(sub>0?"Rs."+sub:"Ask Rate"));
         items.push({name:p.name,qty:cart[id],price:r,sub:sub});idx++;
       }
     }
   }
-  if(!lines.length)return;
+  if(cnt<MIN_PIECES){
+    alert("Wholesale Only: Minimum 10 pieces required. Please add "+(MIN_PIECES-cnt)+" more pieces.");
+    return;
+  }
+  if(!nm||!ph){alert("Please enter Name and Mobile Number");return;}
   var oid="BSG-"+String(Date.now()).slice(-6),dt=new Date().toLocaleString();
-  lastBill={oid:oid,dt:dt,nm:nm,ph:ph,ad:ad,lr:lr,items:items,tot:tot};
+  lastBill={oid:oid,dt:dt,nm:nm,ph:ph,ad:ad,lr:lr,items:items,tot:tot,cnt:cnt};
   ords.unshift({oid:oid,dt:dt,nm:nm,ph:ph,ad:ad||"Not specified",lr:lr||"Not specified",items:items,tot:tot,st:"Pending"});
   cart={};saveAll();renderProducts();closeModal("cartModal");
 
@@ -366,13 +392,13 @@ function sendBill(){
   for(var j=0;j<items.length;j++){
     rows+='<tr><td>'+(j+1)+'. '+items[j].name+'</td><td>'+items[j].qty+'</td><td>'+(items[j].sub>0?'₹'+items[j].sub:'Ask Rate')+'</td></tr>';
   }
-  document.getElementById("bPrev").innerHTML='<div style="text-align:center;border-bottom:1px solid #cbd5e1;padding-bottom:6px"><strong>BHARAT SPORTS GIFT</strong><br><span style="font-size:11px">Handled by Jomta Ram &amp; Mangilal</span></div>'+
+  document.getElementById("bPrev").innerHTML='<div style="text-align:center;border-bottom:1px solid #cbd5e1;padding-bottom:6px"><strong>BHARAT SPORTS GIFT</strong><br><span style="font-size:11px">Wholesale Only • Handled by Jomta Ram &amp; Mangilal</span></div>'+
     '<div style="font-size:12px;margin-top:6px"><strong>Bill:</strong> '+oid+' • '+dt+'<br><strong>Customer:</strong> '+nm+' ('+ph+')'+(ad?'<br><strong>Address:</strong> '+ad:'')+(lr?'<br><strong>Lorry:</strong> '+lr:'')+'</div>'+
     '<table class="btable"><thead><tr><th>Item</th><th>Qty</th><th>Amt</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    '<div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px"><span>TOTAL</span><span>₹'+tot+'</span></div>'+
+    '<div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px"><span>TOTAL ('+cnt+' PCS)</span><span>₹'+tot+'</span></div>'+
     '<div style="text-align:center;font-size:11px;color:#991b1b;font-weight:800;margin-top:6px">No Warranty • No Return • No Exchange</div>';
 
-  var txt="==============================\n     BHARAT SPORTS GIFT\n Handled by Jomta Ram & Mangilal\n==============================\nBill No: "+oid+"\nDate: "+dt+"\nName: "+nm+"\nPhone: "+ph+(ad?"\nAddress: "+ad:"")+(lr?"\nLorry Name: "+lr:"")+"\n------------------------------\n"+lines.join("\n")+"\n------------------------------\nTOTAL AMOUNT: Rs."+tot+"\n==============================\nNo Warranty • No Return • No Exchange";
+  var txt="==============================\n     BHARAT SPORTS GIFT\n Wholesale Only • Jomta Ram & Mangilal\n==============================\nBill No: "+oid+"\nDate: "+dt+"\nName: "+nm+"\nPhone: "+ph+(ad?"\nAddress: "+ad:"")+(lr?"\nLorry Name: "+lr:"")+"\nTotal Pieces: "+cnt+"\n------------------------------\n"+lines.join("\n")+"\n------------------------------\nTOTAL AMOUNT: Rs."+tot+"\n==============================\nNo Warranty • No Return • No Exchange";
   var url="https://wa.me"+cfg.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(txt);
   document.getElementById("waAgain").onclick=function(){window.open(url,"_blank");};
   openModal("billModal");
@@ -384,13 +410,13 @@ function dlBill(){
   var b=lastBill,c=document.createElement("canvas");c.width=480;c.height=240+b.items.length*24;
   var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.strokeRect(8,8,c.width-16,c.height-16);
   x.fillStyle="#0f172a";x.font="bold 20px sans-serif";x.textAlign="center";x.fillText("BHARAT SPORTS GIFT",240,38);
-  x.font="12px sans-serif";x.fillText("Handled by Jomta Ram & Mangilal",240,56);
+  x.font="12px sans-serif";x.fillText("Wholesale Only • Jomta Ram & Mangilal",240,56);
   x.textAlign="left";x.fillText("Bill: "+b.oid+" | "+b.dt,20,84);x.fillText("Customer: "+b.nm+" ("+b.ph+")",20,104);
   var y=124;if(b.ad||b.lr){x.fillText((b.ad?"Addr: "+b.ad+" ":"")+(b.lr?"Lorry: "+b.lr:""),20,y);y+=20;}
   x.beginPath();x.moveTo(20,y);x.lineTo(460,y);x.stroke();y+=20;
   for(var i=0;i<b.items.length;i++){var it=b.items[i];x.fillText((i+1)+". "+it.name.slice(0,28)+" x"+it.qty,20,y);x.textAlign="right";x.fillText(it.sub>0?"Rs."+it.sub:"Ask Rate",460,y);x.textAlign="left";y+=24;}
   x.beginPath();x.moveTo(20,y);x.lineTo(460,y);x.stroke();y+=24;
-  x.font="bold 16px sans-serif";x.fillText("TOTAL: Rs."+b.tot,20,y);
+  x.font="bold 16px sans-serif";x.fillText("TOTAL ("+b.cnt+" PCS): Rs."+b.tot,20,y);
   x.fillStyle="#991b1b";x.font="bold 11px sans-serif";x.fillText("No Warranty • No Return • No Exchange",20,y+22);
   var a=document.createElement("a");a.download=b.oid+"_Bill.png";a.href=c.toDataURL();a.click();
 }
