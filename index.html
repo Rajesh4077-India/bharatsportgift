@@ -59,7 +59,7 @@ header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:14p
 .pbox{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px;border-radius:8px;font-size:12px;font-weight:800;text-align:center;margin:8px 0}
 .minbox{background:#fffbeb;border:1px solid #f59e0b;color:#92400e;padding:9px;border-radius:8px;font-size:12px;font-weight:800;text-align:center;margin:8px 0}
 .minbox.ok{background:#dcfce7;border-color:#16a34a;color:#166534}
-.bwa{width:100%;padding:13px;background:#16a34a;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px}
+.bwa{display:block;width:100%;padding:13px;background:#16a34a;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px;text-align:center}
 .bwa:disabled{background:#94a3b8;cursor:not-allowed}
 .bbl{background:#2563eb;color:#fff;border:none;padding:9px 12px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
 .brd{background:#dc2626;color:#fff;border:none;padding:6px 9px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer}
@@ -68,10 +68,7 @@ header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:14p
 .atab.active{background:#0f172a;color:#fff}
 .aitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px}
 .aitem input[type=number]{width:70px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;font-weight:700}
-.bpaper{border:2px solid #0f172a;border-radius:12px;padding:14px;margin-bottom:12px}
-.btable{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
-.btable th{border-top:1px dashed #64748b;border-bottom:1px dashed #64748b;padding:5px;text-align:left}
-.btable td{padding:5px;border-bottom:1px solid #f1f5f9}
+.txtbox{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;line-height:1.5;margin-bottom:10px;color:#0f172a}
 .rcard{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px}
 .sbtn{padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;font-weight:700;cursor:pointer}
 .sbtn.active{background:#fef3c7;border-color:#f59e0b}
@@ -92,7 +89,7 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
         <div class="managed">Handled by Jomta Ram &amp; Mangilal</div>
         <div class="aline">
           <span id="hAddr">Tiruchirappalli, Tamil Nadu</span>
-          <a id="hMap" class="mpill" href="https://google.com" target="_blank">📍 Google Maps</a>
+          <a id="hMap" class="mpill" href="#" target="_blank">📍 Google Maps</a>
         </div>
       </div>
     </div>
@@ -108,7 +105,7 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 
 <div class="cbar-float" id="cBar" onclick="openModal('cartModal')">
   <div><strong id="cCnt">0 Pieces</strong> • <span id="cHint">Min 10 pcs</span></div>
-  <div style="font-weight:800;font-size:16px">View Bill ₹<span id="cTot">0</span> →</div>
+  <div style="font-weight:800;font-size:16px">View Order ₹<span id="cTot">0</span> →</div>
 </div>
 
 <div class="mbg" id="instModal">
@@ -149,13 +146,13 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 
 <div class="mbg" id="cartModal">
   <div class="modal">
-    <div class="mhead"><h3>🧾 Wholesale Order Bill</h3><button type="button" class="cx" onclick="closeModal('cartModal')">✕</button></div>
+    <div class="mhead"><h3>🧾 Wholesale Order List</h3><button type="button" class="cx" onclick="closeModal('cartModal')">✕</button></div>
     <div id="cList" style="margin-bottom:10px"></div>
     <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:6px 0;color:#1e3a8a">
       <span>Total Pieces Selected:</span><span><span id="mQty">0</span> / 10 Min Pieces</span>
     </div>
     <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:8px 0;border-top:2px solid #e2e8f0;margin-bottom:8px">
-      <span>Total Bill:</span><span>₹<span id="mTot">0</span></span>
+      <span>Total Amount:</span><span>₹<span id="mTot">0</span></span>
     </div>
     <div class="minbox" id="minNotice">🏢 Wholesale Only: Minimum 10 pieces required to order</div>
     <div class="fg"><label>Your Name / Shop Name *</label><input type="text" id="uName" placeholder="Enter your name or shop name"></div>
@@ -165,16 +162,16 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
       <div class="fg"><label>Lorry Name (Optional)</label><input type="text" id="uLorry" placeholder="Lorry / Transport"></div>
     </div>
     <div class="pbox">⚠️ No Warranty • No Return • No Exchange</div>
-    <button type="button" class="bwa" id="sendWaBtn" onclick="sendBill()">📲 Send Order Bill on WhatsApp</button>
+    <button type="button" class="bwa" id="sendWaBtn" onclick="sendOrderText()">📲 Send Order on WhatsApp</button>
   </div>
 </div>
 
 <div class="mbg" id="billModal">
   <div class="modal">
-    <div class="mhead"><h3>📄 Wholesale Order Bill</h3><button type="button" class="cx" onclick="closeModal('billModal')">✕</button></div>
-    <div class="bpaper" id="bPrev"></div>
-    <button type="button" class="bbl" style="width:100%;padding:11px;margin-bottom:8px" onclick="dlBill()">📥 Download Bill Photo</button>
-    <button type="button" class="bwa" style="margin-top:0" id="waAgain">📲 Open WhatsApp with Bill</button>
+    <div class="mhead"><h3>✅ Wholesale Order Ready</h3><button type="button" class="cx" onclick="closeModal('billModal')">✕</button></div>
+    <div class="txtbox" id="txtPreview"></div>
+    <button type="button" class="bbl" style="width:100%;padding:11px;margin-bottom:8px" onclick="copyOrderText()">📋 Copy Order Text</button>
+    <a class="bwa" style="margin-top:0" id="waAgain" href="#">📲 Open WhatsApp &amp; Send Order</a>
   </div>
 </div>
 
@@ -224,8 +221,8 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
         <div class="fg"><label>Shop Address</label><input type="text" id="cAddr"></div>
         <div class="fg"><label>Google Maps Link</label><input type="url" id="cMap"></div>
         <div class="fg"><label>Owner PIN</label><input type="text" id="cPin"></div>
-        <div class="fg"><label>Firebase DB URL (Optional)</label><input type="url" id="cFb"></div>
-        <button type="button" class="bbl" style="width:100%;padding:10px;margin-bottom:12px" onclick="saveSet()">💾 Save Settings</button>
+        <div class="fg"><label>Firebase DB URL (Live Sync Across All Phones)</label><input type="url" id="cFb"></div>
+        <button type="button" class="bbl" style="width:100%;padding:10px;margin-bottom:12px" onclick="saveSet()">💾 Save &amp; Sync All Phones Now</button>
         <div id="qrBox" style="background:#fff;padding:14px;border:2px dashed #0f172a;border-radius:12px;text-align:center">
           <h3>BHARAT SPORTS GIFT</h3>
           <p style="font-size:11px;color:#1e40af;font-weight:700">Wholesale Only • Handled by Jomta Ram &amp; Mangilal</p>
@@ -253,9 +250,10 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 
 <script>
 var MIN_PIECES=10;
-var SL="/";
+var SL=String.fromCharCode(47);
+var DEFAULT_FB="https://bharat-sports-gift-default-rtdb.asia-southeast1.firebasedatabase.app/;
 var MAPS_DEFAULT="https:"+SL+SL+"google.com"+SL+"?q=Bharat+Sports+Gift+Tiruchirappalli";
-var cfg={whatsapp:"919486908837",pin:"161980",address:"Tiruchirappalli, Tamil Nadu",mapUrl:MAPS_DEFAULT,logo:"",firebaseUrl:"",c1:"#0f172a",c2:"#1e3a8a",ban:""};
+var cfg={whatsapp:"919486908837",pin:"161980",address:"Tiruchirappalli, Tamil Nadu",mapUrl:MAPS_DEFAULT,logo:"",firebaseUrl:DEFAULT_FB,c1:"#0f172a",c2:"#1e3a8a",ban:""};
 var prods=[
   {id:1,name:"V9 Heavy Duty Nail Clipper",cat:"Accessories",price:89,img:"✂️",ok:true},
   {id:2,name:"High-Speed 35W Mobile Charger",cat:"Electric",price:249,img:"🔌",ok:true},
@@ -266,34 +264,87 @@ var prods=[
   {id:7,name:"Digital Pocket Weighing Scale 50kg",cat:"Electric",price:219,img:"⚖️",ok:true},
   {id:8,name:"LED Crystal Gift Table Lamp",cat:"Gifts",price:229,img:"🪔",ok:true}
 ];
-var ords=[],revs=[],cart={},selCat="All",selStar=5,tempImg="",lastBill=null,defPrompt=null;
+var ords=[],revs=[],cart={},selCat="All",selStar=5,tempImg="",lastOrderTxt="",defPrompt=null;
 try{
-  var sc=localStorage.getItem("bsg_c15");if(sc){var p=JSON.parse(sc);for(var k in p)cfg[k]=p[k];}
-  var sp=localStorage.getItem("bsg_p15");if(sp)prods=JSON.parse(sp);
-  var so=localStorage.getItem("bsg_o15");if(so)ords=JSON.parse(so);
-  var sr=localStorage.getItem("bsg_r15");if(sr)revs=JSON.parse(sr);
-  var sk=localStorage.getItem("bsg_k15");if(sk)cart=JSON.parse(sk);
+  var sc=localStorage.getItem("bsg_c18");if(sc){var p=JSON.parse(sc);for(var k in p)cfg[k]=p[k];}
+  var sp=localStorage.getItem("bsg_p18");if(sp)prods=JSON.parse(sp);
+  var so=localStorage.getItem("bsg_o18");if(so)ords=JSON.parse(so);
+  var sr=localStorage.getItem("bsg_r18");if(sr)revs=JSON.parse(sr);
+  var sk=localStorage.getItem("bsg_k18");if(sk)cart=JSON.parse(sk);
 }catch(e){}
+if(DEFAULT_FB&&!cfg.firebaseUrl)cfg.firebaseUrl=DEFAULT_FB;
 
-function saveAll(){
+function getFbUrl(){
+  var u=(cfg.firebaseUrl||DEFAULT_FB||"").trim();
+  while(u.length>0&&u.charAt(u.length-1)===SL)u=u.slice(0,-1);
+  return u;
+}
+
+function saveLocal(){
   try{
-    localStorage.setItem("bsg_c15",JSON.stringify(cfg));
-    localStorage.setItem("bsg_p15",JSON.stringify(prods));
-    localStorage.setItem("bsg_o15",JSON.stringify(ords));
-    localStorage.setItem("bsg_r15",JSON.stringify(revs));
-    localStorage.setItem("bsg_k15",JSON.stringify(cart));
+    localStorage.setItem("bsg_c18",JSON.stringify(cfg));
+    localStorage.setItem("bsg_p18",JSON.stringify(prods));
+    localStorage.setItem("bsg_o18",JSON.stringify(ords));
+    localStorage.setItem("bsg_r18",JSON.stringify(revs));
+    localStorage.setItem("bsg_k18",JSON.stringify(cart));
   }catch(e){}
-  if(cfg.firebaseUrl){
-    var fbBase=cfg.firebaseUrl.replace(/\/$/,"");
-    fetch(fbBase+SL+"store.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({cfg:cfg,prods:prods,ords:ords,revs:revs})}).catch(function(){});
+}
+
+function saveAll(showMsg){
+  saveLocal();
+  var fb=getFbUrl();
+  if(fb){
+    fetch(fb+SL+"store.json",{
+      method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({cfg:cfg,prods:prods,ords:ords,revs:revs,updatedAt:Date.now()})
+    })
+    .then(function(r){
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      if(showMsg)alert("Synced live to Firebase! All phones updated.");
+    })
+    .catch(function(){
+      if(showMsg)alert("Saved locally, but Firebase blocked write. Check Firebase Rules (.read: true, .write: true) and URL!");
+    });
+  }else if(showMsg){
+    alert("Saved locally. Add your Firebase URL in Settings to sync across all phones!");
   }
+}
+
+function pullFromCloud(cb){
+  var fb=getFbUrl();
+  if(!fb){if(cb)cb();return;}
+  fetch(fb+SL+"store.json?t="+Date.now())
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d){
+        if(Array.isArray(d.prods))prods=d.prods;
+        if(Array.isArray(d.ords))ords=d.ords;
+        if(Array.isArray(d.revs))revs=d.revs;
+        if(d.cfg){
+          var keepFb=getFbUrl();
+          for(var k in d.cfg)cfg[k]=d.cfg[k];
+          if(!cfg.firebaseUrl&&keepFb)cfg.firebaseUrl=keepFb;
+        }
+        saveLocal();
+        applyBrand();
+        renderCats();
+        renderProducts();
+        if(document.getElementById("aPanel").style.display==="block"){
+          renderAdmProds();
+          renderAdmOrds();
+        }
+      }
+      if(cb)cb();
+    })
+    .catch(function(){if(cb)cb();});
 }
 
 function applyBrand(){
   document.getElementById("mHdr").style.background="linear-gradient(135deg,"+cfg.c1+","+cfg.c2+")";
   document.getElementById("hAddr").textContent=cfg.address;
   document.getElementById("fAddr").textContent=cfg.address;
-  document.getElementById("hMap").href=cfg.mapUrl;
+  document.getElementById("hMap").href=cfg.mapUrl||MAPS_DEFAULT;
   var b=document.getElementById("fBan");
   if(cfg.ban){b.textContent=cfg.ban;b.classList.add("show");}else{b.classList.remove("show");}
   document.getElementById("hLogo").innerHTML=cfg.logo?'<img src="'+cfg.logo+'">':"🛍️";
@@ -353,7 +404,7 @@ function renderProducts(){
 function updCart(id,d){
   var n=(cart[id]||0)+d;
   if(n<=0)delete cart[id];else cart[id]=n;
-  saveAll();renderProducts();
+  saveLocal();renderProducts();
   if(document.getElementById("cartModal").classList.contains("open"))renderCart();
 }
 
@@ -392,7 +443,7 @@ function renderCart(){
   }
 }
 
-function sendBill(){
+function sendOrderText(){
   var nm=document.getElementById("uName").value.trim(),ph=document.getElementById("uPhone").value.trim();
   var ad=document.getElementById("uAddr").value.trim(),lr=document.getElementById("uLorry").value.trim();
   var lines=[],items=[],tot=0,cnt=0,idx=1;
@@ -401,7 +452,7 @@ function sendBill(){
       var p=prods[i];
       if(String(p.id)===String(id)&&p.ok){
         var r=Number(p.price)||0,sub=r*cart[id];tot+=sub;cnt+=cart[id];
-        lines.push(idx+". "+p.name+" | Qty:"+cart[id]+" | "+(sub>0?"Rs."+sub:"Ask Rate"));
+        lines.push(idx+". "+p.name+" - "+cart[id]+" pcs"+(sub>0?" (Rs."+sub+")":" (Ask Rate)"));
         items.push({name:p.name,qty:cart[id],price:r,sub:sub});idx++;
       }
     }
@@ -412,41 +463,41 @@ function sendBill(){
   }
   if(!nm||!ph){alert("Please enter Name and Mobile Number");return;}
   var oid="BSG-"+String(Date.now()).slice(-6),dt=new Date().toLocaleString();
-  lastBill={oid:oid,dt:dt,nm:nm,ph:ph,ad:ad,lr:lr,items:items,tot:tot,cnt:cnt};
   ords.unshift({oid:oid,dt:dt,nm:nm,ph:ph,ad:ad||"Not specified",lr:lr||"Not specified",items:items,tot:tot,st:"Pending"});
-  cart={};saveAll();renderProducts();closeModal("cartModal");
+  cart={};saveAll(false);renderProducts();closeModal("cartModal");
 
-  var rows="";
-  for(var j=0;j<items.length;j++){
-    rows+='<tr><td>'+(j+1)+'. '+items[j].name+'</td><td>'+items[j].qty+'</td><td>'+(items[j].sub>0?'₹'+items[j].sub:'Ask Rate')+'</td></tr>';
-  }
-  document.getElementById("bPrev").innerHTML='<div style="text-align:center;border-bottom:1px solid #cbd5e1;padding-bottom:6px"><strong>BHARAT SPORTS GIFT</strong><br><span style="font-size:11px">Wholesale Only • Handled by Jomta Ram &amp; Mangilal</span></div>'+
-    '<div style="font-size:12px;margin-top:6px"><strong>Bill:</strong> '+oid+' • '+dt+'<br><strong>Customer:</strong> '+nm+' ('+ph+')'+(ad?'<br><strong>Address:</strong> '+ad:'')+(lr?'<br><strong>Lorry:</strong> '+lr:'')+'</div>'+
-    '<table class="btable"><thead><tr><th>Item</th><th>Qty</th><th>Amt</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    '<div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px"><span>TOTAL ('+cnt+' PCS)</span><span>₹'+tot+'</span></div>'+
-    '<div style="text-align:center;font-size:11px;color:#991b1b;font-weight:800;margin-top:6px">No Warranty • No Return • No Exchange</div>';
+  var txt="*BHARAT SPORTS GIFT (Wholesale Only)*\n"+
+          "Handled by Jomta Ram & Mangilal\n"+
+          "Order ID: "+oid+"\n"+
+          "Name: "+nm+"\n"+
+          "Mobile: "+ph+"\n"+
+          (ad?"Address: "+ad+"\n":"")+
+          (lr?"Lorry Name: "+lr+"\n":"")+
+          "Total Pieces: "+cnt+"\n\n"+
+          "*Order Items:*\n"+
+          lines.join("\n")+"\n\n"+
+          "*Total Amount: Rs."+tot+"*\n"+
+          "No Warranty • No Return • No Exchange";
 
-  var txt="==============================\n     BHARAT SPORTS GIFT\n Wholesale Only • Jomta Ram & Mangilal\n==============================\nBill No: "+oid+"\nDate: "+dt+"\nName: "+nm+"\nPhone: "+ph+(ad?"\nAddress: "+ad:"")+(lr?"\nLorry Name: "+lr:"")+"\nTotal Pieces: "+cnt+"\n------------------------------\n"+lines.join("\n")+"\n------------------------------\nTOTAL AMOUNT: Rs."+tot+"\n==============================\nNo Warranty • No Return • No Exchange";
-  var url="https:"+SL+SL+"wa.me"+SL+cfg.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(txt);
-  document.getElementById("waAgain").onclick=function(){window.open(url,"_blank");};
+  lastOrderTxt=txt;
+  document.getElementById("txtPreview").textContent=txt;
+
+  var cleanPhone=cfg.whatsapp.replace(/\D/g,"");
+  var waUrl="https:"+SL+SL+"whatsapp.com"+SL+"send?phone="+cleanPhone+"&text="+encodeURIComponent(txt);
+  var waBtn=document.getElementById("waAgain");
+  waBtn.href=waUrl;
   openModal("billModal");
-  window.open(url,"_blank");
+  window.location.href=waUrl;
 }
 
-function dlBill(){
-  if(!lastBill)return;
-  var b=lastBill,c=document.createElement("canvas");c.width=480;c.height=240+b.items.length*24;
-  var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.strokeRect(8,8,c.width-16,c.height-16);
-  x.fillStyle="#0f172a";x.font="bold 20px sans-serif";x.textAlign="center";x.fillText("BHARAT SPORTS GIFT",240,38);
-  x.font="12px sans-serif";x.fillText("Wholesale Only • Jomta Ram & Mangilal",240,56);
-  x.textAlign="left";x.fillText("Bill: "+b.oid+" | "+b.dt,20,84);x.fillText("Customer: "+b.nm+" ("+b.ph+")",20,104);
-  var y=124;if(b.ad||b.lr){x.fillText((b.ad?"Addr: "+b.ad+" ":"")+(b.lr?"Lorry: "+b.lr:""),20,y);y+=20;}
-  x.beginPath();x.moveTo(20,y);x.lineTo(460,y);x.stroke();y+=20;
-  for(var i=0;i<b.items.length;i++){var it=b.items[i];x.fillText((i+1)+". "+it.name.slice(0,28)+" x"+it.qty,20,y);x.textAlign="right";x.fillText(it.sub>0?"Rs."+it.sub:"Ask Rate",460,y);x.textAlign="left";y+=24;}
-  x.beginPath();x.moveTo(20,y);x.lineTo(460,y);x.stroke();y+=24;
-  x.font="bold 16px sans-serif";x.fillText("TOTAL ("+b.cnt+" PCS): Rs."+b.tot,20,y);
-  x.fillStyle="#991b1b";x.font="bold 11px sans-serif";x.fillText("No Warranty • No Return • No Exchange",20,y+22);
-  var a=document.createElement("a");a.download=b.oid+"_Bill.png";a.href=c.toDataURL();a.click();
+function copyOrderText(){
+  if(!lastOrderTxt)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastOrderTxt).then(function(){alert("Order text copied! You can paste it directly into WhatsApp.");});
+  }else{
+    var ta=document.createElement("textarea");ta.value=lastOrderTxt;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);
+    alert("Order text copied! You can paste it directly into WhatsApp.");
+  }
 }
 
 function setRating(s){selStar=s;var b=document.querySelectorAll("#sSel .sbtn");for(var i=0;i<b.length;i++)b[i].classList.toggle("active",(5-i)===s);}
@@ -455,7 +506,7 @@ function submitReview(){
   if(!n){alert("Enter your Name");return;}
   revs.unshift({name:n,rating:selStar,comment:c});
   document.getElementById("rName").value="";document.getElementById("rComm").value="";
-  saveAll();closeModal("revModal");alert("Thank you for rating Bharat Sports Gift!");
+  saveAll(false);closeModal("revModal");alert("Thank you for rating Bharat Sports Gift!");
 }
 
 function openAdm(){document.getElementById("pinInp").value="";document.getElementById("aLogin").style.display="block";document.getElementById("aPanel").style.display="none";openModal("admModal");}
@@ -464,8 +515,8 @@ function checkPin(){
     document.getElementById("aLogin").style.display="none";document.getElementById("aPanel").style.display="block";
     document.getElementById("cWa").value=cfg.whatsapp;document.getElementById("cAddr").value=cfg.address;
     document.getElementById("cMap").value=cfg.mapUrl;document.getElementById("cPin").value=cfg.pin;
-    document.getElementById("cFb").value=cfg.firebaseUrl;document.getElementById("cBan").value=cfg.ban;
-    swTab("Prod");
+    document.getElementById("cFb").value=getFbUrl();document.getElementById("cBan").value=cfg.ban;
+    pullFromCloud(function(){swTab("Prod");});
   }else alert("Wrong PIN!");
 }
 function swTab(t){
@@ -478,10 +529,10 @@ function swTab(t){
     document.getElementById("qrImg").src="https:"+SL+SL+"quickchart.io"+SL+"qr?size=240&text="+encodeURIComponent(shopUrl);
   }
 }
-function setTheme(c1,c2,b){cfg.c1=c1;cfg.c2=c2;cfg.ban=b;document.getElementById("cBan").value=b;applyBrand();saveAll();alert("Theme updated!");}
+function setTheme(c1,c2,b){cfg.c1=c1;cfg.c2=c2;cfg.ban=b;document.getElementById("cBan").value=b;applyBrand();saveAll(true);}
 function upLogo(inp){
   if(!inp.files||!inp.files[0])return;
-  var r=new FileReader();r.onload=function(e){cfg.logo=e.target.result;applyBrand();saveAll();alert("Logo uploaded!");};r.readAsDataURL(inp.files[0]);
+  var r=new FileReader();r.onload=function(e){cfg.logo=e.target.result;applyBrand();saveAll(true);};r.readAsDataURL(inp.files[0]);
 }
 function saveSet(){
   cfg.whatsapp=document.getElementById("cWa").value.trim()||cfg.whatsapp;
@@ -490,7 +541,7 @@ function saveSet(){
   cfg.pin=document.getElementById("cPin").value.trim()||cfg.pin;
   cfg.firebaseUrl=document.getElementById("cFb").value.trim();
   cfg.ban=document.getElementById("cBan").value.trim();
-  applyBrand();saveAll();alert("Settings saved!");
+  applyBrand();saveAll(true);
 }
 function prepPhoto(inp){
   if(!inp.files||!inp.files[0])return;
@@ -509,7 +560,7 @@ function addProd(){
   if(!nm){alert("Enter Product Name");return;}
   prods.unshift({id:Date.now(),name:nm,cat:ct,price:pr,img:tempImg||"📦",ok:true});
   tempImg="";document.getElementById("npName").value="";document.getElementById("npCat").value="";document.getElementById("npPrice").value="";document.getElementById("npFile").value="";
-  saveAll();renderCats();renderProducts();renderAdmProds();alert("Product added!");
+  saveAll(true);renderCats();renderProducts();renderAdmProds();
 }
 function bulkAdd(){
   var lines=document.getElementById("bulkInp").value.trim().split("\n"),cnt=0;
@@ -517,16 +568,16 @@ function bulkAdd(){
     var p=lines[i].split("|");if(!p[0]||!p[0].trim())continue;
     prods.unshift({id:Date.now()+i,name:p[0].trim(),cat:(p[1]||"General").trim(),price:Number(p[2])||0,img:"📦",ok:true});cnt++;
   }
-  document.getElementById("bulkInp").value="";saveAll();renderCats();renderProducts();renderAdmProds();alert(cnt+" items added!");
+  document.getElementById("bulkInp").value="";saveAll(true);renderCats();renderProducts();renderAdmProds();
 }
 function renderAdmProds(){
   var h="";
   for(var i=0;i<prods.length;i++){
     var p=prods[i];
     h+='<div class="aitem"><div><strong>'+p.name+'</strong><div style="font-size:11px;color:#64748b">'+p.cat+'</div></div>'+
-       '<div style="display:flex;gap:4px;align-items:center">₹<input type="number" value="'+(p.price||"")+'" onchange="prods['+i+'].price=Number(this.value)||0;saveAll();renderProducts()">'+
-       '<button type="button" class="bbl" onclick="prods['+i+'].ok=!prods['+i+'].ok;saveAll();renderProducts();renderAdmProds()">'+(p.ok?"Stock":"Out")+'</button>'+
-       '<button type="button" class="brd" onclick="prods.splice('+i+',1);saveAll();renderCats();renderProducts();renderAdmProds()">🗑️</button></div></div>';
+       '<div style="display:flex;gap:4px;align-items:center">₹<input type="number" value="'+(p.price||"")+'" onchange="prods['+i+'].price=Number(this.value)||0;saveAll(false);renderProducts()">'+
+       '<button type="button" class="bbl" onclick="prods['+i+'].ok=!prods['+i+'].ok;saveAll(false);renderProducts();renderAdmProds()">'+(p.ok?"Stock":"Out")+'</button>'+
+       '<button type="button" class="brd" onclick="prods.splice('+i+',1);saveAll(false);renderCats();renderProducts();renderAdmProds()">🗑️</button></div></div>';
   }
   document.getElementById("aPList").innerHTML=h;
 }
@@ -535,17 +586,22 @@ function renderAdmOrds(){
   for(var i=0;i<ords.length;i++){
     var o=ords[i];
     h+='<div class="rcard"><strong>'+o.oid+' • '+o.nm+' ('+o.ph+')</strong><div style="font-size:11px;color:#64748b">Addr: '+o.ad+' | Lorry: '+o.lr+' | Total: ₹'+o.tot+' | Status: '+o.st+'</div>'+
-       '<div style="margin-top:6px;display:flex;gap:4px"><button type="button" class="bbl" style="background:#16a34a" onclick="ords['+i+'].st=\'Successful\';saveAll();renderAdmOrds()">✅ Success</button>'+
-       '<button type="button" class="brd" onclick="ords['+i+'].st=\'Cancelled\';saveAll();renderAdmOrds()">✕ Cancel</button></div></div>';
+       '<div style="margin-top:6px;display:flex;gap:4px"><button type="button" class="bbl" style="background:#16a34a" onclick="ords['+i+'].st=\'Successful\';saveAll(false);renderAdmOrds()">✅ Success</button>'+
+       '<button type="button" class="brd" onclick="ords['+i+'].st=\'Cancelled\';saveAll(false);renderAdmOrds()">✕ Cancel</button></div></div>';
   }
   document.getElementById("aOList").innerHTML=h||"<p>No orders yet.</p>";
-  var rh="";for(var j=0;j<revs.length;j++)rh+='<div class="aitem"><span>'+revs[j].name+' ('+revs[j].rating+'⭐): '+revs[j].comment+'</span><button type="button" class="brd" onclick="revs.splice('+j+',1);saveAll();renderAdmOrds()">🗑️</button></div>';
+  var rh="";for(var j=0;j<revs.length;j++)rh+='<div class="aitem"><span>'+revs[j].name+' ('+revs[j].rating+'⭐): '+revs[j].comment+'</span><button type="button" class="brd" onclick="revs.splice('+j+',1);saveAll(false);renderAdmOrds()">🗑️</button></div>';
   document.getElementById("aRList").innerHTML=rh;
 }
 function dlQr(){window.open(document.getElementById("qrImg").src,"_blank");}
 
 applyBrand();renderCats();renderProducts();
-if(cfg.firebaseUrl){var fbRead=cfg.firebaseUrl.replace(/\/$/,"");fetch(fbRead+SL+"store.json").then(function(r){return r.json();}).then(function(d){if(d){if(d.prods)prods=d.prods;if(d.ords)ords=d.ords;if(d.revs)revs=d.revs;if(d.cfg)for(var k in d.cfg)cfg[k]=d.cfg[k];applyBrand();renderCats();renderProducts();}}).catch(function(){});}
+pullFromCloud();
+setInterval(function(){
+  if(document.getElementById("aPanel").style.display!=="block"){
+    pullFromCloud();
+  }
+},15000);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
