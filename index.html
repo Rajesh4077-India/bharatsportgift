@@ -6,41 +6,56 @@
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Bharat Sports Gift — Official COD Store</title>
-<link rel="manifest" id="pwaManifest">
+<title>Bharat Sports Gift — Official Wholesale & Retail Store</title>
+<link rel="manifest" href="manifest.json">
 <style>
   :root {
     --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --accent: #16a34a;
+    --primary-dark: #1e3a8a;
     --dark: #0f172a;
+    --accent: #16a34a;
     --bg: #f1f5f9;
     --card: #ffffff;
     --text: #1e293b;
     --muted: #64748b;
     --border: #e2e8f0;
     --danger: #dc2626;
-    --warning: #d97706;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
   body { background: var(--bg); color: var(--text); padding-bottom: 92px; }
 
-  /* Header */
   header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%);
     color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50;
     box-shadow: 0 4px 14px rgba(15,23,42,0.22);
   }
   .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .brand h1 { font-size: 19px; font-weight: 800; letter-spacing: 0.3px; }
-  .brand p { font-size: 11px; color: #93c5fd; margin-top: 2px; }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .shop-logo {
+    width: 46px; height: 46px; border-radius: 10px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0; overflow: hidden; border: 2px solid rgba(255,255,255,0.65);
+  }
+  .shop-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
+  .brand .managed { font-size: 11px; color: #fde047; font-weight: 700; margin-top: 1px; }
+  .brand .addr-line { font-size: 11px; color: #e2e8f0; margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .map-pill {
+    background: rgba(255,255,255,0.18); color: #fff;
+    padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+  }
   .install-btn {
     background: #22c55e; color: #052e16; border: none; padding: 7px 12px;
     border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
     display: flex; align-items: center; gap: 4px; white-space: nowrap;
   }
 
-  /* Search & Categories */
+  .festival-banner {
+    display: none; background: linear-gradient(90deg, #f59e0b, #d97706);
+    color: #fff; text-align: center; padding: 7px 12px; font-size: 12px; font-weight: 800;
+  }
+  .festival-banner.show { display: block; }
+
   .search-wrap { margin-top: 10px; }
   .search-input {
     width: 100%; padding: 10px 14px; border-radius: 10px; border: none;
@@ -58,14 +73,12 @@
   }
   .cat-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-  /* Trust Strip */
   .trust-strip {
-    display: flex; justify-content: space-around; background: #eff6ff;
-    color: #1e40af; font-size: 11px; font-weight: 700; padding: 7px 10px;
-    border-bottom: 1px solid #dbeafe;
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 6px;
+    background: #fef2f2; color: #991b1b; font-size: 11px; font-weight: 800;
+    padding: 7px 10px; border-bottom: 1px solid #fecaca;
   }
 
-  /* Product Grid */
   .grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
     padding: 14px; max-width: 980px; margin: 0 auto;
@@ -77,10 +90,6 @@
     background: var(--card); border-radius: 14px; overflow: hidden;
     border: 1px solid var(--border); display: flex; flex-direction: column;
     box-shadow: 0 2px 6px rgba(0,0,0,0.04); position: relative;
-  }
-  .badge-off {
-    position: absolute; top: 8px; left: 8px; background: #dc2626; color: #fff;
-    font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; z-index: 2;
   }
   .out-overlay {
     position: absolute; inset: 0; background: rgba(255,255,255,0.85);
@@ -98,7 +107,7 @@
   .prod-title { font-size: 14px; font-weight: 700; margin: 3px 0 6px; line-height: 1.3; flex: 1; }
   .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
   .price { font-size: 17px; font-weight: 800; color: #0f172a; }
-  .mrp { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+  .ask-rate { font-size: 13px; font-weight: 700; color: var(--primary); }
 
   .add-btn {
     width: 100%; padding: 8px; border: none; border-radius: 8px;
@@ -114,7 +123,13 @@
   }
   .qty-box span { font-weight: 800; font-size: 14px; color: var(--dark); }
 
-  /* Floating Cart Bar */
+  .reviews-section { max-width: 980px; margin: 16px auto; padding: 0 14px; }
+  .reviews-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+  .review-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+  .star-select { display: flex; gap: 6px; margin: 6px 0 10px; }
+  .star-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .star-btn.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
   .cart-bar {
     position: fixed; bottom: 14px; left: 14px; right: 14px; max-width: 600px; margin: 0 auto;
     background: #16a34a; color: #fff; padding: 13px 18px; border-radius: 14px;
@@ -123,7 +138,6 @@
   }
   .cart-bar.show { display: flex; }
 
-  /* Modals */
   .modal-bg {
     position: fixed; inset: 0; background: rgba(15,23,42,0.72);
     display: none; align-items: flex-end; justify-content: center; z-index: 100;
@@ -131,14 +145,18 @@
   .modal-bg.open { display: flex; }
   @media (min-width: 640px) { .modal-bg { align-items: center; padding: 16px; } }
   .modal {
-    background: #fff; width: 100%; max-width: 580px; max-height: 92vh;
+    background: #fff; width: 100%; max-width: 600px; max-height: 92vh;
     border-radius: 20px 20px 0 0; padding: 18px; overflow-y: auto;
   }
   @media (min-width: 640px) { .modal { border-radius: 18px; } }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
   .close-x { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer; }
 
-  /* Admin Tabs */
+  .bill-paper { border: 2px solid #0f172a; border-radius: 12px; padding: 14px; background: #fff; margin-bottom: 12px; }
+  .bill-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  .bill-table th { border-top: 1px dashed #64748b; border-bottom: 1px dashed #64748b; padding: 6px 4px; text-align: left; }
+  .bill-table td { padding: 6px 4px; border-bottom: 1px solid #f1f5f9; }
+
   .admin-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
   .admin-tab {
     flex: 1; padding: 9px 6px; border: 1px solid var(--border); background: #f8fafc;
@@ -152,9 +170,15 @@
     width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
   }
 
+  .policy-box {
+    background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+    padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
+    text-align: center; margin: 8px 0;
+  }
+
   .btn-wa {
     width: 100%; padding: 13px; background: #16a34a; color: #fff; border: none;
-    border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 8px;
+    border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px;
   }
   .btn-blue {
     background: var(--primary); color: #fff; border: none; padding: 9px 12px;
@@ -165,29 +189,30 @@
     border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;
   }
 
-  /* Admin Product & Order Cards */
   .admin-item {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
     padding: 10px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
   }
-  .admin-item input[type="number"] { width: 72px; padding: 6px; border: 1px solid var(--border); border-radius: 6px; font-weight: 700; }
+  .admin-item input[type="number"] { width: 74px; padding: 6px; border: 1px solid var(--border); border-radius: 6px; font-weight: 700; }
 
   .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
   .stat-box strong { display: block; font-size: 17px; color: var(--dark); }
   .stat-box span { font-size: 11px; color: var(--muted); font-weight: 700; }
 
-  .order-card {
-    border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff;
-  }
-  .status-pill {
-    display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
-  }
+  .order-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
+  .status-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
   .st-pending { background: #fef3c7; color: #92400e; }
   .st-successful { background: #dcfce7; color: #166534; }
   .st-cancelled { background: #fee2e2; color: #991b1b; }
 
-  footer { text-align: center; padding: 24px 14px; color: var(--muted); font-size: 12px; }
+  .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .theme-btn {
+    padding: 8px 6px; border-radius: 8px; border: 1px solid var(--border);
+    font-size: 11px; font-weight: 800; cursor: pointer; text-align: center; background: #fff;
+  }
+
+  footer { text-align: center; padding: 24px 14px; color: var(--muted); font-size: 12px; line-height: 1.6; }
   .owner-link {
     background: none; border: 1px solid #cbd5e1; color: var(--muted);
     padding: 6px 12px; border-radius: 8px; font-size: 12px; margin-top: 10px; cursor: pointer;
@@ -195,8 +220,8 @@
 
   @media print {
     body * { visibility: hidden; }
-    #qrPrintArea, #qrPrintArea * { visibility: visible; }
-    #qrPrintArea { position: fixed; inset: 0; display: flex !important; flex-direction: column; align-items: center; justify-content: center; background: #fff; }
+    #qrPrintBox, #qrPrintBox * { visibility: visible; }
+    #qrPrintBox { position: fixed; inset: 0; display: flex !important; flex-direction: column; align-items: center; justify-content: center; background: #fff; }
   }
 </style>
 </head>
@@ -204,63 +229,111 @@
 
 <header>
   <div class="header-top">
-    <div class="brand">
-      <h1 id="shopTitleDisplay">BHARAT SPORTS GIFT</h1>
-      <p id="shopSubDisplay">Tiruchirappalli • Cash on Delivery Available</p>
+    <div class="brand-wrap">
+      <div class="shop-logo" id="headerLogoBox">🛍️</div>
+      <div class="brand">
+        <h1>BHARAT SPORTS GIFT</h1>
+        <div class="managed">Handled by Jomta Ram &amp; Mangilal</div>
+        <div class="addr-line">
+          <span id="headerAddrText">Tiruchirappalli, Tamil Nadu</span>
+          <a id="headerMapLink" class="map-pill" href="https://google.com" target="_blank">📍 Google Maps</a>
+        </div>
+      </div>
     </div>
     <button class="install-btn" id="installAppBtn" onclick="installApp()">📲 Install App</button>
   </div>
   <div class="search-wrap">
-    <input type="text" class="search-input" id="searchInput" placeholder="Search electric items, sports, gifts..." oninput="renderProducts()">
+    <input type="text" class="search-input" id="searchInput" placeholder="Search products or categories..." oninput="renderProducts()">
   </div>
 </header>
 
+<div class="festival-banner" id="festivalBanner"></div>
+
 <div class="trust-strip">
-  <span>🚚 Fast Local COD</span>
-  <span>✅ Best Wholesale Prices</span>
-  <span>💬 Instant WhatsApp Order</span>
+  <span>⚠️ No Warranty • No Return • No Exchange</span>
+  <span>🚚 Lorry Parcel &amp; Local Dispatch</span>
 </div>
 
 <div class="cat-bar" id="categoryBar"></div>
 <div class="grid" id="productGrid"></div>
 
-<!-- Floating Cart Bar -->
-<div class="cart-bar" id="cartBar" onclick="openCartModal()">
-  <div>
-    <strong id="cartCountLabel">0 Items</strong> • <span style="font-size:12px;">Cash on Delivery</span>
+<div class="reviews-section">
+  <div class="reviews-box">
+    <h3 style="font-size:16px; margin-bottom:10px;">⭐ Customer Reviews (<span id="reviewCountHeader">0</span>)</h3>
+    <div id="reviewsList" style="margin-bottom:12px;"></div>
+    <div style="border-top:1px solid var(--border); padding-top:10px;">
+      <strong style="font-size:13px;">Write a Review for Bharat Sports Gift:</strong>
+      <div class="star-select" id="starSelector">
+        <button type="button" class="star-btn active" onclick="setRating(5)">5 ⭐</button>
+        <button type="button" class="star-btn" onclick="setRating(4)">4 ⭐</button>
+        <button type="button" class="star-btn" onclick="setRating(3)">3 ⭐</button>
+        <button type="button" class="star-btn" onclick="setRating(2)">2 ⭐</button>
+        <button type="button" class="star-btn" onclick="setRating(1)">1 ⭐</button>
+      </div>
+      <div class="form-group">
+        <input type="text" id="revName" placeholder="Your Name *">
+      </div>
+      <div class="form-group">
+        <textarea id="revComment" rows="2" placeholder="Share your experience with our products &amp; service..."></textarea>
+      </div>
+      <button class="btn-blue" style="width:100%; padding:10px;" onclick="submitReview()">Submit Review</button>
+    </div>
   </div>
-  <div style="font-weight:800; font-size:16px;">View Cart ₹<span id="cartTotalLabel">0</span> →</div>
 </div>
 
-<!-- Customer Cart & COD Checkout Modal -->
+<div class="cart-bar" id="cartBar" onclick="openCartModal()">
+  <div>
+    <strong id="cartCountLabel">0 Items</strong> • <span style="font-size:12px;">Order List Ready</span>
+  </div>
+  <div style="font-weight:800; font-size:16px;">View Bill ₹<span id="cartTotalLabel">0</span> →</div>
+</div>
+
 <div class="modal-bg" id="cartModal">
   <div class="modal">
     <div class="modal-head">
-      <h3>🛒 Your COD Order</h3>
+      <h3>🧾 Your Order Bill</h3>
       <button class="close-x" onclick="closeModal('cartModal')">✕</button>
     </div>
-    <div id="cartItemsList" style="margin-bottom:14px;"></div>
+    <div id="cartItemsList" style="margin-bottom:12px;"></div>
     <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; padding:10px 0; border-top:2px solid var(--border); margin-bottom:12px;">
-      <span>Total Payable (COD):</span>
+      <span>Total Bill Amount:</span>
       <span>₹<span id="modalTotal">0</span></span>
     </div>
     <div class="form-group">
-      <label>Your Full Name *</label>
+      <label>Your Name *</label>
       <input type="text" id="custName" placeholder="Enter your name">
     </div>
     <div class="form-group">
       <label>Mobile Number *</label>
       <input type="tel" id="custPhone" placeholder="10-digit mobile number">
     </div>
-    <div class="form-group">
-      <label>Full Delivery Address & Landmark *</label>
-      <textarea id="custAddress" rows="2" placeholder="House/Street, Area, Tiruchirappalli..."></textarea>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label>Delivery Address (Optional)</label>
+        <input type="text" id="custAddress" placeholder="Town / Street (Optional)">
+      </div>
+      <div class="form-group">
+        <label>Lorry Name (Optional)</label>
+        <input type="text" id="custLorry" placeholder="Transport / Lorry Name">
+      </div>
     </div>
-    <button class="btn-wa" onclick="placeWhatsAppCODOrder()">✅ Place COD Order on WhatsApp</button>
+    <div class="policy-box">⚠️ No Warranty • No Return • No Exchange</div>
+    <button class="btn-wa" onclick="generateAndSendBill()">📲 Send Order Bill on WhatsApp</button>
   </div>
 </div>
 
-<!-- Owner Admin Login & Management Modal -->
+<div class="modal-bg" id="billModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📄 Order Bill Generated</h3>
+      <button class="close-x" onclick="closeModal('billModal')">✕</button>
+    </div>
+    <div class="bill-paper" id="billPaperPreview"></div>
+    <button class="btn-blue" style="width:100%; padding:11px; margin-bottom:8px;" onclick="downloadBillImage()">📥 Download Bill Photo (Send in WhatsApp)</button>
+    <button class="btn-wa" style="margin-top:0;" id="reopenWaBtn">📲 Open WhatsApp with Bill</button>
+  </div>
+</div>
+
 <div class="modal-bg" id="adminModal">
   <div class="modal">
     <div class="modal-head">
@@ -269,69 +342,66 @@
     </div>
 
     <div id="adminLoginBox">
-      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Enter your Owner PIN to manage listings, white-background photos, and order records:</p>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Enter your 6-digit Owner PIN to manage products, categories, seasons, and order records:</p>
       <div class="form-group">
-        <input type="password" id="pinInput" placeholder="Enter 4-digit PIN" inputmode="numeric">
+        <input type="password" id="pinInput" placeholder="Enter Owner PIN" inputmode="numeric">
       </div>
       <button class="btn-blue" style="width:100%; padding:12px;" onclick="verifyAdminPin()">Unlock Owner Dashboard</button>
     </div>
 
     <div id="adminPanelBox" style="display:none;">
       <div class="admin-tabs">
-        <button class="admin-tab active" id="tabBtnProducts" onclick="switchAdminTab('products')">📦 Products & Photos</button>
-        <button class="admin-tab" id="tabBtnOrders" onclick="switchAdminTab('orders')">📋 Order Records</button>
-        <button class="admin-tab" id="tabBtnSettings" onclick="switchAdminTab('settings')">⚙️ Settings & QR</button>
+        <button class="admin-tab active" id="tabBtnProducts" onclick="switchAdminTab('products')">📦 Products</button>
+        <button class="admin-tab" id="tabBtnOrders" onclick="switchAdminTab('orders')">📋 Records</button>
+        <button class="admin-tab" id="tabBtnSettings" onclick="switchAdminTab('settings')">⚙️ Theme, Logo &amp; QR</button>
       </div>
 
-      <!-- TAB 1: PRODUCTS & WHITE BACKGROUND PHOTO STUDIO -->
       <div id="adminTabProducts">
         <div style="background:#eff6ff; padding:12px; border-radius:12px; border:1px solid #bfdbfe; margin-bottom:14px;">
-          <h4 style="margin-bottom:8px;">➕ Add New Product (Auto White-Background Studio)</h4>
+          <h4 style="margin-bottom:8px;">➕ Add Product (Unlimited Categories • Optional Rate)</h4>
           <div class="form-group">
             <label>Product Name *</label>
             <input type="text" id="newProdName" placeholder="e.g., V9 Heavy Duty Nail Clipper">
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <div class="form-group">
-              <label>Category</label>
-              <select id="newProdCat">
-                <option value="Electric">Electric</option>
-                <option value="Sports">Sports</option>
-                <option value="Gifts">Gifts</option>
-                <option value="Accessories">Accessories</option>
-              </select>
+              <label>Category (Type Any Name Freely)</label>
+              <input type="text" id="newProdCat" list="existingCatsList" placeholder="Type any category...">
+              <datalist id="existingCatsList"></datalist>
             </div>
             <div class="form-group">
-              <label>Upload Product Photo (Auto White BG)</label>
-              <input type="file" id="newProdFile" accept="image/*" onchange="processStudioImage(this)">
+              <label>Rate in ₹ (Optional)</label>
+              <input type="number" id="newProdPrice" placeholder="Leave blank for Ask Rate">
             </div>
+          </div>
+          <div class="form-group">
+            <label>Upload Product Photo (Auto Pure-White Studio Background)</label>
+            <input type="file" id="newProdFile" accept="image/*" onchange="processStudioImage(this)">
           </div>
           <div id="studioPreviewWrap" style="display:none; text-align:center; background:#fff; padding:8px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:8px;">
             <div style="font-size:11px; color:#16a34a; font-weight:700; margin-bottom:4px;">✨ Studio Pure-White Background Preview:</div>
             <img id="studioPreviewImg" src="" style="height:100px; object-fit:contain; background:#fff;">
           </div>
           <div class="form-group">
-            <label>Or Emoji / Direct Image URL (if not uploading photo)</label>
+            <label>Or Icon Emoji / Direct Image URL</label>
             <input type="text" id="newProdImg" placeholder="🔦 or https://...">
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div class="form-group">
-              <label>MRP (₹)</label>
-              <input type="number" id="newProdMrp" placeholder="150">
-            </div>
-            <div class="form-group">
-              <label>Selling Price (₹) *</label>
-              <input type="number" id="newProdPrice" placeholder="89">
-            </div>
-          </div>
-          <button class="btn-wa" style="margin-top:4px;" onclick="addNewProduct()">➕ Add Product to Store</button>
+          <button class="btn-wa" style="margin-top:4px;" onclick="addNewProduct()">➕ Add Product</button>
         </div>
 
-        <h4 style="margin-bottom:8px;">✏️ Edit Prices, Photos & Stock (<span id="adminProdCount">0</span> Items)</h4>
+        <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border); margin-bottom:14px;">
+          <h4 style="margin-bottom:6px;">⚡ Bulk Add Multiple Products &amp; Categories</h4>
+          <p style="font-size:11px; color:var(--muted); margin-bottom:6px;">Type one product per line: <strong>Product Name | Category | Rate</strong> (Rate is optional)</p>
+          <div class="form-group">
+            <textarea id="bulkProductsInput" rows="4" placeholder="LED Torch | Lights | 120&#10;Cricket Bat | Sports | 350&#10;Gift Mug | Gifts"></textarea>
+          </div>
+          <button class="btn-blue" style="width:100%;" onclick="bulkAddProducts()">⚡ Add All Listed Products</button>
+        </div>
+
+        <h4 style="margin-bottom:8px;">✏️ Manage All Products (<span id="adminProdCount">0</span> Items)</h4>
         <div id="adminProductList"></div>
       </div>
 
-      <!-- TAB 2: CUSTOMER ORDER RECORDS -->
       <div id="adminTabOrders" style="display:none;">
         <div class="stat-grid">
           <div class="stat-box"><strong id="statTotalOrders">0</strong><span>Total Orders</span></div>
@@ -344,104 +414,154 @@
           <button class="cat-chip" id="ordFilterSuccessful" onclick="setOrderFilter('Successful')">Successful</button>
           <button class="cat-chip" id="ordFilterCancelled" onclick="setOrderFilter('Cancelled')">Cancelled</button>
         </div>
-        <div id="adminOrderList"></div>
+        <div id="adminOrderList" style="margin-bottom:16px;"></div>
+
+        <h4 style="margin-bottom:8px;">⭐ Manage Customer Reviews</h4>
+        <div id="adminReviewsList"></div>
       </div>
 
-      <!-- TAB 3: SHOP SETTINGS & QR CODE -->
       <div id="adminTabSettings" style="display:none;">
+        <div style="background:#fffbeb; padding:12px; border-radius:12px; border:1px solid #fde68a; margin-bottom:12px;">
+          <h4 style="margin-bottom:8px;">🎉 Festival &amp; Season Theme Customizer</h4>
+          <div class="theme-grid">
+            <button type="button" class="theme-btn" style="border-color:#2563eb; color:#1e3a8a;" onclick="applyPresetTheme('#0f172a','#1e3a8a','#2563eb','')">🔵 Royal Blue</button>
+            <button type="button" class="theme-btn" style="border-color:#d97706; color:#92400e;" onclick="applyPresetTheme('#7c2d12','#b45309','#d97706','🪔 Diwali Special Wholesale &amp; Gift Offers!')">🪔 Diwali Gold</button>
+            <button type="button" class="theme-btn" style="border-color:#15803d; color:#14532d;" onclick="applyPresetTheme('#14532d','#15803d','#ca8a04','🌾 Happy Pongal! Fresh Festival Stock Arrived')">🌾 Pongal Green</button>
+            <button type="button" class="theme-btn" style="border-color:#b91c1c; color:#7f1d1d;" onclick="applyPresetTheme('#7f1d1d','#b91c1c','#16a34a','🎄 Christmas &amp; New Year Mega Gift Sale!')">🎄 New Year</button>
+            <button type="button" class="theme-btn" style="border-color:#ea580c; color:#9a3412;" onclick="applyPresetTheme('#431407','#c2410c','#ea580c','🏏 Tournament &amp; Summer Sports Season!')">🏏 Sports Season</button>
+            <button type="button" class="theme-btn" style="border-color:#6d28d9; color:#4c1d95;" onclick="applyPresetTheme('#2e1065','#5b21b6','#7c3aed','✨ Special Season Offers Live Now!')">✨ Royal Purple</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+            <div class="form-group" style="margin:0;">
+              <label>Custom Header Color 1</label>
+              <input type="color" id="cfgColorDark" value="#0f172a" style="height:38px; padding:2px;">
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Custom Accent Color 2</label>
+              <input type="color" id="cfgColorPrimary" value="#2563eb" style="height:38px; padding:2px;">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Festival / Season Offer Banner Text (Leave blank to hide)</label>
+            <input type="text" id="cfgBannerText" placeholder="e.g., 🪔 Diwali Special Stock Available!">
+          </div>
+        </div>
+
         <div style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border); margin-bottom:12px;">
           <div class="form-group">
+            <label>Upload Customized Shop Logo</label>
+            <input type="file" accept="image/*" onchange="uploadShopLogo(this)">
+          </div>
+          <div class="form-group">
             <label>Shop WhatsApp Order Number (with 91, no +)</label>
-            <input type="tel" id="cfgWhatsapp" placeholder="919842471864">
+            <input type="tel" id="cfgWhatsapp" placeholder="919486908837">
+          </div>
+          <div class="form-group">
+            <label>Exact Shop Address (Displayed on Website)</label>
+            <input type="text" id="cfgAddress" placeholder="Tiruchirappalli, Tamil Nadu">
+          </div>
+          <div class="form-group">
+            <label>Google Maps Link for Bharat Sports Gift</label>
+            <input type="url" id="cfgMapUrl" placeholder="https://google.com">
           </div>
           <div class="form-group">
             <label>Owner Admin PIN</label>
-            <input type="text" id="cfgPin" placeholder="1619">
+            <input type="text" id="cfgPin" placeholder="161980">
           </div>
           <div class="form-group">
             <label>Firebase Realtime DB URL (Optional — for instant multi-phone live sync)</label>
             <input type="url" id="cfgFirebase" placeholder="https://firebaseio.com">
           </div>
-          <button class="btn-blue" onclick="saveShopSettings()">💾 Save Shop Settings</button>
-          <button class="btn-blue" style="background:#0f766e; margin-left:6px;" onclick="openQrPoster()">🖨️ Print Shop QR Code</button>
+          <button class="btn-blue" style="width:100%; padding:11px;" onclick="saveShopSettings()">💾 Save All Settings &amp; Theme</button>
+        </div>
+
+        <div id="qrPrintBox" style="background:#fff; padding:16px; border:2px dashed #0f172a; border-radius:14px; text-align:center;">
+          <div id="qrSettingLogo" style="margin-bottom:4px;"></div>
+          <h3 style="font-size:18px; color:#0f172a;">BHARAT SPORTS GIFT</h3>
+          <p style="font-size:11px; color:#1e40af; font-weight:700;">Handled by Jomta Ram &amp; Mangilal</p>
+          <p style="font-size:11px; color:#334155; margin:4px 0 10px;">Scan QR to View Catalog &amp; Send Order Bill on WhatsApp</p>
+          <img id="settingsQrImage" src="" alt="Shop QR Code" crossorigin="anonymous" style="width:210px; height:210px; border:4px solid #fff; box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+          <p style="font-size:11px; color:#16a34a; font-weight:800; margin-top:8px;">Tap "📲 Install App" after scanning for 1-tap ordering!</p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+          <button class="btn-wa" style="margin:0;" onclick="downloadShopQrPng()">⬇️ Download QR Photo</button>
+          <button class="btn-blue" style="padding:12px;" onclick="window.print()">🖨️ Print / Save PDF</button>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Printable Counter QR Poster Modal -->
-<div class="modal-bg" id="qrModal">
-  <div class="modal" style="text-align:center;">
-    <div class="modal-head">
-      <h3>📱 Shop Counter QR Poster</h3>
-      <button class="close-x" onclick="closeModal('qrModal')">✕</button>
-    </div>
-    <div id="qrPrintArea" style="padding:18px; border:2px dashed #0f172a; border-radius:16px;">
-      <h2 style="font-size:22px; color:#0f172a;">BHARAT SPORTS GIFT</h2>
-      <p style="font-size:13px; color:#334155; margin:4px 0 12px;">Scan QR to Order Online • Cash on Delivery</p>
-      <img id="qrImage" src="" alt="Shop QR Code" style="width:220px; height:220px; border:6px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
-      <p style="font-size:12px; color:#16a34a; font-weight:800; margin-top:10px;">Tap "Install App" after scanning for daily 1-click ordering!</p>
-    </div>
-    <button class="btn-blue" style="width:100%; margin-top:12px; padding:12px;" onclick="window.print()">🖨️ Print / Save PDF Poster</button>
-  </div>
-</div>
-
 <footer>
-  <div>© 2026 Bharat Sports Gift • Tiruchirappalli</div>
+  <div><strong>BHARAT SPORTS GIFT</strong> • Handled by Jomta Ram &amp; Mangilal</div>
+  <div id="footerAddrText">Tiruchirappalli, Tamil Nadu</div>
+  <div style="color:#991b1b; font-weight:700; margin-top:4px;">No Warranty • No Return • No Exchange</div>
   <button class="owner-link" onclick="openAdminModal()">🔐 Owner Login (Manage Shop)</button>
 </footer>
 
 <script>
-  // ============================================================================
-  // CONFIGURATION & STARTER CATALOG (PRE-CONFIGURED WITH 9842471864 & PIN 1619)
-  // ============================================================================
   const DEFAULT_CONFIG = {
-    whatsapp: "919842471864",
-    pin: "1619",
-    firebaseUrl: ""
+    whatsapp: "919486908837",
+    pin: "161980",
+    address: "Tiruchirappalli, Tamil Nadu",
+    mapUrl: "https://" + "google.com",
+    logo: "",
+    firebaseUrl: "",
+    colorDark: "#0f172a",
+    colorPrimaryDark: "#1e3a8a",
+    colorPrimary: "#2563eb",
+    bannerText: ""
   };
 
   const DEFAULT_PRODUCTS = [
-    { id: 1, name: "V9 Heavy Duty Nail Clipper", cat: "Accessories", mrp: 150, price: 89, img: "✂️", inStock: true },
-    { id: 2, name: "High-Speed 35W Mobile Charger", cat: "Electric", mrp: 499, price: 249, img: "🔌", inStock: true },
-    { id: 3, name: "Mini Portable Bluetooth Speaker", cat: "Electric", mrp: 699, price: 349, img: "🔊", inStock: true },
-    { id: 4, name: "Green Laser Pointer Beam Light", cat: "Electric", mrp: 299, price: 149, img: "🔦", inStock: true },
-    { id: 5, name: "Heavy Cycle & Bike Air Hand Pump", cat: "Sports", mrp: 350, price: 199, img: "🚲", inStock: true },
-    { id: 6, name: "Wireless Bluetooth Earbuds Pro", cat: "Electric", mrp: 899, price: 399, img: "🎧", inStock: true },
-    { id: 7, name: "Digital Pocket Weighing Scale 50kg", cat: "Electric", mrp: 399, price: 219, img: "⚖️", inStock: true },
-    { id: 8, name: "LED Crystal Gift Table Lamp", cat: "Gifts", mrp: 450, price: 229, img: "🪔", inStock: true }
+    { id: 1, name: "V9 Heavy Duty Nail Clipper", cat: "Accessories", price: 89, img: "✂️", inStock: true },
+    { id: 2, name: "High-Speed 35W Mobile Charger", cat: "Electric", price: 249, img: "🔌", inStock: true },
+    { id: 3, name: "Mini Portable Bluetooth Speaker", cat: "Electric", price: 349, img: "🔊", inStock: true },
+    { id: 4, name: "Green Laser Pointer Beam Light", cat: "Electric", price: 149, img: "🔦", inStock: true },
+    { id: 5, name: "Heavy Cycle & Bike Air Hand Pump", cat: "Sports", price: 199, img: "🚲", inStock: true },
+    { id: 6, name: "Wireless Bluetooth Earbuds Pro", cat: "Electric", price: 399, img: "🎧", inStock: true },
+    { id: 7, name: "Digital Pocket Weighing Scale 50kg", cat: "Electric", price: 219, img: "⚖️", inStock: true },
+    { id: 8, name: "LED Crystal Gift Table Lamp", cat: "Gifts", price: 229, img: "🪔", inStock: true }
   ];
 
-  let shopConfig = JSON.parse(localStorage.getItem("bsg_config_v2")) || DEFAULT_CONFIG;
-  let products = JSON.parse(localStorage.getItem("bsg_products_v2")) || DEFAULT_PRODUCTS;
-  let orders = JSON.parse(localStorage.getItem("bsg_orders_v2")) || [];
-  let cart = JSON.parse(localStorage.getItem("bsg_cart_v2")) || {};
+  let shopConfig = Object.assign({}, DEFAULT_CONFIG, JSON.parse(localStorage.getItem("bsg_config_v4")) || {});
+  let products = JSON.parse(localStorage.getItem("bsg_products_v4")) || DEFAULT_PRODUCTS;
+  let orders = JSON.parse(localStorage.getItem("bsg_orders_v4")) || [];
+  let reviews = JSON.parse(localStorage.getItem("bsg_reviews_v4")) || [
+    { id: 1, name: "Karthik R.", rating: 5, comment: "Best wholesale rates in Trichy and fast parcel dispatch!", date: "Recent" }
+  ];
+  let cart = JSON.parse(localStorage.getItem("bsg_cart_v4")) || {};
   let selectedCategory = "All";
   let orderFilter = "All";
+  let selectedStarRating = 5;
   let processedStudioDataUrl = "";
+  let lastGeneratedBill = null;
   let deferredPrompt = null;
 
-  // ============================================================================
-  // PWA MANIFEST & INSTALL APP PROMPT
-  // ============================================================================
-  (function setupManifest() {
-    const manifest = {
-      name: "Bharat Sports Gift",
-      short_name: "Bharat Shop",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#0f172a",
-      theme_color: "#0f172a",
-      icons: [{
-        src: "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563eb'/><text y='.9em' font-size='70' x='12'>🛍️</text></svg>",
-        sizes: "192x192",
-        type: "image/svg+xml"
-      }]
-    };
-    const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
-    document.getElementById("pwaManifest").setAttribute("href", URL.createObjectURL(blob));
-  })();
+  function applyShopBranding() {
+    document.documentElement.style.setProperty("--dark", shopConfig.colorDark || "#0f172a");
+    document.documentElement.style.setProperty("--primary-dark", shopConfig.colorPrimaryDark || shopConfig.colorPrimary || "#1e3a8a");
+    document.documentElement.style.setProperty("--primary", shopConfig.colorPrimary || "#2563eb");
+
+    document.getElementById("headerAddrText").textContent = shopConfig.address || "Tiruchirappalli, Tamil Nadu";
+    document.getElementById("footerAddrText").textContent = shopConfig.address || "Tiruchirappalli, Tamil Nadu";
+    document.getElementById("headerMapLink").href = shopConfig.mapUrl || ("https://" + "google.com");
+
+    const bannerEl = document.getElementById("festivalBanner");
+    if (shopConfig.bannerText && shopConfig.bannerText.trim()) {
+      bannerEl.textContent = shopConfig.bannerText.trim();
+      bannerEl.classList.add("show");
+    } else {
+      bannerEl.classList.remove("show");
+    }
+
+    const logoBox = document.getElementById("headerLogoBox");
+    if (shopConfig.logo) {
+      logoBox.innerHTML = `<img src="${shopConfig.logo}" alt="Bharat Sports Gift Logo">`;
+    } else {
+      logoBox.textContent = "🛍️";
+    }
+  }
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
@@ -453,13 +573,38 @@
       deferredPrompt.prompt();
       deferredPrompt = null;
     } else {
-      alert("To install Bharat Sports Gift as an App on your phone:\n\n1. Tap the 3 dots (⋮) in Chrome top-right\n2. Tap 'Add to Home screen' or 'Install app'");
+      alert("To install Bharat Sports Gift as an App on your phone:\n\n1. Tap the 3 dots (⋮) in Chrome top-right\n2. Tap 'Install app' or 'Add to Home screen'");
     }
   }
 
-  // ============================================================================
-  // STUDIO WHITE-BACKGROUND PHOTO ENHANCER
-  // ============================================================================
+  function uploadShopLogo(input) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const img = new Image();
+      img.onload = async function() {
+        const size = 200;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+        const scale = Math.min((size - 16) / img.width, (size - 16) / img.height);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        ctx.drawImage(img, Math.round((size - w) / 2), Math.round((size - h) / 2), w, h);
+        shopConfig.logo = canvas.toDataURL("image/png");
+        applyShopBranding();
+        loadSettingsQr();
+        await pushToCloud();
+        alert("Custom shop logo uploaded & applied!");
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
   function cleanToWhiteBackground(file, callback) {
     const reader = new FileReader();
     reader.onload = function(evt) {
@@ -471,11 +616,9 @@
         canvas.height = size;
         const ctx = canvas.getContext("2d");
 
-        // Pure white studio backdrop
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, size, size);
 
-        // Fit image cleanly inside 360x360 with generous white margin
         const pad = 20;
         const maxDim = size - pad * 2;
         const scale = Math.min(maxDim / img.width, maxDim / img.height);
@@ -486,7 +629,6 @@
 
         ctx.drawImage(img, x, y, w, h);
 
-        // Sample corner pixels to detect backdrop color & clean near-background tones to pure white
         const imgData = ctx.getImageData(x, y, w, h);
         const d = imgData.data;
         const corners = [
@@ -498,9 +640,7 @@
         let bgR = 0, bgG = 0, bgB = 0;
         corners.forEach(([cx, cy]) => {
           const idx = cy + cx;
-          bgR += d[idx];
-          bgG += d[idx + 1];
-          bgB += d[idx + 2];
+          bgR += d[idx]; bgG += d[idx + 1]; bgB += d[idx + 2];
         });
         bgR /= 4; bgG /= 4; bgB /= 4;
 
@@ -509,11 +649,8 @@
           const dist = Math.sqrt((r - bgR) ** 2 + (g - bgG) ** 2 + (b - bgB) ** 2);
           const brightness = (r + g + b) / 3;
           if (dist < 42 || (brightness > 218 && Math.abs(r - g) < 15 && Math.abs(g - b) < 15)) {
-            d[i] = 255;
-            d[i + 1] = 255;
-            d[i + 2] = 255;
+            d[i] = 255; d[i + 1] = 255; d[i + 2] = 255;
           } else {
-            // Subtle contrast & clarity boost
             d[i] = Math.min(255, Math.max(0, (r - 128) * 1.06 + 130));
             d[i + 1] = Math.min(255, Math.max(0, (g - 128) * 1.06 + 130));
             d[i + 2] = Math.min(255, Math.max(0, (b - 128) * 1.06 + 130));
@@ -547,9 +684,6 @@
     });
   }
 
-  // ============================================================================
-  // OPTIONAL LIVE FIREBASE CLOUD SYNC
-  // ============================================================================
   async function syncFromCloud() {
     if (!shopConfig.firebaseUrl) return;
     const base = shopConfig.firebaseUrl.replace(/\/$/, "");
@@ -559,40 +693,49 @@
       if (data) {
         if (Array.isArray(data.products)) products = data.products;
         if (Array.isArray(data.orders)) orders = data.orders;
-        if (data.whatsapp) shopConfig.whatsapp = data.whatsapp;
-        localStorage.setItem("bsg_products_v2", JSON.stringify(products));
-        localStorage.setItem("bsg_orders_v2", JSON.stringify(orders));
-        localStorage.setItem("bsg_config_v2", JSON.stringify(shopConfig));
+        if (Array.isArray(data.reviews)) reviews = data.reviews;
+        if (data.config) shopConfig = Object.assign({}, shopConfig, data.config);
+        localStorage.setItem("bsg_products_v4", JSON.stringify(products));
+        localStorage.setItem("bsg_orders_v4", JSON.stringify(orders));
+        localStorage.setItem("bsg_reviews_v4", JSON.stringify(reviews));
+        localStorage.setItem("bsg_config_v4", JSON.stringify(shopConfig));
+        applyShopBranding();
         renderCategories();
         renderProducts();
+        renderReviews();
       }
     } catch (e) {}
   }
 
   async function pushToCloud() {
-    localStorage.setItem("bsg_products_v2", JSON.stringify(products));
-    localStorage.setItem("bsg_orders_v2", JSON.stringify(orders));
-    localStorage.setItem("bsg_config_v2", JSON.stringify(shopConfig));
+    localStorage.setItem("bsg_products_v4", JSON.stringify(products));
+    localStorage.setItem("bsg_orders_v4", JSON.stringify(orders));
+    localStorage.setItem("bsg_reviews_v4", JSON.stringify(reviews));
+    localStorage.setItem("bsg_config_v4", JSON.stringify(shopConfig));
     if (!shopConfig.firebaseUrl) return;
     const base = shopConfig.firebaseUrl.replace(/\/$/, "");
     try {
       await fetch(base + "/store.json", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ products, orders, whatsapp: shopConfig.whatsapp })
+        body: JSON.stringify({ products, orders, reviews, config: shopConfig })
       });
     } catch (e) {}
   }
 
-  // ============================================================================
-  // CUSTOMER STOREFRONT RENDERING
-  // ============================================================================
   function renderCategories() {
-    const cats = ["All", ...new Set(products.map(p => p.cat))];
+    const uniqueCats = [...new Set(products.map(p => (p.cat || "General").trim()).filter(Boolean))];
+    const cats = ["All", ...uniqueCats];
     const bar = document.getElementById("categoryBar");
-    bar.innerHTML = cats.map(c => `
-      <button class="cat-chip ${c === selectedCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>
-    `).join("");
+    bar.innerHTML = cats.map(c => {
+      const safe = c.replace(/'/g, "\\'");
+      return `<button class="cat-chip ${c === selectedCategory ? 'active' : ''}" onclick="setCategory('${safe}')">${c}</button>`;
+    }).join("");
+
+    const dataList = document.getElementById("existingCatsList");
+    if (dataList) {
+      dataList.innerHTML = uniqueCats.map(c => `<option value="${c}">`).join("");
+    }
   }
 
   function setCategory(cat) {
@@ -606,32 +749,31 @@
     const grid = document.getElementById("productGrid");
 
     const filtered = products.filter(p => {
-      const matchCat = selectedCategory === "All" || p.cat === selectedCategory;
-      const matchQuery = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+      const catName = (p.cat || "General").trim();
+      const matchCat = selectedCategory === "All" || catName === selectedCategory;
+      const matchQuery = !q || p.name.toLowerCase().includes(q) || catName.toLowerCase().includes(q);
       return matchCat && matchQuery;
     });
 
     grid.innerHTML = filtered.map(p => {
       const qty = cart[p.id] || 0;
-      const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      const hasRate = Number(p.price) > 0;
       const isImg = p.img && (p.img.startsWith("http://") || p.img.startsWith("https://") || p.img.startsWith("data:"));
 
       return `
         <div class="card">
-          ${off > 0 ? `<div class="badge-off">${off}% OFF</div>` : ""}
           ${!p.inStock ? `<div class="out-overlay">OUT OF STOCK</div>` : ""}
           <div class="prod-media">
             ${isImg ? `<img src="${p.img}" alt="${p.name}">` : (p.img || "📦")}
           </div>
           <div class="prod-body">
-            <div class="prod-cat">${p.cat}</div>
+            <div class="prod-cat">${p.cat || "General"}</div>
             <div class="prod-title">${p.name}</div>
             <div class="price-row">
-              <span class="price">₹${p.price}</span>
-              ${p.mrp > p.price ? `<span class="mrp">₹${p.mrp}</span>` : ""}
+              ${hasRate ? `<span class="price">₹${p.price}</span>` : `<span class="ask-rate">Ask Rate</span>`}
             </div>
             ${qty === 0
-              ? `<button class="add-btn" onclick="updateCart(${p.id}, 1)">+ Add to Cart</button>`
+              ? `<button class="add-btn" onclick="updateCart(${p.id}, 1)">+ Add to Order</button>`
               : `<div class="qty-box">
                    <button onclick="updateCart(${p.id}, -1)">−</button>
                    <span>${qty}</span>
@@ -650,7 +792,7 @@
     const next = (cart[id] || 0) + delta;
     if (next <= 0) delete cart[id];
     else cart[id] = next;
-    localStorage.setItem("bsg_cart_v2", JSON.stringify(cart));
+    localStorage.setItem("bsg_cart_v4", JSON.stringify(cart));
     renderProducts();
     if (document.getElementById("cartModal").classList.contains("open")) {
       renderCartItems();
@@ -663,7 +805,7 @@
       const prod = products.find(p => p.id == id);
       if (prod && prod.inStock) {
         count += qty;
-        total += prod.price * qty;
+        total += (Number(prod.price) || 0) * qty;
       }
     }
     document.getElementById("cartCountLabel").textContent = `${count} Item${count === 1 ? '' : 's'}`;
@@ -671,9 +813,51 @@
     document.getElementById("cartBar").classList.toggle("show", count > 0);
   }
 
-  // ============================================================================
-  // CART, ORDER RECORD LOGGING & WHATSAPP COD CHECKOUT
-  // ============================================================================
+  function setRating(stars) {
+    selectedStarRating = stars;
+    const btns = document.querySelectorAll("#starSelector .star-btn");
+    btns.forEach((b, i) => b.classList.toggle("active", (5 - i) === stars));
+  }
+
+  function renderReviews() {
+    document.getElementById("reviewCountHeader").textContent = reviews.length;
+    const list = document.getElementById("reviewsList");
+    if (!reviews.length) {
+      list.innerHTML = `<p style="font-size:12px; color:var(--muted);">No reviews yet. Be the first to review Bharat Sports Gift!</p>`;
+      return;
+    }
+    list.innerHTML = reviews.slice(0, 10).map(r => `
+      <div class="review-card">
+        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
+          <strong>${r.name}</strong>
+          <span style="color:#d97706;">${"⭐".repeat(r.rating)}</span>
+        </div>
+        <div style="font-size:13px; color:var(--text);">${r.comment}</div>
+      </div>
+    `).join("");
+  }
+
+  async function submitReview() {
+    const name = document.getElementById("revName").value.trim();
+    const comment = document.getElementById("revComment").value.trim();
+    if (!name || !comment) {
+      alert("Please enter your Name and Review comment.");
+      return;
+    }
+    reviews.unshift({
+      id: Date.now(),
+      name,
+      rating: selectedStarRating,
+      comment,
+      date: new Date().toLocaleDateString("en-IN")
+    });
+    document.getElementById("revName").value = "";
+    document.getElementById("revComment").value = "";
+    await pushToCloud();
+    renderReviews();
+    alert("Thank you! Your review has been posted.");
+  }
+
   function openCartModal() {
     renderCartItems();
     document.getElementById("cartModal").classList.add("open");
@@ -691,13 +875,16 @@
     for (const [id, qty] of Object.entries(cart)) {
       const p = products.find(item => item.id == id);
       if (!p || !p.inStock) continue;
-      const sub = p.price * qty;
+      const rate = Number(p.price) || 0;
+      const sub = rate * qty;
       total += sub;
       rows.push(`
         <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
           <div>
             <div style="font-weight:700; font-size:14px;">${p.name}</div>
-            <div style="font-size:12px; color:var(--muted);">₹${p.price} × ${qty} = <strong>₹${sub}</strong></div>
+            <div style="font-size:12px; color:var(--muted);">
+              ${rate > 0 ? `₹${rate} × ${qty} = <strong>₹${sub}</strong>` : `Qty: ${qty} (Ask Rate)`}
+            </div>
           </div>
           <div class="qty-box" style="width:92px;">
             <button onclick="updateCart(${p.id}, -1)">−</button>
@@ -708,21 +895,22 @@
       `);
     }
 
-    list.innerHTML = rows.length ? rows.join("") : "<p>Your cart is empty.</p>";
+    list.innerHTML = rows.length ? rows.join("") : "<p>Your order list is empty.</p>";
     document.getElementById("modalTotal").textContent = total;
   }
 
-  async function placeWhatsAppCODOrder() {
+  async function generateAndSendBill() {
     const name = document.getElementById("custName").value.trim();
     const phone = document.getElementById("custPhone").value.trim();
     const addr = document.getElementById("custAddress").value.trim();
+    const lorry = document.getElementById("custLorry").value.trim();
 
-    if (!name || !phone || !addr) {
-      alert("Please fill your Name, Mobile Number, and Delivery Address.");
+    if (!name || !phone) {
+      alert("Please enter your Name and Mobile Number.");
       return;
     }
 
-    let lines = [];
+    let waLines = [];
     let orderedItems = [];
     let total = 0;
     let idx = 1;
@@ -730,263 +918,205 @@
     for (const [id, qty] of Object.entries(cart)) {
       const p = products.find(item => item.id == id);
       if (!p || !p.inStock) continue;
-      const sub = p.price * qty;
+      const rate = Number(p.price) || 0;
+      const sub = rate * qty;
       total += sub;
-      lines.push(`${idx}. ${p.name} x ${qty} = ₹${sub}`);
-      orderedItems.push({ name: p.name, qty, price: p.price, subtotal: sub });
+      waLines.push(rate > 0 ? `${idx}. ${p.name} | Qty:${qty} | ₹${sub}` : `${idx}. ${p.name} | Qty:${qty} | Ask Rate`);
+      orderedItems.push({ name: p.name, qty, price: rate, subtotal: sub });
       idx++;
     }
 
-    if (!lines.length) {
-      alert("Your cart is empty!");
+    if (!waLines.length) {
+      alert("Your order list is empty!");
       return;
     }
 
     const orderId = "BSG-" + String(Date.now()).slice(-6);
     const nowStr = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 
-    // Save order permanently in Owner Order Records (No payment tracking clutter)
-    orders.unshift({
+    const billObj = {
       orderId,
       date: nowStr,
       customerName: name,
       customerPhone: phone,
-      address: addr,
+      address: addr || "",
+      lorryName: lorry || "",
       items: orderedItems,
       total,
       status: "Pending"
-    });
+    };
+    lastGeneratedBill = billObj;
 
+    orders.unshift(Object.assign({}, billObj, {
+      address: addr || "Not specified",
+      lorryName: lorry || "Not specified"
+    }));
     await pushToCloud();
 
-    const billText =
-      `🛍️ *NEW COD ORDER (${orderId})*\n` +
-      `*BHARAT SPORTS GIFT*\n` +
-      `----------------------------------\n` +
-      lines.join("\n") + `\n` +
-      `----------------------------------\n` +
-      `💰 *Total COD Amount: ₹${total}*\n\n` +
-      `👤 *Customer:* ${name}\n` +
-      `📞 *Phone:* ${phone}\n` +
-      `📍 *Address:* ${addr}`;
+    const tableRows = orderedItems.map((it, i) => `
+      <tr>
+        <td>${i + 1}. ${it.name}</td>
+        <td style="text-align:center;">${it.qty}</td>
+        <td style="text-align:right;">${it.price > 0 ? "₹" + it.price : "-"}</td>
+        <td style="text-align:right; font-weight:700;">${it.subtotal > 0 ? "₹" + it.subtotal : "Ask Rate"}</td>
+      </tr>
+    `).join("");
 
-    const waNumber = (shopConfig.whatsapp || "919842471864").replace(/\D/g, "");
-    const waUrl = "https://" + "wa.me/" + waNumber + "?text=" + encodeURIComponent(billText);
+    document.getElementById("billPaperPreview").innerHTML = `
+      <div style="text-align:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px;">
+        <strong style="font-size:17px;">BHARAT SPORTS GIFT</strong><br>
+        <span style="font-size:11px; color:#334155;">Handled by Jomta Ram &amp; Mangilal</span><br>
+        <span style="font-size:11px; color:#64748b;">${shopConfig.address}</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:8px;">
+        <span><strong>Bill No:</strong> ${orderId}</span>
+        <span>${nowStr}</span>
+      </div>
+      <div style="font-size:12px; margin-top:6px;">
+        <strong>Customer:</strong> ${name} (${phone})<br>
+        ${addr ? `<strong>Address:</strong> ${addr}<br>` : ""}
+        ${lorry ? `<strong>Lorry Name:</strong> ${lorry}<br>` : ""}
+      </div>
+      <table class="bill-table">
+        <thead>
+          <tr><th>Item</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr>
+        </thead>
+        <tbody>${tableRows}</tbody>
+      </table>
+      <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; border-top:1px dashed #0f172a; padding-top:8px;">
+        <span>GRAND TOTAL</span>
+        <span>₹${total}</span>
+      </div>
+      <div style="text-align:center; font-size:11px; color:#991b1b; font-weight:800; margin-top:8px;">
+        No Warranty • No Return • No Exchange
+      </div>
+    `;
+
+    let extraLines = "";
+    if (addr) extraLines += `\nAddress: ${addr}`;
+    if (lorry) extraLines += `\nLorry Name: ${lorry}`;
+
+    const waBillText =
+      `==============================\n` +
+      `     BHARAT SPORTS GIFT\n` +
+      ` Handled by Jomta Ram & Mangilal\n` +
+      `==============================\n` +
+      `Bill No : ${orderId}\n` +
+      `Date    : ${nowStr}\n` +
+      `Name    : ${name}\n` +
+      `Phone   : ${phone}` +
+      extraLines + `\n` +
+      `------------------------------\n` +
+      waLines.join("\n") + `\n` +
+      `------------------------------\n` +
+      `TOTAL AMOUNT : Rs.${total}\n` +
+      `==============================\n` +
+      `No Warranty • No Return • No Exchange`;
+
+    const waNumber = (shopConfig.whatsapp || "919486908837").replace(/\D/g, "");
+    const waUrl = "https://" + "wa.me/" + waNumber + "?text=" + encodeURIComponent(waBillText);
+
+    document.getElementById("reopenWaBtn").onclick = () => window.open(waUrl, "_blank");
 
     cart = {};
-    localStorage.removeItem("bsg_cart_v2");
+    localStorage.removeItem("bsg_cart_v4");
     closeModal("cartModal");
     renderProducts();
+    document.getElementById("billModal").classList.add("open");
     window.open(waUrl, "_blank");
   }
 
-  // ============================================================================
-  // OWNER ADMIN PANEL (PRODUCTS, ORDER RECORDS, SETTINGS)
-  // ============================================================================
-  function openAdminModal() {
-    document.getElementById("pinInput").value = "";
-    document.getElementById("adminLoginBox").style.display = "block";
-    document.getElementById("adminPanelBox").style.display = "none";
-    document.getElementById("adminModal").classList.add("open");
-  }
+  function downloadBillImage() {
+    if (!lastGeneratedBill) return;
+    const b = lastGeneratedBill;
+    const canvas = document.createElement("canvas");
+    const rowH = 26;
+    const height = 270 + b.items.length * rowH;
+    canvas.width = 520;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
 
-  function verifyAdminPin() {
-    const entered = document.getElementById("pinInput").value.trim();
-    if (entered === String(shopConfig.pin)) {
-      document.getElementById("adminLoginBox").style.display = "none";
-      document.getElementById("adminPanelBox").style.display = "block";
-      document.getElementById("cfgWhatsapp").value = shopConfig.whatsapp;
-      document.getElementById("cfgPin").value = shopConfig.pin;
-      document.getElementById("cfgFirebase").value = shopConfig.firebaseUrl || "";
-      switchAdminTab("products");
-    } else {
-      alert("Incorrect Owner PIN!");
-    }
-  }
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  function switchAdminTab(tabName) {
-    ["products", "orders", "settings"].forEach(t => {
-      document.getElementById("adminTab" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (t === tabName) ? "block" : "none";
-      document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tabName);
-    });
-    if (tabName === "products") renderAdminProducts();
-    if (tabName === "orders") renderAdminOrders();
-  }
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
-  async function saveShopSettings() {
-    shopConfig.whatsapp = document.getElementById("cfgWhatsapp").value.trim() || shopConfig.whatsapp;
-    shopConfig.pin = document.getElementById("cfgPin").value.trim() || shopConfig.pin;
-    shopConfig.firebaseUrl = document.getElementById("cfgFirebase").value.trim();
-    await pushToCloud();
-    alert("Shop settings saved!");
-  }
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 22px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("BHARAT SPORTS GIFT", 260, 44);
 
-  async function addNewProduct() {
-    const name = document.getElementById("newProdName").value.trim();
-    const cat = document.getElementById("newProdCat").value;
-    const textImg = document.getElementById("newProdImg").value.trim();
-    const finalImg = processedStudioDataUrl || textImg || "📦";
-    const price = Number(document.getElementById("newProdPrice").value);
-    const mrp = Number(document.getElementById("newProdMrp").value) || price;
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillStyle = "#1e3a8a";
+    ctx.fillText("Handled by Jomta Ram & Mangilal", 260, 64
+return `
+o.orderId • {o.customerName}
+${o.status}
+📞 o.customerPhone • 🕒 {o.date}
 
-    if (!name || !price) {
-      alert("Please enter Product Name and Selling Price.");
-      return;
-    }
-
-    products.unshift({
-      id: Date.now(),
-      name,
-      cat,
-      mrp,
-      price,
-      img: finalImg,
-      inStock: true
-    });
-
-    document.getElementById("newProdName").value = "";
-    document.getElementById("newProdImg").value = "";
-    document.getElementById("newProdFile").value = "";
-    document.getElementById("newProdMrp").value = "";
-    document.getElementById("newProdPrice").value = "";
-    document.getElementById("studioPreviewWrap").style.display = "none";
-    processedStudioDataUrl = "";
-
-    await pushToCloud();
-    renderCategories();
-    renderProducts();
-    renderAdminProducts();
-    alert("New product added with clean white studio display!");
-  }
-
-  function renderAdminProducts() {
-    document.getElementById("adminProdCount").textContent = products.length;
-    const container = document.getElementById("adminProductList");
-    container.innerHTML = products.map((p, idx) => `
-      <div class="admin-item">
-        <div style="flex:1;">
-          <div style="font-weight:700; font-size:13px;">${p.name}</div>
-          <div style="font-size:11px; color:var(--muted);">${p.cat} • ${p.inStock ? '✅ In Stock' : '❌ Out of Stock'}</div>
-          <label style="display:inline-block; margin-top:4px; font-size:11px; color:#2563eb; font-weight:700; cursor:pointer;">
-            📷 Change Photo (Auto White BG)
-            <input type="file" accept="image/*" style="display:none;" onchange="updateExistingProductPhoto(${idx}, this)">
-          </label>
-        </div>
-        <div style="display:flex; align-items:center; gap:5px;">
-          <span>₹</span>
-          <input type="number" value="${p.price}" onchange="updateProductPrice(${idx}, this.value)">
-          <button class="btn-blue" style="padding:6px 8px; font-size:11px;" onclick="toggleStock(${idx})">
-            ${p.inStock ? 'Stock' : 'Restock'}
-          </button>
-          <button class="btn-red" onclick="deleteProduct(${idx})">🗑️</button>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  async function updateProductPrice(index, newPrice) {
-    const val = Number(newPrice);
-    if (val > 0) {
-      products[index].price = val;
-      await pushToCloud();
-      renderProducts();
-    }
-  }
-
-  async function toggleStock(index) {
-    products[index].inStock = !products[index].inStock;
-    await pushToCloud();
-    renderProducts();
-    renderAdminProducts();
-  }
-
-  async function deleteProduct(index) {
-    if (confirm("Remove this product from your shop?")) {
-      products.splice(index, 1);
-      await pushToCloud();
-      renderCategories();
-      renderProducts();
-      renderAdminProducts();
-    }
-  }
-
-  // ============================================================================
-  // ORDER RECORDS MANAGEMENT (SUCCESSFUL / PENDING / CANCELLED)
-  // ============================================================================
-  function setOrderFilter(status) {
-    orderFilter = status;
-    ["All", "Pending", "Successful", "Cancelled"].forEach(s => {
-      document.getElementById("ordFilter" + s).classList.toggle("active", s === status);
-    });
-    renderAdminOrders();
-  }
-
-  function renderAdminOrders() {
-    const totalCount = orders.length;
-    const successOrders = orders.filter(o => o.status === "Successful");
-    const successRev = successOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
-
-    document.getElementById("statTotalOrders").textContent = totalCount;
-    document.getElementById("statSuccessOrders").textContent = successOrders.length;
-    document.getElementById("statTotalRevenue").textContent = "₹" + successRev;
-
-    const filtered = orderFilter === "All" ? orders : orders.filter(o => o.status === orderFilter);
-    const list = document.getElementById("adminOrderList");
-
-    if (!filtered.length) {
-      list.innerHTML = `<p style="text-align:center; color:var(--muted); padding:20px;">No ${orderFilter.toLowerCase()} orders recorded yet.</p>`;
-      return;
-    }
-
-    list.innerHTML = filtered.map((o) => {
-      const realIdx = orders.findIndex(x => x.orderId === o.orderId);
-      const pillClass = o.status === "Successful" ? "st-successful" : (o.status === "Cancelled" ? "st-cancelled" : "st-pending");
-      const itemSummary = (o.items || []).map(it => `${it.name} × ${it.qty} (₹${it.subtotal})`).join("<br>");
-
-      return `
-        <div class="order-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="font-size:13px;">${o.orderId} • ${o.customerName}</strong>
-            <span class="status-pill ${pillClass}">${o.status}</span>
-          </div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
-            📞 ${o.customerPhone} • 🕒 ${o.date}<br>
-            📍 ${o.address}
-          </div>
-          <div style="background:#f8fafc; padding:8px; border-radius:8px; font-size:12px; margin-bottom:8px;">
-            ${itemSummary}
-            <div style="border-top:1px solid var(--border); margin-top:6px; padding-top:4px; font-weight:800;">
-              Total Order Value: ₹${o.total}
-            </div>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn-blue" style="background:#16a34a;" onclick="setOrderStatus(${realIdx}, 'Successful')">✅ Mark Successful</button>
-            <button class="btn-blue" style="background:#d97706;" onclick="setOrderStatus(${realIdx}, 'Pending')">⏳ Pending</button>
-            <button class="btn-red" onclick="setOrderStatus(${realIdx}, 'Cancelled')">✕ Cancelled</button>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  async function setOrderStatus(index, newStatus) {
-    if (index < 0) return;
-    orders[index].status = newStatus;
-    await pushToCloud();
-    renderAdminOrders();
-  }
-
-  function openQrPoster() {
-    const currentUrl = window.location.href.split("#")[0];
-    const qrApi = "https://" + "qrserver.com" + encodeURIComponent(currentUrl);
-    document.getElementById("qrImage").src = qrApi;
-    document.getElementById("qrModal").classList.add("open");
-  }
-
-  // Initialize Store
-  renderCategories();
-  renderProducts();
-  syncFromCloud();
-</script>
-</body>
-</html>
+📍 Address: o.address • 🚚 Lorry: {o.lorryName || "Not specified"}
+${itemSummary}
+Total Order Value: ₹${o.total}
+✅ Mark Successful
+⏳ Pending
+✕ Cancelled
+`;}).join("");
+}
+async function setOrderStatus(index, newStatus) {
+if (index < 0) return;
+orders[index].status = newStatus;
+await pushToCloud();
+renderAdminOrders();
+}
+function renderAdminReviews() {
+const box = document.getElementById("adminReviewsList");
+if (!reviews.length) {
+box.innerHTML = <p style="font-size:12px; color:var(--muted);">No customer reviews yet.</p>;
+return;
+}
+box.innerHTML = reviews.map((r, idx) => `
+r.name ({r.rating}⭐)
+${r.comment}
+🗑️
+`).join("");
+}
+async function deleteReview(index) {
+if (confirm("Delete this review?")) {
+reviews.splice(index, 1);
+await pushToCloud();
+renderReviews();
+renderAdminReviews();
+}
+}
+function loadSettingsQr() {
+const currentUrl = "https://" + "rajesh4077-india.github.io" + "/bharatsportgift/";
+const qrApi = "https://" + "quickchart.io" + "/qr?size=260&text=" + encodeURIComponent(currentUrl);
+document.getElementById("settingsQrImage").src = qrApi;
+const logoHolder = document.getElementById("qrSettingLogo");
+logoHolder.innerHTML = shopConfig.logo
+? <img src="${shopConfig.logo}" style="width:54px; height:54px; object-fit:contain; border-radius:10px;">
+: "";
+}
+function downloadShopQrPng() {
+const img = document.getElementById("settingsQrImage");
+if (!img || !img.src) return;
+fetch(img.src)
+.then(res => res.blob())
+.then(blob => {
+const a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "BharatSportsGift_Counter_QR.png";
+a.click();
+})
+.catch(() => window.open(img.src, "_blank"));
+}
+applyShopBranding();
+renderCategories();
+renderProducts();
+renderReviews();
+syncFromCloud();
+if ("serviceWorker" in navigator) {
+navigator.serviceWorker.register("sw.js");
+}
