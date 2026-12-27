@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Bharat Sports Gift — Wholesale Only</title>
+<title>Bharat Sports Gift — 100% Genuine Wholesale</title>
 <link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;text-decoration:none;font-family:system-ui,-apple-system,sans-serif}
@@ -27,32 +27,44 @@ header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:14p
 .chip{padding:6px 14px;border-radius:99px;border:1px solid #cbd5e1;background:#f8fafc;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .chip.active{background:#2563eb;color:#fff;border-color:#2563eb}
 .wstrip{background:#eff6ff;color:#1e3a8a;font-size:12px;font-weight:800;padding:7px 10px;text-align:center;border-bottom:1px solid #bfdbfe}
-.tstrip{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px;background:#fef2f2;color:#991b1b;font-size:11px;font-weight:800;padding:7px;border-bottom:1px solid #fecaca}
+.gstrip{background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;padding:6px 10px;text-align:center;border-bottom:1px solid #a7f3d0}
+.tstrip{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px;background:#fef2f2;color:#991b1b;font-size:11px;font-weight:800;padding:6px;border-bottom:1px solid #fecaca}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px;max-width:960px;margin:0 auto}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;display:flex;flex-direction:column;position:relative}
 .out{position:absolute;inset:0;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-weight:800;color:#dc2626;z-index:5}
-.pmedia{height:135px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:50px;border-bottom:1px solid #f1f5f9;padding:6px}
+.nbadge{position:absolute;top:7px;left:7px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;z-index:4}
+.pcntbadge{position:absolute;bottom:6px;right:6px;background:rgba(15,23,42,.75);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px}
+.sicon{position:absolute;top:7px;right:7px;background:#fff;border:1px solid #cbd5e1;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;z-index:4;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.pmedia{height:140px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:50px;border-bottom:1px solid #f1f5f9;padding:6px;position:relative;cursor:zoom-in}
 .pmedia img{width:100%;height:100%;object-fit:contain;background:#fff}
 .pbody{padding:10px;flex:1;display:flex;flex-direction:column}
 .pcat{font-size:10px;text-transform:uppercase;color:#2563eb;font-weight:700}
-.ptitle{font-size:14px;font-weight:700;margin:3px 0 6px;flex:1}
-.price{font-size:17px;font-weight:800;margin-bottom:8px}
-.ask{font-size:13px;font-weight:700;color:#2563eb;margin-bottom:8px}
+.ptitle{font-size:14px;font-weight:700;margin:3px 0 4px;flex:1}
+.ppack{font-size:11px;color:#059669;font-weight:700;margin-bottom:4px}
+.price{font-size:17px;font-weight:800;margin-bottom:6px}
+.ask{font-size:13px;font-weight:700;color:#2563eb;margin-bottom:6px}
 .abtn{width:100%;padding:8px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
 .qbox{display:flex;align-items:center;justify-content:space-between;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;overflow:hidden}
-.qbox button{width:34px;height:32px;border:none;background:#2563eb;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
-.qbox span{font-weight:800;font-size:14px}
+.qbox button{width:30px;height:32px;border:none;background:#2563eb;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+.qbox button.q10{background:#0f172a;font-size:11px;width:34px}
+.qbox input{width:42px;height:32px;border:none;background:transparent;text-align:center;font-weight:800;font-size:14px;color:#0f172a;outline:none}
 .cbar-float{position:fixed;bottom:14px;left:14px;right:14px;max-width:600px;margin:0 auto;background:#16a34a;color:#fff;padding:13px 18px;border-radius:14px;display:none;justify-content:space-between;align-items:center;box-shadow:0 10px 25px rgba(22,163,74,.4);z-index:60;cursor:pointer}
 .cbar-float.show{display:flex}
-.mbg{position:fixed;inset:0;background:rgba(15,23,42,.72);display:none;align-items:flex-end;justify-content:center;z-index:100}
+.mbg{position:fixed;inset:0;background:rgba(15,23,42,.82);display:none;align-items:flex-end;justify-content:center;z-index:100}
 .mbg.open{display:flex}
 @media(min-width:640px){.mbg{align-items:center;padding:16px}}
 .modal{background:#fff;width:100%;max-width:580px;max-height:92vh;border-radius:20px 20px 0 0;padding:18px;overflow-y:auto}
 @media(min-width:640px){.modal{border-radius:18px}}
 .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #e2e8f0;padding-bottom:10px}
 .cx{background:#f1f5f9;border:none;width:32px;height:32px;border-radius:50%;font-weight:800;cursor:pointer}
+.zwrap{background:#fff;border:1px solid #e2e8f0;border-radius:12px;height:340px;overflow:auto;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:10px}
+.zwrap img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .2s}
+.zwrap img.zoomed{transform:scale(2.2);transform-origin:center;cursor:zoom-out}
+.zthumbs{display:flex;gap:6px;overflow-x:auto;padding:4px 0;margin-bottom:10px}
+.zthumb{width:54px;height:54px;border-radius:8px;border:2px solid #cbd5e1;object-fit:contain;background:#fff;cursor:pointer;flex-shrink:0}
+.zthumb.active{border-color:#2563eb}
 .fg{margin-bottom:10px}
 .fg label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#64748b}
 .fg input,.fg textarea{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
@@ -66,8 +78,8 @@ header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:14p
 .atabs{display:flex;gap:6px;margin-bottom:12px}
 .atab{flex:1;padding:9px 6px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
 .atab.active{background:#0f172a;color:#fff}
-.aitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px}
-.aitem input[type=number]{width:70px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;font-weight:700}
+.aitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;flex-wrap:wrap}
+.aitem input[type=number]{width:66px;padding:6px;border:1px solid #cbd5e1;border-radius:6px;font-weight:700}
 .txtbox{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;line-height:1.5;margin-bottom:10px;color:#0f172a}
 .rcard{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px}
 .sbtn{padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;font-weight:700;cursor:pointer}
@@ -98,7 +110,8 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
   <input type="text" class="sinput" id="sInp" placeholder="Search products or categories..." oninput="renderProducts()">
 </header>
 <div class="fban" id="fBan"></div>
-<div class="wstrip">🏢 WHOLESALE ONLY • Minimum Order: 10 Pieces</div>
+<div class="wstrip">🏢 WHOLESALE ONLY • Minimum Order: 10 Pieces (Mix &amp; Match Allowed)</div>
+<div class="gstrip">🛡️ 100% Genuine Wholesale Stock • Direct Importer &amp; Distributor Rates</div>
 <div class="tstrip"><span>⚠️ No Warranty • No Return • No Exchange</span><span>🚚 Lorry Parcel &amp; Local Dispatch</span></div>
 <div class="cbar" id="catBar"></div>
 <div class="grid" id="pGrid"></div>
@@ -106,6 +119,19 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 <div class="cbar-float" id="cBar" onclick="openModal('cartModal')">
   <div><strong id="cCnt">0 Pieces</strong> • <span id="cHint">Min 10 pcs</span></div>
   <div style="font-weight:800;font-size:16px">View Order ₹<span id="cTot">0</span> →</div>
+</div>
+
+<div class="mbg" id="zoomModal">
+  <div class="modal">
+    <div class="mhead"><h3 id="zTitle">Product Photo</h3><button type="button" class="cx" onclick="closeModal('zoomModal')">✕</button></div>
+    <div class="zwrap" onclick="toggleZoom()"><img id="zMainImg" src="" alt="Product"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px">
+      <button type="button" class="bbl" onclick="stepZoom(-1)">◀ Prev</button>
+      <button type="button" class="bbl" style="background:#0f172a" onclick="toggleZoom()">🔍 Tap Photo to Zoom In / Out</button>
+      <button type="button" class="bbl" onclick="stepZoom(1)">Next ▶</button>
+    </div>
+    <div class="zthumbs" id="zThumbs"></div>
+  </div>
 </div>
 
 <div class="mbg" id="instModal">
@@ -161,7 +187,7 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
       <div class="fg"><label>Delivery Address (Optional)</label><input type="text" id="uAddr" placeholder="Town / Street"></div>
       <div class="fg"><label>Lorry Name (Optional)</label><input type="text" id="uLorry" placeholder="Lorry / Transport"></div>
     </div>
-    <div class="pbox">⚠️ No Warranty • No Return • No Exchange</div>
+    <div class="pbox">🛡️ 100% Genuine Stock • ⚠️ No Warranty • No Return • No Exchange</div>
     <button type="button" class="bwa" id="sendWaBtn" onclick="sendOrderText()">📲 Send Order on WhatsApp</button>
   </div>
 </div>
@@ -195,13 +221,19 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
             <div class="fg"><label>Category (Type Any)</label><input type="text" id="npCat" list="catDL" placeholder="Any Category"><datalist id="catDL"></datalist></div>
             <div class="fg"><label>Rate ₹ (Optional)</label><input type="number" id="npPrice" placeholder="Ask Rate if blank"></div>
           </div>
-          <div class="fg"><label>Photo (Auto White BG)</label><input type="file" id="npFile" accept="image/*" onchange="prepPhoto(this)"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center">
+            <div class="fg"><label>Box / Pack Info (Optional)</label><input type="text" id="npPack" placeholder="e.g. 1 Box = 12 pcs"></div>
+            <div class="fg"><label style="display:flex;align-items:center;gap:6px;margin-top:18px;color:#dc2626;cursor:pointer"><input type="checkbox" id="npNew" style="width:auto"> Mark as 🆕 NEW Arrival</label></div>
+          </div>
+          <div class="fg"><label>Photos (Select 1 up to 10 Photos • Auto White BG)</label><input type="file" id="npFile" accept="image/*" multiple onchange="prepPhotos(this)"><div id="npPhotoCnt" style="font-size:11px;color:#16a34a;font-weight:700;margin-top:4px"></div></div>
           <button type="button" class="bwa" onclick="addProd()">➕ Add Product</button>
         </div>
         <div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:12px">
-          <div class="fg"><label>Bulk Add (Name | Category | Rate per line)</label><textarea id="bulkInp" rows="3" placeholder="LED Torch | Lights | 120&#10;Bat | Sports | 350"></textarea></div>
+          <div class="fg"><label>Bulk Add (Name | Category | Rate per line)</label><textarea id="bulkInp" rows="2" placeholder="LED Torch | Lights | 120&#10;Bat | Sports | 350"></textarea></div>
           <button type="button" class="bbl" style="width:100%" onclick="bulkAdd()">⚡ Add Multiple Products</button>
         </div>
+        <div class="fg"><input type="text" id="admSearch" placeholder="🔍 Search products in admin..." oninput="renderAdmProds()"></div>
+        <input type="file" id="addMoreFile" accept="image/*" multiple style="display:none" onchange="appendMorePhotos(this)">
         <div id="aPList"></div>
       </div>
       <div id="tOrd" style="display:none">
@@ -225,7 +257,7 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
         <button type="button" class="bbl" style="width:100%;padding:10px;margin-bottom:12px" onclick="saveSet()">💾 Save &amp; Sync All Phones Now</button>
         <div id="qrBox" style="background:#fff;padding:14px;border:2px dashed #0f172a;border-radius:12px;text-align:center">
           <h3>BHARAT SPORTS GIFT</h3>
-          <p style="font-size:11px;color:#1e40af;font-weight:700">Wholesale Only • Handled by Jomta Ram &amp; Mangilal</p>
+          <p style="font-size:11px;color:#1e40af;font-weight:700">100% Genuine Wholesale • Jomta Ram &amp; Mangilal</p>
           <img id="qrImg" src="" crossorigin="anonymous" style="width:200px;height:200px;margin:8px 0">
           <p style="font-size:11px;color:#16a34a;font-weight:800">Scan QR to Order (Min 10 Pieces) &amp; Tap "📲 Install App"</p>
         </div>
@@ -239,7 +271,7 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 </div>
 
 <footer>
-  <div><strong>BHARAT SPORTS GIFT</strong> • <strong>Wholesale Only</strong></div>
+  <div><strong>BHARAT SPORTS GIFT</strong> • <strong>100% Genuine Wholesale Only</strong></div>
   <div>Handled by Jomta Ram &amp; Mangilal • <span id="fAddr">Tiruchirappalli, Tamil Nadu</span></div>
   <div style="color:#991b1b;font-weight:700;margin-top:4px">Minimum Order: 10 Pieces • No Warranty • No Return • No Exchange</div>
   <div class="fbtns">
@@ -252,25 +284,37 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 var MIN_PIECES=10;
 var SL=String.fromCharCode(47);
 var LIVE_FB="https:"+SL+SL+"bharat-sports-gift-default-rtdb.asia-southeast1.firebasedatabase.app";
+var SHOP_LINK="https:"+SL+SL+"rajesh4077-india.github.io"+SL+"bharatsportgift"+SL;
 var MAPS_DEFAULT="https:"+SL+SL+"google.com"+SL+"?q=Bharat+Sports+Gift+Tiruchirappalli";
 var cfg={whatsapp:"919486908837",pin:"161980",address:"Tiruchirappalli, Tamil Nadu",mapUrl:MAPS_DEFAULT,logo:"",firebaseUrl:LIVE_FB,c1:"#0f172a",c2:"#1e3a8a",ban:""};
 var prods=[
-  {id:1,name:"V9 Heavy Duty Nail Clipper",cat:"Accessories",price:89,img:"✂️",ok:true},
-  {id:2,name:"High-Speed 35W Mobile Charger",cat:"Electric",price:249,img:"🔌",ok:true},
-  {id:3,name:"Mini Portable Bluetooth Speaker",cat:"Electric",price:349,img:"🔊",ok:true},
-  {id:4,name:"Green Laser Pointer Beam Light",cat:"Electric",price:149,img:"🔦",ok:true},
-  {id:5,name:"Heavy Cycle & Bike Air Hand Pump",cat:"Sports",price:199,img:"🚲",ok:true},
-  {id:6,name:"Wireless Bluetooth Earbuds Pro",cat:"Electric",price:399,img:"🎧",ok:true},
-  {id:7,name:"Digital Pocket Weighing Scale 50kg",cat:"Electric",price:219,img:"⚖️",ok:true},
-  {id:8,name:"LED Crystal Gift Table Lamp",cat:"Gifts",price:229,img:"🪔",ok:true}
+  {id:1,name:"V9 Heavy Duty Nail Clipper",cat:"Accessories",price:89,pack:"1 Box = 12 pcs",isNew:false,imgs:["✂️"],ok:true},
+  {id:2,name:"High-Speed 35W Mobile Charger",cat:"Electric",price:249,pack:"1 Box = 10 pcs",isNew:true,imgs:["🔌"],ok:true},
+  {id:3,name:"Mini Portable Bluetooth Speaker",cat:"Electric",price:349,pack:"",isNew:true,imgs:["🔊"],ok:true},
+  {id:4,name:"Green Laser Pointer Beam Light",cat:"Electric",price:149,pack:"1 Box = 12 pcs",isNew:false,imgs:["🔦"],ok:true},
+  {id:5,name:"Heavy Cycle & Bike Air Hand Pump",cat:"Sports",price:199,pack:"",isNew:false,imgs:["🚲"],ok:true},
+  {id:6,name:"Wireless Bluetooth Earbuds Pro",cat:"Electric",price:399,pack:"1 Box = 10 pcs",isNew:true,imgs:["🎧"],ok:true},
+  {id:7,name:"Digital Pocket Weighing Scale 50kg",cat:"Electric",price:219,pack:"",isNew:false,imgs:["⚖️"],ok:true},
+  {id:8,name:"LED Crystal Gift Table Lamp",cat:"Gifts",price:229,pack:"1 Box = 12 pcs",isNew:false,imgs:["🪔"],ok:true}
 ];
-var ords=[],revs=[],cart={},selCat="All",selStar=5,tempImg="",lastOrderTxt="",defPrompt=null;
+var ords=[],revs=[],cart={},selCat="All",selStar=5,tempImgs=[],lastOrderTxt="",defPrompt=null,zImgs=[],zIdx=0,editPhotoIdx=-1;
+
+function normProds(arr){
+  if(!Array.isArray(arr))return;
+  for(var i=0;i<arr.length;i++){
+    if(!Array.isArray(arr[i].imgs)){
+      arr[i].imgs=arr[i].img?[arr[i].img]:["📦"];
+    }
+    if(arr[i].imgs.length===0)arr[i].imgs=["📦"];
+  }
+}
+
 try{
-  var sc=localStorage.getItem("bsg_c19");if(sc){var p=JSON.parse(sc);for(var k in p)cfg[k]=p[k];}
-  var sp=localStorage.getItem("bsg_p19");if(sp)prods=JSON.parse(sp);
-  var so=localStorage.getItem("bsg_o19");if(so)ords=JSON.parse(so);
-  var sr=localStorage.getItem("bsg_r19");if(sr)revs=JSON.parse(sr);
-  var sk=localStorage.getItem("bsg_k19");if(sk)cart=JSON.parse(sk);
+  var sc=localStorage.getItem("bsg_c21");if(sc){var p=JSON.parse(sc);for(var k in p)cfg[k]=p[k];}
+  var sp=localStorage.getItem("bsg_p21");if(sp){prods=JSON.parse(sp);normProds(prods);}
+  var so=localStorage.getItem("bsg_o21");if(so)ords=JSON.parse(so);
+  var sr=localStorage.getItem("bsg_r21");if(sr)revs=JSON.parse(sr);
+  var sk=localStorage.getItem("bsg_k21");if(sk)cart=JSON.parse(sk);
 }catch(e){}
 if(!cfg.firebaseUrl)cfg.firebaseUrl=LIVE_FB;
 
@@ -282,11 +326,11 @@ function getFbUrl(){
 
 function saveLocal(){
   try{
-    localStorage.setItem("bsg_c19",JSON.stringify(cfg));
-    localStorage.setItem("bsg_p19",JSON.stringify(prods));
-    localStorage.setItem("bsg_o19",JSON.stringify(ords));
-    localStorage.setItem("bsg_r19",JSON.stringify(revs));
-    localStorage.setItem("bsg_k19",JSON.stringify(cart));
+    localStorage.setItem("bsg_c21",JSON.stringify(cfg));
+    localStorage.setItem("bsg_p21",JSON.stringify(prods));
+    localStorage.setItem("bsg_o21",JSON.stringify(ords));
+    localStorage.setItem("bsg_r21",JSON.stringify(revs));
+    localStorage.setItem("bsg_k21",JSON.stringify(cart));
   }catch(e){}
 }
 
@@ -316,7 +360,7 @@ function pullFromCloud(cb){
     .then(function(r){return r.json();})
     .then(function(d){
       if(d){
-        if(Array.isArray(d.prods))prods=d.prods;
+        if(Array.isArray(d.prods)){prods=d.prods;normProds(prods);}
         if(Array.isArray(d.ords))ords=d.ords;
         if(Array.isArray(d.revs))revs=d.revs;
         if(d.cfg){
@@ -359,9 +403,13 @@ function installApp(){
 }
 
 function renderCats(){
-  var u=[],i;
-  for(i=0;i<prods.length;i++){var c=(prods[i].cat||"General").trim();if(c&&u.indexOf(c)===-1)u.push(c);}
-  var all=["All"].concat(u),h="",dl="";
+  var u=[],i,hasNew=false;
+  for(i=0;i<prods.length;i++){
+    var c=(prods[i].cat||"General").trim();
+    if(c&&u.indexOf(c)===-1)u.push(c);
+    if(prods[i].isNew)hasNew=true;
+  }
+  var all=["All"].concat(hasNew?["🆕 New Arrivals"]:[]).concat(u),h="",dl="";
   for(i=0;i<all.length;i++){
     h+='<button type="button" class="chip'+(all[i]===selCat?" active":"")+'" onclick="setCat(\''+all[i].replace(/'/g,"\\'")+'\')">'+all[i]+'</button>';
   }
@@ -375,15 +423,25 @@ function renderProducts(){
   var q=document.getElementById("sInp").value.trim().toLowerCase(),h="";
   for(var i=0;i<prods.length;i++){
     var p=prods[i],c=(p.cat||"General").trim();
-    if(selCat!=="All"&&c!==selCat)continue;
+    if(selCat==="🆕 New Arrivals"&&!p.isNew)continue;
+    if(selCat!=="All"&&selCat!=="🆕 New Arrivals"&&c!==selCat)continue;
     if(q&&p.name.toLowerCase().indexOf(q)===-1&&c.toLowerCase().indexOf(q)===-1)continue;
-    var qty=cart[p.id]||0,isImg=p.img&&(p.img.indexOf("data:")===0||p.img.indexOf("http")===0);
+    var qty=cart[p.id]||0;
+    var firstImg=(p.imgs&&p.imgs[0])||"📦";
+    var isImg=firstImg.indexOf("data:")===0||firstImg.indexOf("http")===0;
+    var photoCount=(p.imgs&&p.imgs.length>1)?'<span class="pcntbadge">📷 '+p.imgs.length+'</span>':"";
     h+='<div class="card">'+(p.ok?"":'<div class="out">OUT OF STOCK</div>')+
-       '<div class="pmedia">'+(isImg?'<img src="'+p.img+'">':(p.img||"📦"))+'</div>'+
+       (p.isNew?'<span class="nbadge">🆕 NEW</span>':"")+
+       '<button type="button" class="sicon" title="Share on WhatsApp" onclick="shareProd('+i+')">📤</button>'+
+       '<div class="pmedia" onclick="openZoom('+i+')">'+(isImg?'<img src="'+firstImg+'">':firstImg)+photoCount+'</div>'+
        '<div class="pbody"><div class="pcat">'+c+'</div><div class="ptitle">'+p.name+'</div>'+
+       (p.pack?'<div class="ppack">📦 '+p.pack+'</div>':"")+
        (Number(p.price)>0?'<div class="price">₹'+p.price+'</div>':'<div class="ask">Ask Rate</div>')+
        (qty===0?'<button type="button" class="abtn" onclick="updCart('+p.id+',1)">+ Add to Order</button>':
-       '<div class="qbox"><button type="button" onclick="updCart('+p.id+',-1)">−</button><span>'+qty+'</span><button type="button" onclick="updCart('+p.id+',1)">+</button></div>')+
+       '<div class="qbox"><button type="button" onclick="updCart('+p.id+',-1)">−</button>'+
+       '<input type="number" min="0" value="'+qty+'" onchange="setCartQty('+p.id+',this.value)">'+
+       '<button type="button" onclick="updCart('+p.id+',1)">+</button>'+
+       '<button type="button" class="q10" onclick="updCart('+p.id+',10)">+10</button></div>')+
        '</div></div>';
   }
   document.getElementById("pGrid").innerHTML=h;
@@ -399,8 +457,53 @@ function renderProducts(){
   document.getElementById("cBar").classList.toggle("show",cnt>0);
 }
 
+function shareProd(idx){
+  var p=prods[idx];if(!p)return;
+  var msg="*BHARAT SPORTS GIFT (100% Genuine Wholesale)*\n"+
+          "Item: "+p.name+"\n"+
+          "Category: "+(p.cat||"General")+"\n"+
+          (p.pack?"Packing: "+p.pack+"\n":"")+
+          "Wholesale Rate: "+(Number(p.price)>0?"Rs."+p.price:"Ask Rate")+"\n"+
+          "Minimum Order: 10 Pieces\n"+
+          "Order Online: "+SHOP_LINK;
+  var waHost="api."+"whatsapp.com";
+  window.location.href="https:"+SL+SL+waHost+SL+"send?text="+encodeURIComponent(msg);
+}
+
+function openZoom(idx){
+  var p=prods[idx];if(!p)return;
+  var list=(p.imgs&&p.imgs.length)?p.imgs:["📦"];
+  var valid=[];
+  for(var i=0;i<list.length;i++){
+    if(list[i].indexOf("data:")===0||list[i].indexOf("http")===0)valid.push(list[i]);
+  }
+  if(valid.length===0)return;
+  zImgs=valid;zIdx=0;
+  document.getElementById("zTitle").textContent=p.name+" ("+zImgs.length+" Photo"+(zImgs.length>1?"s":"")+")";
+  renderZoomFrame();
+  openModal("zoomModal");
+}
+function renderZoomFrame(){
+  var im=document.getElementById("zMainImg");
+  im.classList.remove("zoomed");
+  im.src=zImgs[zIdx];
+  var th="";
+  for(var i=0;i<zImgs.length;i++){
+    th+='<img class="zthumb'+(i===zIdx?" active":"")+'" src="'+zImgs[i]+'" onclick="zIdx='+i+';renderZoomFrame()">';
+  }
+  document.getElementById("zThumbs").innerHTML=zImgs.length>1?th:"";
+}
+function toggleZoom(){document.getElementById("zMainImg").classList.toggle("zoomed");}
+function stepZoom(d){if(zImgs.length<2)return;zIdx=(zIdx+d+zImgs.length)%zImgs.length;renderZoomFrame();}
+
 function updCart(id,d){
   var n=(cart[id]||0)+d;
+  if(n<=0)delete cart[id];else cart[id]=n;
+  saveLocal();renderProducts();
+  if(document.getElementById("cartModal").classList.contains("open"))renderCart();
+}
+function setCartQty(id,val){
+  var n=parseInt(val,10)||0;
   if(n<=0)delete cart[id];else cart[id]=n;
   saveLocal();renderProducts();
   if(document.getElementById("cartModal").classList.contains("open"))renderCart();
@@ -421,7 +524,9 @@ function renderCart(){
         var r=Number(p.price)||0,sub=r*cart[id];tot+=sub;cnt+=cart[id];
         h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e2e8f0">'+
            '<div><strong>'+p.name+'</strong><div style="font-size:12px;color:#64748b">'+(r>0?'₹'+r+' × '+cart[id]+' = ₹'+sub:'Qty: '+cart[id]+' (Ask Rate)')+'</div></div>'+
-           '<div class="qbox" style="width:90px"><button type="button" onclick="updCart('+p.id+',-1)">−</button><span>'+cart[id]+'</span><button type="button" onclick="updCart('+p.id+',1)">+</button></div></div>';
+           '<div class="qbox" style="width:110px"><button type="button" onclick="updCart('+p.id+',-1)">−</button>'+
+           '<input type="number" min="0" value="'+cart[id]+'" onchange="setCartQty('+p.id+',this.value)">'+
+           '<button type="button" onclick="updCart('+p.id+',1)">+</button></div></div>';
       }
     }
   }
@@ -464,7 +569,7 @@ function sendOrderText(){
   ords.unshift({oid:oid,dt:dt,nm:nm,ph:ph,ad:ad||"Not specified",lr:lr||"Not specified",items:items,tot:tot,st:"Pending"});
   cart={};saveAll(false);renderProducts();closeModal("cartModal");
 
-  var txt="*BHARAT SPORTS GIFT (Wholesale Only)*\n"+
+  var txt="*BHARAT SPORTS GIFT (100% Genuine Wholesale)*\n"+
           "Handled by Jomta Ram & Mangilal\n"+
           "Order ID: "+oid+"\n"+
           "Name: "+nm+"\n"+
@@ -475,7 +580,7 @@ function sendOrderText(){
           "*Order Items:*\n"+
           lines.join("\n")+"\n\n"+
           "*Total Amount: Rs."+tot+"*\n"+
-          "No Warranty • No Return • No Exchange";
+          "100% Genuine Stock • No Warranty • No Return • No Exchange";
 
   lastOrderTxt=txt;
   document.getElementById("txtPreview").textContent=txt;
@@ -524,8 +629,7 @@ function swTab(t){
   if(t==="Prod")renderAdmProds();
   if(t==="Ord")renderAdmOrds();
   if(t==="Set"){
-    var shopUrl="https:"+SL+SL+"rajesh4077-india.github.io"+SL+"bharatsportgift"+SL;
-    document.getElementById("qrImg").src="https:"+SL+SL+"quickchart.io"+SL+"qr?size=240&text="+encodeURIComponent(shopUrl);
+    document.getElementById("qrImg").src="https:"+SL+SL+"quickchart.io"+SL+"qr?size=240&text="+encodeURIComponent(SHOP_LINK);
   }
 }
 function setTheme(c1,c2,b){cfg.c1=c1;cfg.c2=c2;cfg.ban=b;document.getElementById("cBan").value=b;applyBrand();saveAll(true);}
@@ -542,39 +646,91 @@ function saveSet(){
   cfg.ban=document.getElementById("cBan").value.trim();
   applyBrand();saveAll(true);
 }
-function prepPhoto(inp){
-  if(!inp.files||!inp.files[0])return;
-  var r=new FileReader();r.onload=function(e){
-    var img=new Image();img.onload=function(){
-      var c=document.createElement("canvas");c.width=360;c.height=360;var x=c.getContext("2d");
-      x.fillStyle="#fff";x.fillRect(0,0,360,360);
-      var s=Math.min(320/img.width,320/img.height),w=img.width*s,h=img.height*s;
-      x.drawImage(img,(360-w)/2,(360-h)/2,w,h);tempImg=c.toDataURL("image/jpeg",0.82);
-    };img.src=e.target.result;
-  };r.readAsDataURL(inp.files[0]);
+
+function compressFile(file,cb){
+  var r=new FileReader();
+  r.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement("canvas");c.width=480;c.height=480;var x=c.getContext("2d");
+      x.fillStyle="#fff";x.fillRect(0,0,480,480);
+      var s=Math.min(440/img.width,440/img.height),w=img.width*s,h=img.height*s;
+      x.drawImage(img,(480-w)/2,(480-h)/2,w,h);
+      cb(c.toDataURL("image/jpeg",0.72));
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(file);
 }
+
+function prepPhotos(inp){
+  tempImgs=[];
+  var cntEl=document.getElementById("npPhotoCnt");
+  if(!inp.files||inp.files.length===0){cntEl.textContent="";return;}
+  var max=Math.min(inp.files.length,10),done=0;
+  cntEl.textContent="Processing "+max+" photo(s)...";
+  for(var i=0;i<max;i++){
+    compressFile(inp.files[i],function(dataUrl){
+      tempImgs.push(dataUrl);done++;
+      if(done===max)cntEl.textContent="✅ "+tempImgs.length+" photo(s) ready (Max 10)";
+    });
+  }
+}
+
 function addProd(){
   var nm=document.getElementById("npName").value.trim(),ct=document.getElementById("npCat").value.trim()||"General";
   var pr=Number(document.getElementById("npPrice").value)||0;
+  var pk=document.getElementById("npPack").value.trim();
+  var nw=document.getElementById("npNew").checked;
   if(!nm){alert("Enter Product Name");return;}
-  prods.unshift({id:Date.now(),name:nm,cat:ct,price:pr,img:tempImg||"📦",ok:true});
-  tempImg="";document.getElementById("npName").value="";document.getElementById("npCat").value="";document.getElementById("npPrice").value="";document.getElementById("npFile").value="";
+  prods.unshift({id:Date.now(),name:nm,cat:ct,price:pr,pack:pk,isNew:nw,imgs:tempImgs.length?tempImgs:["📦"],ok:true});
+  tempImgs=[];
+  document.getElementById("npName").value="";document.getElementById("npCat").value="";document.getElementById("npPrice").value="";
+  document.getElementById("npPack").value="";document.getElementById("npNew").checked=false;
+  document.getElementById("npFile").value="";document.getElementById("npPhotoCnt").textContent="";
   saveAll(true);renderCats();renderProducts();renderAdmProds();
 }
+
+function triggerMorePhotos(idx){
+  editPhotoIdx=idx;
+  var f=document.getElementById("addMoreFile");f.value="";f.click();
+}
+function appendMorePhotos(inp){
+  if(editPhotoIdx<0||!prods[editPhotoIdx]||!inp.files||inp.files.length===0)return;
+  var p=prods[editPhotoIdx];
+  var existing=(p.imgs||[]).filter(function(x){return x.indexOf("data:")===0||x.indexOf("http")===0;});
+  var room=10-existing.length;
+  if(room<=0){alert("Maximum 10 photos already added for this product!");return;}
+  var take=Math.min(inp.files.length,room),done=0;
+  for(var i=0;i<take;i++){
+    compressFile(inp.files[i],function(dataUrl){
+      existing.push(dataUrl);done++;
+      if(done===take){
+        p.imgs=existing;
+        saveAll(true);renderProducts();renderAdmProds();
+      }
+    });
+  }
+}
+
 function bulkAdd(){
   var lines=document.getElementById("bulkInp").value.trim().split("\n"),cnt=0;
   for(var i=0;i<lines.length;i++){
     var p=lines[i].split("|");if(!p[0]||!p[0].trim())continue;
-    prods.unshift({id:Date.now()+i,name:p[0].trim(),cat:(p[1]||"General").trim(),price:Number(p[2])||0,img:"📦",ok:true});cnt++;
+    prods.unshift({id:Date.now()+i,name:p[0].trim(),cat:(p[1]||"General").trim(),price:Number(p[2])||0,pack:"",isNew:true,imgs:["📦"],ok:true});cnt++;
   }
   document.getElementById("bulkInp").value="";saveAll(true);renderCats();renderProducts();renderAdmProds();
 }
 function renderAdmProds(){
-  var h="";
+  var q=(document.getElementById("admSearch")?document.getElementById("admSearch").value.trim().toLowerCase():""),h="";
   for(var i=0;i<prods.length;i++){
     var p=prods[i];
-    h+='<div class="aitem"><div><strong>'+p.name+'</strong><div style="font-size:11px;color:#64748b">'+p.cat+'</div></div>'+
-       '<div style="display:flex;gap:4px;align-items:center">₹<input type="number" value="'+(p.price||"")+'" onchange="prods['+i+'].price=Number(this.value)||0;saveAll(false);renderProducts()">'+
+    if(q&&p.name.toLowerCase().indexOf(q)===-1&&(p.cat||"").toLowerCase().indexOf(q)===-1)continue;
+    var pcnt=(p.imgs||[]).filter(function(x){return x.indexOf("data:")===0||x.indexOf("http")===0;}).length;
+    h+='<div class="aitem"><div><strong>'+p.name+'</strong><div style="font-size:11px;color:#64748b">'+p.cat+' • '+pcnt+'/10 photos</div></div>'+
+       '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">₹<input type="number" value="'+(p.price||"")+'" onchange="prods['+i+'].price=Number(this.value)||0;saveAll(false);renderProducts()">'+
+       '<button type="button" class="bbl" style="background:#0f172a" onclick="triggerMorePhotos('+i+')">📸 +Photos</button>'+
+       '<button type="button" class="bbl" style="background:'+(p.isNew?"#dc2626":"#64748b")+'" onclick="prods['+i+'].isNew=!prods['+i+'].isNew;saveAll(false);renderCats();renderProducts();renderAdmProds()">🆕</button>'+
        '<button type="button" class="bbl" onclick="prods['+i+'].ok=!prods['+i+'].ok;saveAll(false);renderProducts();renderAdmProds()">'+(p.ok?"Stock":"Out")+'</button>'+
        '<button type="button" class="brd" onclick="prods.splice('+i+',1);saveAll(false);renderCats();renderProducts();renderAdmProds()">🗑️</button></div></div>';
   }
