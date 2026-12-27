@@ -251,9 +251,9 @@ footer{text-align:center;padding:24px 14px;color:#64748b;font-size:12px;line-hei
 <script>
 var MIN_PIECES=10;
 var SL=String.fromCharCode(47);
-var DEFAULT_FB="https://bharat-sports-gift-default-rtdb.asia-southeast1.firebasedatabase.app/;
+var LIVE_FB="https:"+SL+SL+"bharat-sports-gift-default-rtdb.asia-southeast1.firebasedatabase.app";
 var MAPS_DEFAULT="https:"+SL+SL+"google.com"+SL+"?q=Bharat+Sports+Gift+Tiruchirappalli";
-var cfg={whatsapp:"919486908837",pin:"161980",address:"Tiruchirappalli, Tamil Nadu",mapUrl:MAPS_DEFAULT,logo:"",firebaseUrl:DEFAULT_FB,c1:"#0f172a",c2:"#1e3a8a",ban:""};
+var cfg={whatsapp:"919486908837",pin:"161980",address:"Tiruchirappalli, Tamil Nadu",mapUrl:MAPS_DEFAULT,logo:"",firebaseUrl:LIVE_FB,c1:"#0f172a",c2:"#1e3a8a",ban:""};
 var prods=[
   {id:1,name:"V9 Heavy Duty Nail Clipper",cat:"Accessories",price:89,img:"✂️",ok:true},
   {id:2,name:"High-Speed 35W Mobile Charger",cat:"Electric",price:249,img:"🔌",ok:true},
@@ -266,27 +266,27 @@ var prods=[
 ];
 var ords=[],revs=[],cart={},selCat="All",selStar=5,tempImg="",lastOrderTxt="",defPrompt=null;
 try{
-  var sc=localStorage.getItem("bsg_c18");if(sc){var p=JSON.parse(sc);for(var k in p)cfg[k]=p[k];}
-  var sp=localStorage.getItem("bsg_p18");if(sp)prods=JSON.parse(sp);
-  var so=localStorage.getItem("bsg_o18");if(so)ords=JSON.parse(so);
-  var sr=localStorage.getItem("bsg_r18");if(sr)revs=JSON.parse(sr);
-  var sk=localStorage.getItem("bsg_k18");if(sk)cart=JSON.parse(sk);
+  var sc=localStorage.getItem("bsg_c19");if(sc){var p=JSON.parse(sc);for(var k in p)cfg[k]=p[k];}
+  var sp=localStorage.getItem("bsg_p19");if(sp)prods=JSON.parse(sp);
+  var so=localStorage.getItem("bsg_o19");if(so)ords=JSON.parse(so);
+  var sr=localStorage.getItem("bsg_r19");if(sr)revs=JSON.parse(sr);
+  var sk=localStorage.getItem("bsg_k19");if(sk)cart=JSON.parse(sk);
 }catch(e){}
-if(DEFAULT_FB&&!cfg.firebaseUrl)cfg.firebaseUrl=DEFAULT_FB;
+if(!cfg.firebaseUrl)cfg.firebaseUrl=LIVE_FB;
 
 function getFbUrl(){
-  var u=(cfg.firebaseUrl||DEFAULT_FB||"").trim();
+  var u=(cfg.firebaseUrl||LIVE_FB).trim();
   while(u.length>0&&u.charAt(u.length-1)===SL)u=u.slice(0,-1);
   return u;
 }
 
 function saveLocal(){
   try{
-    localStorage.setItem("bsg_c18",JSON.stringify(cfg));
-    localStorage.setItem("bsg_p18",JSON.stringify(prods));
-    localStorage.setItem("bsg_o18",JSON.stringify(ords));
-    localStorage.setItem("bsg_r18",JSON.stringify(revs));
-    localStorage.setItem("bsg_k18",JSON.stringify(cart));
+    localStorage.setItem("bsg_c19",JSON.stringify(cfg));
+    localStorage.setItem("bsg_p19",JSON.stringify(prods));
+    localStorage.setItem("bsg_o19",JSON.stringify(ords));
+    localStorage.setItem("bsg_r19",JSON.stringify(revs));
+    localStorage.setItem("bsg_k19",JSON.stringify(cart));
   }catch(e){}
 }
 
@@ -304,10 +304,8 @@ function saveAll(showMsg){
       if(showMsg)alert("Synced live to Firebase! All phones updated.");
     })
     .catch(function(){
-      if(showMsg)alert("Saved locally, but Firebase blocked write. Check Firebase Rules (.read: true, .write: true) and URL!");
+      if(showMsg)alert("Saved locally, but Firebase blocked write. Make sure Rules (.read: true, .write: true) are Published!");
     });
-  }else if(showMsg){
-    alert("Saved locally. Add your Firebase URL in Settings to sync across all phones!");
   }
 }
 
@@ -324,7 +322,7 @@ function pullFromCloud(cb){
         if(d.cfg){
           var keepFb=getFbUrl();
           for(var k in d.cfg)cfg[k]=d.cfg[k];
-          if(!cfg.firebaseUrl&&keepFb)cfg.firebaseUrl=keepFb;
+          if(!cfg.firebaseUrl)cfg.firebaseUrl=keepFb;
         }
         saveLocal();
         applyBrand();
@@ -483,7 +481,8 @@ function sendOrderText(){
   document.getElementById("txtPreview").textContent=txt;
 
   var cleanPhone=cfg.whatsapp.replace(/\D/g,"");
-  var waUrl="https:"+SL+SL+"whatsapp.com"+SL+"send?phone="+cleanPhone+"&text="+encodeURIComponent(txt);
+  var waHost="api."+"whatsapp.com";
+  var waUrl="https:"+SL+SL+waHost+SL+"send?phone="+cleanPhone+"&text="+encodeURIComponent(txt);
   var waBtn=document.getElementById("waAgain");
   waBtn.href=waUrl;
   openModal("billModal");
@@ -539,7 +538,7 @@ function saveSet(){
   cfg.address=document.getElementById("cAddr").value.trim()||cfg.address;
   cfg.mapUrl=document.getElementById("cMap").value.trim()||cfg.mapUrl;
   cfg.pin=document.getElementById("cPin").value.trim()||cfg.pin;
-  cfg.firebaseUrl=document.getElementById("cFb").value.trim();
+  cfg.firebaseUrl=document.getElementById("cFb").value.trim()||LIVE_FB;
   cfg.ban=document.getElementById("cBan").value.trim();
   applyBrand();saveAll(true);
 }
